@@ -1,7 +1,7 @@
 /**
- * おうち省エネ・外装ナビ（レーンB）
+ * ぬりサン（レーンB：外壁塗装 × 太陽光・蓄電池）
  * - 3問・15秒 超軽量補助金＆節約額シミュレーター（全27通り暗算完全一致）
- * - 都道府県別 地域補助金メモ切替＆送客リンク連動
+ * - 都道府県別 地域補助金メモ切替＆送客リンク連動（初期HTMLにフォールバック完備）
  * - 自然な1回限り離脱防止モーダル
  */
 (function () {
@@ -387,7 +387,8 @@
   }
 
   function initFaq() {
-    var btns = document.querySelectorAll('.faq-q');
+    // <details class="faq-item"> はJS不要でネイティブ開閉する。旧button形式の互換のみ残す
+    var btns = document.querySelectorAll('button.faq-q');
     btns.forEach(function (btn) {
       var icon = btn.querySelector('.faq-icon');
       if (icon) {
