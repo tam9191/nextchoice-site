@@ -97,18 +97,18 @@ a { color: inherit; }
 }
 .fv-main-copy {
   margin: 0 0 12px;
-  font-size: 25px;
+  font-size: 22.5px;
   font-weight: 900;
-  line-height: 1.38;
-  letter-spacing: -0.01em;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
   color: #1f1713;
   text-shadow: 0 2px 10px rgba(255, 255, 255, 0.96), 0 0 4px rgba(255, 255, 255, 0.96);
 }
 .fv-main-copy .fv-em {
-  font-size: 32px;
+  font-size: 28px;
   color: #d9381e;
   background: linear-gradient(transparent 58%, #fff066 58%, #fff066 94%, transparent 94%);
-  padding: 0 4px;
+  padding: 0 3px;
 }
 .fv-scroll-cue {
   display: inline-block;
