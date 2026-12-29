@@ -62,10 +62,12 @@
   }
 
   function getActiveVariant() {
-    var params = saveTrackingParams();
-    var raw = (params.v || '').toLowerCase().trim();
     var cfg = window.LANE_B_CONFIG || {};
     var variants = cfg.abVariants || {};
+    var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
+    if (forced && variants[forced]) return forced;
+    var params = saveTrackingParams();
+    var raw = (params.v || '').toLowerCase().trim();
     return variants[raw] ? raw : '';
   }
 

@@ -31,6 +31,8 @@ window.NURSE_GUIDE_CONFIG = {
       ctaText: 'ナース専科 転職で求人を見る',
       ctaSub: '登録約60秒・利用無料（公式サイトへ）',
       stickyText: 'ナース専科で見る →',
+      themeColor: '#e84d6b',
+      logoSvg: '<rect width="40" height="40" rx="10" fill="#e84d6b"/><path d="M17 9h6v8h8v6h-8v8h-6v-8H9v-6h8V9z" fill="#ffffff"/>',
       expectedPayoutYen: 26000, // A8申請中（26,000円・確定99.31%）
       url: 'https://tenshoku.nurse-senka.com/',
       officialLogoUrl: '',
@@ -48,6 +50,8 @@ window.NURSE_GUIDE_CONFIG = {
       ctaText: 'レバウェル看護で内部情報を見る',
       ctaSub: 'LINE相談OK・利用無料（公式サイトへ）',
       stickyText: 'レバウェルで見る →',
+      themeColor: '#17a69a',
+      logoSvg: '<rect width="40" height="40" rx="10" fill="#17a69a"/><path d="M20 30s-9-5.8-9-12.4A5.4 5.4 0 0 1 20 14a5.4 5.4 0 0 1 9 3.6C29 24.2 20 30 20 30z" fill="#ffffff"/>',
       expectedPayoutYen: 15000, // A8申請中（15,000円・確定88.89%）
       url: 'https://kango-oshigoto.jp/',
       officialLogoUrl: '',
@@ -65,6 +69,8 @@ window.NURSE_GUIDE_CONFIG = {
       ctaText: 'ナースではたらこで求人を見る',
       ctaSub: '逆指名対応・利用無料（公式サイトへ）',
       stickyText: 'はたらこで見る →',
+      themeColor: '#e06b2b',
+      logoSvg: '<rect width="40" height="40" rx="10" fill="#e06b2b"/><circle cx="20" cy="20" r="9" fill="none" stroke="#ffffff" stroke-width="4"/>',
       expectedPayoutYen: 15000, // A8申請中（15,000円・確定74.27%）
       url: 'https://iryo-de-hatarako.net/',
       officialLogoUrl: '',
@@ -82,6 +88,8 @@ window.NURSE_GUIDE_CONFIG = {
       ctaText: 'スーパーナース長期派遣で求人を見る',
       ctaSub: '長期派遣向け・登録無料（公式サイトへ）',
       stickyText: 'スーパーナース →',
+      themeColor: '#2563eb',
+      logoSvg: '<rect width="40" height="40" rx="10" fill="#2563eb"/><path d="M13 21l5 5 10-12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
       expectedPayoutYen: 22000, // バリューコマース即時提携済み（22,000〜28,600円）
       url: 'https://www.supernurse.co.jp/',
       officialLogoUrl: '',
@@ -99,8 +107,11 @@ window.NURSE_GUIDE_CONFIG = {
       ctaText: 'クリアス看護で無料面談を見る',
       ctaSub: '利用無料・じっくり相談（公式サイトへ）',
       stickyText: 'クリアス看護 →',
-      expectedPayoutYen: 20000, // A8申請中（20,000円）
-      url: 'https://tenshoku.nurse-senka.com/',
+      themeColor: '#7c3aed',
+      logoSvg: '<rect width="40" height="40" rx="10" fill="#7c3aed"/><path d="M20 10l3 7h7l-5.5 4.5 2 7-6.5-4.5-6.5 4.5 2-7L10 17h7z" fill="#ffffff"/>',
+      expectedPayoutYen: 20000, // A8申請中（20,000円・承認後にURL投入で自動切替）
+      fallbackId: 'nursesenka',
+      url: '',
       officialLogoUrl: '',
       subIdParam: 'sid',
       asp: 'A8.net'

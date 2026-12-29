@@ -52,9 +52,11 @@
   }
 
   function getActiveVariant() {
+    var cfg = window.LANE_F_CONFIG || {};
+    var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
+    if (forced && cfg.abVariants && cfg.abVariants[forced]) return forced;
     var params = captureParams();
     var raw = String(params.v || '').toLowerCase().trim();
-    var cfg = window.LANE_F_CONFIG || {};
     return (cfg.abVariants && cfg.abVariants[raw]) ? raw : '';
   }
 

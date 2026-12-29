@@ -65,8 +65,10 @@
   }
 
   function getActiveVariant(params) {
-    var raw = ((params && params.v) || '').toLowerCase().trim();
     var cfg = window.LANE_C_CONFIG || {};
+    var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
+    if (forced && cfg.abVariants && cfg.abVariants[forced]) return forced;
+    var raw = ((params && params.v) || '').toLowerCase().trim();
     return (cfg.abVariants && cfg.abVariants[raw]) ? raw : '';
   }
 
@@ -251,13 +253,18 @@
       link.setAttribute('rel', 'noopener noreferrer sponsored');
       link.setAttribute('target', '_blank');
 
-      // ?v=a〜g 指定時はボタン表示テキストも飛び先サービス名に100%連動させ矛盾を防ぐ
+      // ?v=a〜g または独立パス指定時はボタン表示テキスト＋直上のマイクロコピーも飛び先サービス名に100%連動させ矛盾を防ぐ
       if (vKey && resolved && resolved.item && resolved.item.ctaLabel) {
         var badge = link.querySelector('.cta-badge');
         if (badge) {
           link.innerHTML = '<span class="cta-badge">' + badge.textContent + '</span>' + resolved.item.ctaLabel;
         } else {
           link.textContent = resolved.item.ctaLabel + '（無料）';
+        }
+        var band = link.closest && link.closest('.cta-band');
+        var micro = band && band.querySelector('.cta-micro');
+        if (micro && resolved.item.ctaMicro) {
+          micro.textContent = resolved.item.ctaMicro;
         }
       }
 

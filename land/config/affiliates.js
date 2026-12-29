@@ -27,6 +27,7 @@ window.LANE_C_CONFIG = {
     townlifeLand: {
       name: 'タウンライフ土地活用',
       ctaLabel: 'タウンライフで活用プラン比較',
+      ctaMicro: '＼タウンライフ土地活用｜無料で複数社の収支プラン比較／',
       category: 'land',
       url: 'https://www.town-life.jp/land/',
       clickIdParam: 'sub_id'
@@ -34,6 +35,7 @@ window.LANE_C_CONFIG = {
     home4uLand: {
       name: 'HOME4U土地活用',
       ctaLabel: 'HOME4Uで土地活用を比較',
+      ctaMicro: '＼NTTデータグループ運営 HOME4U｜無料一括比較／',
       category: 'land',
       url: 'https://land.home4u.jp/',
       clickIdParam: 'sub_id'
@@ -41,6 +43,7 @@ window.LANE_C_CONFIG = {
     townlifeHouse: {
       name: 'タウンライフ家づくり',
       ctaLabel: 'タウンライフで間取り請求',
+      ctaMicro: '＼タウンライフ家づくり｜無料で間取りと見積りを比較／',
       category: 'house',
       url: 'https://www.town-life.jp/home/',
       clickIdParam: 'sub_id'
@@ -48,6 +51,7 @@ window.LANE_C_CONFIG = {
     home4uHouse: {
       name: 'HOME4U家づくりのとびら',
       ctaLabel: 'HOME4Uで無料相談を予約',
+      ctaMicro: '＼HOME4U家づくりのとびら｜注文住宅の無料比較相談／',
       category: 'house',
       url: 'https://house.home4u.jp/',
       clickIdParam: 'sub_id'
@@ -55,6 +59,7 @@ window.LANE_C_CONFIG = {
     kufuIetate: {
       name: 'くふうイエタテカウンター',
       ctaLabel: 'くふうイエタテで無料相談',
+      ctaMicro: '＼くふうイエタテカウンター｜中立アドバイザーに無料相談／',
       category: 'house',
       expectedPayoutYen: 20000, // 2026-12-29 A8即時承認（新規相談実施20,000円・確定率75%）
       url: 'https://px.a8.net/svt/ejp?a8mat=4BJ2A1+B9G9AA+5NVG+5YRHE',
@@ -63,6 +68,7 @@ window.LANE_C_CONFIG = {
     townlifeLandA8: {
       name: 'タウンライフ土地活用',
       ctaLabel: 'タウンライフで土地活用を比較',
+      ctaMicro: '＼タウンライフ土地活用｜無料で複数社の収支プラン比較／',
       category: 'land',
       expectedPayoutYen: 12000,
       status: 'pending',
@@ -73,6 +79,7 @@ window.LANE_C_CONFIG = {
     lifullSumai: {
       name: 'LIFULL HOME\'S 住まいの窓口',
       ctaLabel: '住まいの窓口で無料相談',
+      ctaMicro: '＼LIFULL HOME\'S 住まいの窓口｜何度でも無料相談／',
       category: 'house',
       expectedPayoutYen: 12500,
       status: 'pending',

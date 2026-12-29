@@ -83,22 +83,42 @@
   }
 
   function getActiveVariant() {
+    var cfg = window.NURSE_GUIDE_CONFIG || {};
+    var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
+    if (forced && cfg.abVariants && cfg.abVariants[forced]) return forced;
     var params = readSavedParams();
     var raw = (params.v || '').toLowerCase().trim();
-    var cfg = window.NURSE_GUIDE_CONFIG || {};
     return (cfg.abVariants && cfg.abVariants[raw]) ? raw : '';
+  }
+
+  function resolveEffectiveAff(affId) {
+    var cfg = window.NURSE_GUIDE_CONFIG || {};
+    var affiliates = cfg.affiliates || {};
+    var aff = affiliates[affId];
+    if (aff && !aff.url && aff.fallbackId && affiliates[aff.fallbackId]) {
+      return { id: aff.fallbackId, requestedId: affId, aff: affiliates[aff.fallbackId], isFallback: true };
+    }
+    return { id: affId, requestedId: affId, aff: aff || null, isFallback: false };
   }
 
   function resolveAffId(affId, placement) {
     var cfg = window.NURSE_GUIDE_CONFIG || {};
     var vKey = getActiveVariant();
-    // ?v=a〜g 指定時、メイン導線（nursesenka枠・hero/sticky/exit等の主要CTA）をバリアント指定案件へ切替
+    // ?v=a〜e または独立パス指定時、メイン導線（nursesenka枠・rank1_main・bottom_rank1・sticky_bar・jobカード等）のみバリアント指定案件へ切替
+    // ※ rank2_main / rank3_main を誤マッチさせないよう完全プレフィックス一致にする
     if (vKey && cfg.abVariants && cfg.abVariants[vKey] && cfg.abVariants[vKey].primaryAffId) {
-      if (affId === 'nursesenka' || (placement && /hero|sticky|exit|main|primary/i.test(placement))) {
-        return cfg.abVariants[vKey].primaryAffId;
+      var targetId = resolveEffectiveAff(cfg.abVariants[vKey].primaryAffId).id;
+      if (placement === 'rank2_main') {
+        return (affId === 'levwell' && targetId === 'levwell') ? 'nursesenka' : resolveEffectiveAff(affId).id;
+      }
+      if (placement === 'rank3_main') {
+        return resolveEffectiveAff(affId).id;
+      }
+      if (affId === 'nursesenka' || (placement && /^(rank1_main|bottom_rank1|hero|sticky_bar|exit|primary|job_)/i.test(placement))) {
+        return targetId;
       }
     }
-    return affId;
+    return resolveEffectiveAff(affId).id;
   }
 
   function buildTrackedUrl(baseUrl, affId, placement, extraArea) {
@@ -294,50 +314,74 @@
     return eventId;
   }
 
+  function paintBrandCard(cardEl, aff, isRank1) {
+    if (!cardEl || !aff) return;
+    var strip = cardEl.querySelector('.brand-rank-strip');
+    if (strip && aff.themeColor) {
+      strip.style.background = aff.themeColor;
+    }
+    var stripSpan = cardEl.querySelector('.brand-rank-strip span');
+    if (stripSpan && aff.badge) stripSpan.textContent = (isRank1 ? '人気 No.1｜' : '併用おすすめ｜') + aff.badge.replace(/^人気 No\.1｜/, '');
+    var svg = cardEl.querySelector('.brand-logo-svg');
+    if (svg && aff.logoSvg) svg.innerHTML = aff.logoSvg;
+    var logoMain = cardEl.querySelector('.brand-logo-main');
+    if (logoMain) {
+      logoMain.textContent = aff.name;
+      if (aff.themeColor) logoMain.style.color = aff.themeColor;
+    }
+    var logoSub = cardEl.querySelector('.brand-logo-sub');
+    if (logoSub && aff.subName) logoSub.textContent = aff.subName;
+    var vals = cardEl.querySelectorAll('.highlight-val');
+    if (aff.highlights && vals.length) {
+      aff.highlights.forEach(function (hv, i) {
+        if (vals[i]) vals[i].textContent = hv;
+      });
+    }
+    var descEl = cardEl.querySelector('.brand-desc');
+    if (descEl && aff.desc) descEl.textContent = aff.desc;
+    var cta = cardEl.querySelector('a.cta-btn');
+    if (cta && aff.ctaText) {
+      cta.innerHTML = aff.ctaText + '<span class="cta-btn-sub">' + (aff.ctaSub || '利用無料（公式サイトへ）') + '</span>';
+      if (aff.themeColor) {
+        cta.style.background = aff.themeColor;
+      }
+    }
+  }
+
   function applyVariantVisuals() {
     var cfg = window.NURSE_GUIDE_CONFIG || {};
     var vKey = getActiveVariant();
     if (!vKey || !cfg.abVariants || !cfg.abVariants[vKey]) return;
-    var primaryId = cfg.abVariants[vKey].primaryAffId;
-    var aff = cfg.affiliates && cfg.affiliates[primaryId];
+    var resolved = resolveEffectiveAff(cfg.abVariants[vKey].primaryAffId);
+    var aff = resolved.aff;
     if (!aff) return;
 
-    // 1位カード（#rank1）の見た目・社名・特徴・ボタン文言を飛び先案件と100%一致させる
-    var rank1 = document.getElementById('rank1');
-    if (rank1) {
-      var stripSpan = rank1.querySelector('.brand-rank-strip span');
-      if (stripSpan && aff.badge) stripSpan.textContent = aff.badge;
-      var logoMain = rank1.querySelector('.brand-logo-main');
-      if (logoMain) logoMain.textContent = aff.name;
-      var logoSub = rank1.querySelector('.brand-logo-sub');
-      if (logoSub && aff.subName) logoSub.textContent = aff.subName;
-      var vals = rank1.querySelectorAll('.highlight-val');
-      if (aff.highlights && vals.length) {
-        aff.highlights.forEach(function (hv, i) {
-          if (vals[i]) vals[i].textContent = hv;
-        });
-      }
-      var descEl = rank1.querySelector('.brand-desc');
-      if (descEl && aff.desc) descEl.textContent = aff.desc;
+    // 1位カード（#rank1）のロゴ・色・見出し・特徴・ボタン文言を飛び先案件と100%一致させる
+    paintBrandCard(document.getElementById('rank1'), aff, true);
+
+    // 重複防止：1位がレバウェル看護(?v=b)のとき、2位カード(#rank2)をナース専科へ入れ替えて重複0件保証
+    if (resolved.id === 'levwell' && cfg.affiliates && cfg.affiliates.nursesenka) {
+      paintBrandCard(document.getElementById('rank2'), cfg.affiliates.nursesenka, false);
     }
 
-    // 追従バー左側のサービス名テキストも飛び先案件へ完全同期
+    // 追従バー左側のサービス名テキスト・色も飛び先案件へ完全同期
     var stickyNameEl = document.querySelector('#stickyCtaBar .sticky-cta-text span');
     if (stickyNameEl && aff.name) {
       stickyNameEl.textContent = aff.name + '（無料）';
+      if (aff.themeColor) stickyNameEl.style.color = aff.themeColor;
     }
 
     // 主力CTAボタン（rank1_main / bottom_rank1 / sticky_bar）の表示文言も完全同期
     document.querySelectorAll('a[data-aff-id]').forEach(function (anchor) {
       var placement = anchor.getAttribute('data-placement') || '';
       var affId = anchor.getAttribute('data-aff-id');
-      if (affId === 'nursesenka' || /rank1|bottom_rank1|sticky|hero|main/i.test(placement)) {
-        if (placement === 'sticky_bar') {
-          if (aff.stickyText) anchor.textContent = aff.stickyText;
-        } else if (placement === 'rank1_main' || placement === 'bottom_rank1') {
-          if (aff.ctaText) {
-            anchor.innerHTML = aff.ctaText + '<span class="cta-btn-sub">' + (aff.ctaSub || '利用無料（公式サイトへ）') + '</span>';
-          }
+      if (placement === 'sticky_bar') {
+        if (aff.stickyText) anchor.textContent = aff.stickyText;
+        if (aff.themeColor) anchor.style.background = aff.themeColor;
+      } else if (placement === 'bottom_rank1') {
+        if (aff.ctaText) {
+          anchor.innerHTML = aff.ctaText + '<span class="cta-btn-sub">' + (aff.ctaSub || '利用無料（公式サイトへ）') + '</span>';
+          if (aff.themeColor) anchor.style.background = aff.themeColor;
         }
       }
     });

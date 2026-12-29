@@ -64,9 +64,11 @@
   }
 
   function getActiveVariant() {
+    const variants = (window.SITE_CONFIG && window.SITE_CONFIG.abVariants) || {};
+    const forced = (typeof window.__FORCED_VARIANT__ === "string" ? window.__FORCED_VARIANT__ : "").toLowerCase().trim();
+    if (forced && variants[forced]) return forced;
     const params = getStoredParams();
     const raw = String(params.v || "").toLowerCase().trim();
-    const variants = (window.SITE_CONFIG && window.SITE_CONFIG.abVariants) || {};
     return variants[raw] ? raw : "";
   }
 
@@ -290,7 +292,23 @@
     }
   }
 
+  function propagateVariantToInternalLinks() {
+    const vKey = getActiveVariant();
+    const params = getStoredParams();
+    document.querySelectorAll('a[href*="chat.html"]').forEach((a) => {
+      try {
+        const u = new URL(a.getAttribute("href"), window.location.href);
+        if (vKey) u.searchParams.set("v", vKey);
+        ["fbclid", "gclid", "yclid", "ldtag_cl", "utm_source", "utm_medium", "utm_campaign"].forEach((k) => {
+          if (params[k] && !u.searchParams.has(k)) u.searchParams.set(k, params[k]);
+        });
+        a.setAttribute("href", u.pathname + u.search + u.hash);
+      } catch (e) {}
+    });
+  }
+
   function decorateAffiliateLinks() {
+    propagateVariantToInternalLinks();
     applyRankingOrderByVariant();
     document.querySelectorAll("a[data-affiliate]").forEach((anchor) => {
       const key = anchor.getAttribute("data-affiliate");
