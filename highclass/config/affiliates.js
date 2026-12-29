@@ -1,10 +1,10 @@
 /**
- * ハイキャリちゃん（レーンF：コンサル・ITハイクラス転職専門）
- * 案件別ABテストURL（?v=a〜?v=g）＆見た目・ロゴ・テーマ色・ボタン文言・診断結果完全連動設定
+ * ハイキャリEX（レーンF：ハイクラス・コンサル・IT転職エージェント比較）
+ * 案件別ABテストURL（?v=a〜?v=g）＆比較表・1位レビュー・ロゴ・色・ボタン文言完全連動設定
  */
 window.LANE_F_CONFIG = {
-  siteName: 'ハイキャリちゃん',
-  operatorName: 'ハイキャリちゃん運営事務局',
+  siteName: 'ハイキャリEX',
+  operatorName: 'ハイキャリEX運営事務局',
   tags: (function () {
     var host = (typeof window !== 'undefined' && window.location && window.location.hostname) ? window.location.hostname : '';
     var isProd = host === 'nextchoice.jp' || host.endsWith('.nextchoice.jp');

@@ -83,8 +83,11 @@
     if (progressBar) progressBar.style.width = `${answeredCount === 0 ? 12 : Math.round((answeredCount / 3) * 100)}%`;
   }
 
+  let userInteracted = false;
+
   function scrollBottom() {
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    if (!userInteracted || !stream || !stream.lastElementChild) return;
+    stream.lastElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   function createBotRow(innerHtml) {
@@ -111,6 +114,7 @@
   }
 
   function appendUserBubble(text) {
+    userInteracted = true;
     const row = document.createElement("div");
     row.className = "msg-row is-user";
     row.innerHTML = `<div class="bubble"></div>`;

@@ -263,40 +263,108 @@
   }
 
   function renderCompareSummaryCard(orderedKeys) {
-    const listEl = document.getElementById("compare-summary-list");
     const affMap = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates) || {};
-    if (!listEl || !orderedKeys || !orderedKeys.length) return;
+    if (!orderedKeys || !orderedKeys.length) return;
     const top3 = orderedKeys.slice(0, 3);
-    listEl.innerHTML = top3.map((key, idx) => {
-      const a = affMap[key];
-      if (!a) return "";
-      const rankNum = idx + 1;
-      const badgeCls = rankNum === 1 ? "is-1" : rankNum === 2 ? "is-2" : "is-3";
-      return `
-        <div class="cmp-row${rankNum === 1 ? " is-first" : ""}" data-cmp-key="${key}">
-          <div class="cmp-row-top">
-            <div class="cmp-row-brand"><span class="cmp-rank-badge ${badgeCls}">${rankNum}位</span><strong>${a.shortName || a.name}</strong></div>
-            <span class="cmp-pill">${a.comparePill || "厳選比較"}</span>
+
+    const listEl = document.getElementById("compare-summary-list");
+    if (listEl) {
+      listEl.innerHTML = top3.map((key, idx) => {
+        const a = affMap[key];
+        if (!a) return "";
+        const rankNum = idx + 1;
+        const badgeCls = rankNum === 1 ? "is-1" : rankNum === 2 ? "is-2" : "is-3";
+        return `
+          <div class="cmp-row${rankNum === 1 ? " is-first" : ""}" data-cmp-key="${key}">
+            <div class="cmp-row-top">
+              <div class="cmp-row-brand"><span class="cmp-rank-badge ${badgeCls}">${rankNum}位</span><strong>${a.shortName || a.name}</strong></div>
+              <span class="cmp-pill">${a.comparePill || "厳選比較"}</span>
+            </div>
+            <div class="cmp-row-grid">
+              <div class="cmp-cell"><span>対象年収</span><strong>${a.compareIncome || a.targetIncome || "年収500万円〜"}</strong></div>
+              <div class="cmp-cell"><span>最大の強み</span><strong>${a.compareStrength || a.badge || "オンライン無料相談"}</strong></div>
+            </div>
           </div>
-          <div class="cmp-row-grid">
-            <div class="cmp-cell"><span>対象年収</span><strong>${a.compareIncome || a.targetIncome || "年収500万円〜"}</strong></div>
-            <div class="cmp-cell"><span>最大の強み</span><strong>${a.compareStrength || a.badge || "オンライン無料相談"}</strong></div>
-          </div>
-        </div>
-      `;
-    }).join("");
+        `;
+      }).join("");
+    }
+
+    // FV直下の王冠付きクイック比較リスト（sec-comparison.net完全TTP）もA〜G連動
+    const quickEl = document.getElementById("fv-quick-list");
+    if (quickEl) {
+      quickEl.innerHTML = top3.map((key, idx) => {
+        const a = affMap[key];
+        if (!a) return "";
+        const rankNum = idx + 1;
+        const url = buildTrackedAffiliateUrl(key, rankNum === 1 ? "fv_quick_1" : "fv_quick_" + key);
+        return `
+          <a class="fv-q-item${rankNum === 1 ? " is-first" : ""}" href="${url}" target="_blank" rel="noopener noreferrer nofollow sponsored" data-affiliate="${key}" data-placement="${rankNum === 1 ? "fv_quick_1" : "fv_quick_" + key}">
+            <div class="fv-q-logo" style="background:${a.brandColor || "#0f6b3a"};">
+              <span class="fv-q-crown">${rankNum}位</span>
+              <strong>${a.logoMark || "★"}</strong>
+            </div>
+            <div class="fv-q-info">
+              <div class="fv-q-name">${a.name}</div>
+              <div class="fv-q-tag">${a.comparePill || "厳選比較"}｜${a.compareIncome || "年収500万円〜"}</div>
+              <p class="fv-q-copy">${a.catchCopy || a.summaryDesc || ""}</p>
+            </div>
+            <span class="fv-q-arrow" aria-hidden="true">▶</span>
+          </a>
+        `;
+      }).join("");
+    }
+
+    // 横並び比較一覧表（fudousan-toushi-hikaku.com完全TTP）もA〜G連動
+    const tblBody = document.getElementById("invest-compare-tbody");
+    if (tblBody) {
+      tblBody.innerHTML = top3.map((key, idx) => {
+        const a = affMap[key];
+        if (!a) return "";
+        const rankNum = idx + 1;
+        const url = buildTrackedAffiliateUrl(key, rankNum === 1 ? "table_1" : "table_" + key);
+        return `
+          <tr class="${rankNum === 1 ? "is-first" : ""}">
+            <td>
+              <span class="tbl-rank is-${rankNum}">${rankNum}位</span>
+              <strong>${a.shortName || a.name}</strong>
+            </td>
+            <td><strong>${a.metric1Val || a.comparePill || "高水準"}</strong></td>
+            <td>${a.compareIncome || "年収500万円〜"}</td>
+            <td>${a.compareStrength || a.badge || "オンライン相談"}</td>
+            <td><a class="tbl-cta" href="${url}" target="_blank" rel="noopener noreferrer nofollow sponsored" data-affiliate="${key}" data-placement="${rankNum === 1 ? "table_1" : "table_" + key}">公式サイト ›</a></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // 追従バー（1位社名連動）
+    const stickyTop = affMap[top3[0]];
+    const stickyBtn = document.getElementById("sticky-primary-btn");
+    if (stickyTop && stickyBtn) {
+      stickyBtn.setAttribute("data-affiliate", top3[0]);
+      stickyBtn.setAttribute("href", buildTrackedAffiliateUrl(top3[0], "sticky"));
+      stickyBtn.textContent = (stickyTop.shortName || stickyTop.name) + "の公式サイトへ ›";
+    }
   }
 
   function applyRankingOrderByVariant() {
     const ranking = document.getElementById("ranking");
     const primaryKey = getVariantPrimaryKey();
-    if (!ranking || !primaryKey || ranking.dataset.variantApplied === primaryKey) return;
-    ranking.dataset.variantApplied = primaryKey;
-
+    if (!primaryKey) return;
     const resolved = getResolvedAffiliate(primaryKey, "primary");
     const displayKey = resolved.key;
     const aff = resolved.aff;
     if (!aff) return;
+
+    // chat.html等（#rankingが無いページ）でも比較一覧表の1位をバリアント連動する
+    if (!ranking) {
+      const order = [displayKey];
+      ["renosy", "jpreturns", "glm"].forEach((k) => { if (!order.includes(k)) order.push(k); });
+      renderCompareSummaryCard(order);
+      return;
+    }
+    if (ranking.dataset.variantApplied === primaryKey) return;
+    ranking.dataset.variantApplied = primaryKey;
 
     const boxes = [...ranking.querySelectorAll(".offer-box")];
     const existingBox = boxes.find((b) => b.getAttribute("data-offer-card") === displayKey || b.querySelector(`a[data-affiliate="${displayKey}"]`));
