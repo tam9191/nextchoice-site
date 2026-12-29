@@ -1,21 +1,25 @@
 /* ==========================================================================
-   図面ちゃん 案B（16画面商業級縦読み漫画 × 2026最新金利・控除突破 × 地域地図型）専用CSS
-   手本TTP：ローコストStyle こまちの賢い家づくり（44件・法人100件超）× 知識ゼロからの家づくり（45件）
+   図面ちゃん 案B（商業級縦読み漫画 × 見積書膨張回収 × 後半漫画連動リッチデザイン）専用CSS
    ========================================================================== */
 
 :root {
-  --bg-outer: #ebe4d9;
+  --bg-outer: #e7dfd3;
   --bg-page: #ffffff;
-  --bg-soft: #fcf8f2;
-  --ink-main: #2d221c;
-  --ink-sub: #5f4e44;
-  --ink-muted: #88776c;
-  --orange-hi: #f26c1d;
-  --orange-dark: #c94e08;
-  --gold-hi: #fff099;
-  --green-ok: #268452;
-  --green-soft: #e9f7ef;
-  --line-soft: #e8dfd4;
+  --bg-soft: #fbf6ee;
+  --bg-warm: #fff6e8;
+  --ink-main: #281d17;
+  --ink-sub: #59473d;
+  --ink-muted: #847368;
+  --espresso: #2f1f16;
+  --espresso-mid: #473023;
+  --orange-hi: #f26419;
+  --orange-dark: #c44406;
+  --crimson: #c92a2a;
+  --gold-hi: #ffe97d;
+  --gold-deep: #d99b18;
+  --green-ok: #1f7a4a;
+  --green-soft: #e8f6ee;
+  --line-soft: #e6dacb;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -27,12 +31,12 @@ html {
 
 body.zumen-b {
   margin: 0;
-  padding: 0 0 88px;
+  padding: 0 0 90px;
   font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
   color: var(--ink-main);
   background: var(--bg-outer);
-  line-height: 1.72;
-  font-size: 17px;
+  line-height: 1.7;
+  font-size: 16.5px;
 }
 
 .manga-shell {
@@ -40,35 +44,40 @@ body.zumen-b {
   max-width: 480px;
   margin: 0 auto;
   background: var(--bg-page);
-  box-shadow: 0 0 36px rgba(40, 28, 20, 0.14);
+  box-shadow: 0 0 40px rgba(34, 22, 14, 0.16);
   overflow-x: hidden;
 }
 
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 
-/* 極薄PRバー（こまち準拠：漫画1コマ目を即視界に入れるため最小高さ） */
+/* 極薄PRバー（漫画1話1コマ目をファーストビュー内へ即引き込む） */
 .pr-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 5px 12px;
-  background: #faf6ee;
-  border-bottom: 1px solid #eadfd0;
-  font-size: 11.5px;
-  color: var(--ink-sub);
+  background: var(--espresso);
+  color: #f4e8d8;
+  font-size: 11px;
   font-weight: 700;
 }
 .pr-strip a {
   text-decoration: none;
   font-weight: 800;
-  color: var(--ink-main);
+  color: #fff;
+}
+.pr-strip span {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
 }
 
-/* 冒頭スリム帯バナー */
+/* 感情直撃FVインパクトバナー */
 .hero-banner-wrap {
-  background: #faf6ee;
-  border-bottom: 2px solid #e6d7c4;
+  background: #1a1210;
+  border-bottom: 3px solid var(--orange-hi);
 }
 .hero-banner-wrap img {
   width: 100%;
@@ -77,36 +86,76 @@ a { color: inherit; }
 /* 漫画ストリップ（余白極小・全幅没入縦読み） */
 .manga-strip {
   background: #ffffff;
-  padding: 6px 6px 0;
+  padding: 6px 5px 0;
 }
 .manga-page {
   width: 100%;
   margin: 0 auto 10px;
-  border-radius: 4px;
+  border-radius: 3px;
   display: block;
 }
-.manga-mid-cta {
-  padding: 12px 14px 18px;
-  text-align: center;
-  background: linear-gradient(180deg, #fffaf2 0%, #ffffff 100%);
+
+/* 後半の漫画カット（枠線つき商業漫画仕様で世界観を一切切らさない） */
+.manga-bridge-cut {
+  margin: 0 0 18px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2.5px solid var(--espresso);
+  box-shadow: 0 8px 20px rgba(40, 26, 18, 0.14);
+  background: #fff;
 }
-.manga-note {
-  margin: 0;
-  padding: 8px 14px 14px;
-  font-size: 11px;
-  line-height: 1.55;
-  color: var(--ink-muted);
-  background: #fcfaf6;
-  border-top: 1px solid #efe7dc;
-  border-bottom: 1px solid #efe7dc;
+.manga-bridge-cut img {
+  width: 100%;
+  display: block;
 }
 
-/* 立体オレンジCTA（こまち終盤ボタン完全TTP） */
+/* 締め漫画フル幅（最後にひとつだけ！） */
+.closing-manga-wrap {
+  background: linear-gradient(180deg, #fffaf2 0%, #fff3df 100%);
+  padding: 14px 6px 6px;
+  border-top: 3px solid var(--orange-hi);
+}
+.closing-manga-wrap .manga-page {
+  margin-bottom: 0;
+  box-shadow: 0 8px 24px rgba(40, 26, 18, 0.14);
+}
+.down-arrow-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0 4px;
+  color: var(--orange-dark);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.down-arrow-cue .chev {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-right: 4px solid var(--orange-hi);
+  border-bottom: 4px solid var(--orange-hi);
+  transform: rotate(45deg);
+  margin-top: 2px;
+}
+
+/* 立体オレンジCTA */
+.manga-mid-cta {
+  padding: 16px 14px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, #fff7ea 0%, #ffffff 100%);
+}
 .b-cta-micro {
-  font-size: 14px;
+  display: inline-block;
+  font-size: 13px;
   font-weight: 900;
   color: var(--orange-dark);
-  margin-bottom: 8px;
+  background: #fff0d6;
+  border: 1.5px solid #f2c48d;
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
 }
 .b-cta-btn {
   position: relative;
@@ -115,117 +164,246 @@ a { color: inherit; }
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 15px 18px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ff9933 0%, #eb6012 100%);
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ff9933 0%, #ea5b0c 58%, #d64804 100%);
   color: #fff;
   text-decoration: none;
-  box-shadow: 0 6px 0 #b34204, 0 12px 24px rgba(235, 96, 18, 0.32);
-  border: 2.5px solid #fff5db;
+  box-shadow: 0 6px 0 #993200, 0 12px 24px rgba(214, 72, 4, 0.34);
+  border: 2px solid #ffe7b8;
   overflow: hidden;
   transition: transform 0.14s ease;
 }
 .b-cta-btn:active {
   transform: translateY(3px);
-  box-shadow: 0 3px 0 #b34204;
+  box-shadow: 0 3px 0 #993200;
 }
 .b-cta-sub {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 900;
-  background: #fff3b0;
-  color: #8f3400;
+  background: #fff4b3;
+  color: #7c2d00;
   padding: 2px 12px;
   border-radius: 999px;
   margin-bottom: 5px;
 }
 .b-cta-main {
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 900;
   letter-spacing: 0.02em;
   line-height: 1.25;
 }
 
+/* リッチな雑誌風セクション帯見出し */
+.band-heading {
+  background: linear-gradient(135deg, var(--espresso) 0%, #4b3122 100%);
+  color: #fff;
+  text-align: center;
+  padding: 18px 14px 16px;
+  position: relative;
+  border-top: 3px solid var(--gold-deep);
+  border-bottom: 3px solid var(--orange-hi);
+}
+.band-heading .band-kicker {
+  display: inline-block;
+  background: var(--orange-hi);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 2px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+  margin-bottom: 7px;
+}
+.band-heading h2 {
+  margin: 0;
+  font-size: 19.5px;
+  font-weight: 900;
+  line-height: 1.42;
+  color: #fff;
+}
+.band-heading h2 em {
+  font-style: normal;
+  color: var(--gold-hi);
+}
+
 /* 終盤エディトリアル納得ゾーン */
 .closing-sec {
-  padding: 24px 16px;
+  padding: 22px 14px 26px;
   background: #ffffff;
 }
 .closing-sec-cream {
-  padding: 24px 16px;
+  padding: 22px 14px 26px;
   background: var(--bg-soft);
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
+  background-image:
+    linear-gradient(to right, rgba(160, 130, 100, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 130, 100, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 .hl-y {
-  background: linear-gradient(transparent 55%, var(--gold-hi) 55%);
+  background: linear-gradient(transparent 56%, var(--gold-hi) 56%);
   padding: 0 3px;
-}
-.voice-card {
-  background: #fff;
-  border: 1.5px solid #e7d9c6;
-  border-radius: 16px;
-  padding: 14px 15px;
-  margin-bottom: 12px;
-  box-shadow: 0 4px 14px rgba(45, 34, 28, 0.06);
-}
-.voice-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
-.voice-title {
-  font-size: 16px;
   font-weight: 900;
-  color: var(--orange-dark);
-  margin: 0;
-}
-.voice-who {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-muted);
-  background: #f5efe6;
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-.voice-card p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--ink-main);
 }
 
-/* 最後の二者択一（こまち・知識ゼロ共通の鉄板クロージング） */
-.last-choice {
-  background: #fff8ee;
-  border: 2px solid #f0c28c;
-  border-radius: 18px;
-  padding: 18px 16px;
+/* 3つの理由：雑誌エディトリアル高品質カード（チープな素朴枠を完全廃止） */
+.reason-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #dfcfbc;
+  box-shadow: 0 8px 20px rgba(45, 31, 22, 0.08);
+  margin-bottom: 16px;
+}
+.reason-card:last-of-type { margin-bottom: 0; }
+.reason-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, var(--espresso) 0%, #4b3122 100%);
+  padding: 11px 14px;
+  color: #fff;
+}
+.reason-num {
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #ffd75e 0%, #e5a317 100%);
+  color: #3b2000;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 4px 9px;
+  border-radius: 6px;
+  line-height: 1.15;
+  text-align: center;
+}
+.reason-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.38;
+  color: #fff;
+}
+.reason-body {
+  padding: 14px 15px 13px;
+}
+.reason-body p {
+  margin: 0 0 11px;
+  font-size: 14.8px;
+  line-height: 1.68;
+  color: var(--ink-main);
+}
+.reason-proof {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--green-soft);
+  border-left: 4px solid var(--green-ok);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12.8px;
+  font-weight: 800;
+  color: #145431;
+}
+
+/* 3ステップ：接続ライン付きリッチタイムライン */
+.steps-wrap {
+  padding: 22px 14px 26px;
+  background: #ffffff;
+}
+.steps-b {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.steps-b li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #fffcf7;
+  border: 2px solid #e5d5c1;
+  border-radius: 14px;
+  padding: 14px 14px;
+  box-shadow: 0 5px 14px rgba(45, 31, 22, 0.06);
   margin-bottom: 18px;
 }
-.last-choice-badge {
-  display: inline-block;
-  background: #df6a26;
+.steps-b li:last-child { margin-bottom: 0; }
+.steps-b li:not(:last-child)::after {
+  content: "▼";
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--orange-hi);
+  line-height: 1;
+}
+.step-num {
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #279159 0%, #196b3f 100%);
   color: #fff;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 900;
-  padding: 3px 12px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 #10492a;
+}
+.step-txt strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 900;
+  color: var(--ink-main);
+  margin-bottom: 3px;
+  line-height: 1.38;
+}
+.step-txt span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink-sub);
+  line-height: 1.55;
+}
+
+/* 特典チケットバナー（リッチなゴールド券面風・米印は下部へ） */
+.gift-ticket {
+  margin-top: 18px;
+  background: linear-gradient(135deg, #fff9e3 0%, #ffedc2 100%);
+  border: 2px solid #d99b18;
+  border-radius: 14px;
+  padding: 14px 14px 12px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(180, 120, 10, 0.14);
+}
+.gift-ticket-tag {
+  display: inline-block;
+  background: var(--crimson);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 10px;
   border-radius: 999px;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
-.last-choice p {
-  margin: 0 0 10px;
-  font-size: 16px;
+.gift-ticket-main {
+  font-size: 15px;
+  font-weight: 900;
+  color: #6b3800;
+  line-height: 1.45;
+}
+.gift-ticket-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #876338;
   font-weight: 700;
-  line-height: 1.68;
 }
-.last-choice p:last-child { margin-bottom: 0; }
 
 /* 選択済み軸フィードバック帯 */
 .axis-selected-banner {
   background: var(--green-soft);
-  border: 1.5px solid var(--green-ok);
-  color: #165934;
+  border: 2px solid var(--green-ok);
+  color: #145431;
   font-size: 13.5px;
   font-weight: 900;
   text-align: center;
@@ -234,40 +412,57 @@ a { color: inherit; }
   margin-bottom: 14px;
 }
 
-/* エリアタップ＆日本地図9地域カード（こまち＋マイホームズ完全融合） */
+/* エリアタップ＆全国マップボックス（リッチな濃茶ヘッダー＋立体ボタン） */
 .map-box {
   background: #fff;
-  border: 2.5px solid var(--orange-hi);
-  border-radius: 20px;
-  padding: 18px 14px;
-  box-shadow: 0 8px 24px rgba(45, 34, 28, 0.08);
+  border: 2.5px solid var(--espresso);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(40, 26, 18, 0.14);
+}
+.map-box-head {
+  background: linear-gradient(135deg, var(--espresso) 0%, #4b3122 100%);
+  color: #fff;
+  text-align: center;
+  padding: 16px 14px 14px;
+  border-bottom: 3px solid var(--orange-hi);
 }
 .map-title {
-  text-align: center;
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 900;
   margin: 0 0 4px;
   line-height: 1.4;
+  color: #fff;
+}
+.map-title em {
+  font-style: normal;
+  color: var(--gold-hi);
 }
 .map-sub {
-  text-align: center;
-  font-size: 13px;
-  color: var(--ink-sub);
-  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: #f0dfd0;
+  margin: 0;
   font-weight: 700;
 }
-.region-label {
-  font-size: 13.5px;
-  font-weight: 900;
-  color: var(--ink-main);
-  padding-left: 8px;
-  border-left: 4px solid var(--orange-hi);
-  margin: 12px 0 8px;
+.map-box-body {
+  padding: 14px 14px 18px;
+  background: #fffcf8;
 }
+.region-label {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--espresso);
+  padding: 4px 10px;
+  background: #f5eadb;
+  border-left: 4px solid var(--orange-hi);
+  border-radius: 4px;
+  margin: 12px 0 9px;
+}
+.region-label:first-child { margin-top: 2px; }
 .pref-grid-b {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 9px;
 }
 .pref-btn-b {
   display: flex;
@@ -275,14 +470,20 @@ a { color: inherit; }
   justify-content: space-between;
   padding: 12px 13px;
   border-radius: 12px;
-  background: linear-gradient(180deg, #ff8b30 0%, #e15c10 100%);
+  background: linear-gradient(180deg, #ff9436 0%, #e45c0f 100%);
   color: #fff;
   text-decoration: none;
   font-size: 15.5px;
   font-weight: 900;
-  box-shadow: 0 4px 0 #a84005;
+  box-shadow: 0 4px 0 #a33b00;
+  border: 1.5px solid #ffd8a8;
+  transition: transform 0.12s ease;
 }
-.pref-btn-b small { font-size: 11px; opacity: 0.92; }
+.pref-btn-b:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #a33b00;
+}
+.pref-btn-b small { font-size: 11px; opacity: 0.94; font-weight: 800; }
 
 .japan-9-grid {
   display: grid;
@@ -291,73 +492,34 @@ a { color: inherit; }
   margin-top: 8px;
 }
 .jp-chip {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 10px 6px;
+  min-height: 44px;
+  padding: 8px 6px;
   border-radius: 10px;
-  background: #f2f8f4;
-  border: 1.5px solid #359460;
-  color: #195e37;
-  font-size: 13px;
+  background: #f0f8f3;
+  border: 1.5px solid #2b8a57;
+  color: #155934;
+  font-size: 12.5px;
   font-weight: 900;
+  line-height: 1.3;
   text-decoration: none;
 }
 
-/* 3ステップ＆特典 */
-.steps-b {
-  list-style: none;
-  padding: 0;
-  margin: 12px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.steps-b li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  background: #fff;
-  border: 1px solid var(--line-soft);
-  border-radius: 12px;
-  padding: 11px 12px;
-}
-.step-num {
-  background: var(--green-ok);
-  color: #fff;
-  font-size: 11.5px;
-  font-weight: 900;
-  padding: 4px 8px;
-  border-radius: 7px;
-  white-space: nowrap;
-}
-.step-txt strong { display: block; font-size: 15px; margin-bottom: 2px; }
-.step-txt span { display: block; font-size: 13px; color: var(--ink-sub); line-height: 1.5; }
-.gift-b {
-  margin-top: 12px;
-  background: #fff8e1;
-  border: 2px dashed #e69d1e;
-  border-radius: 12px;
-  padding: 11px 12px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 900;
-  color: #8c4b00;
-}
-
-/* 4軸選択ポップアップモーダル（知識ゼロからの家づくり45件稼働のキラー仕掛け完全TTP） */
+/* 4軸選択ポップアップモーダル */
 .axis-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(20, 14, 10, 0.72);
+  background: rgba(20, 14, 10, 0.74);
   display: none;
   align-items: center;
   justify-content: center;
   padding: 16px;
   z-index: 200;
 }
-.axis-modal-backdrop.is-open {
-  display: flex;
-}
+.axis-modal-backdrop.is-open { display: flex; }
 .axis-modal-card {
   position: relative;
   width: 100%;
@@ -375,7 +537,7 @@ a { color: inherit; }
   height: 32px;
   border-radius: 50%;
   border: 2px solid #fff;
-  background: rgba(35, 25, 20, 0.72);
+  background: rgba(35, 25, 20, 0.74);
   color: #fff;
   font-size: 18px;
   font-weight: 900;
@@ -448,9 +610,7 @@ a { color: inherit; }
   font-weight: 900;
   color: #c74704;
 }
-.axis-modal-cta {
-  padding: 0 12px 14px;
-}
+.axis-modal-cta { padding: 0 12px 14px; }
 .axis-modal-btn {
   display: block;
   width: 100%;
@@ -465,36 +625,71 @@ a { color: inherit; }
   box-shadow: 0 4px 0 #a84005;
 }
 
-/* FAQ・フッター・追従バー */
+/* FAQ */
+.faq-b {
+  padding: 22px 14px 20px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line-soft);
+}
+.faq-b h2 {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0 0 14px;
+  color: var(--espresso);
+}
 .faq-b details {
   background: #fff;
-  border: 1px solid var(--line-soft);
+  border: 1.5px solid var(--line-soft);
   border-radius: 12px;
-  padding: 11px 14px;
+  padding: 12px 14px;
   margin-bottom: 9px;
 }
 .faq-b summary {
-  font-size: 15px;
+  font-size: 14.8px;
   font-weight: 800;
   cursor: pointer;
   list-style: none;
 }
 .faq-b details p {
   margin: 8px 0 0;
-  font-size: 14px;
+  font-size: 13.8px;
   color: var(--ink-sub);
   line-height: 1.65;
 }
-.lp-footer-b {
-  padding: 20px 16px 28px;
-  text-align: center;
-  font-size: 12px;
+
+/* 米印注記はFAQの下（フッター直前）へ完全集約して本文の熱量を一切切らない */
+.footnote-legal {
+  padding: 14px 14px 16px;
+  background: #f5f0e8;
+  border-top: 1px solid #e3d8c9;
+  font-size: 10.5px;
+  line-height: 1.6;
   color: var(--ink-muted);
-  background: #faf6ee;
-  border-top: 1px solid var(--line-soft);
+}
+.footnote-legal-title {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-sub);
+}
+.footnote-legal p {
+  margin: 0 0 5px;
+}
+.footnote-legal p:last-child { margin-bottom: 0; }
+
+/* フッター */
+.lp-footer-b {
+  padding: 18px 16px 28px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  background: #efe7dc;
+  border-top: 1px solid #ddd0bf;
 }
 .lp-footer-b a { color: var(--ink-sub); margin: 0 8px; }
 
+/* 追従CTAバー */
 .sticky-cta-b {
   position: fixed;
   left: 50%;
@@ -503,8 +698,8 @@ a { color: inherit; }
   width: 100%;
   max-width: 480px;
   background: rgba(255, 255, 255, 0.97);
-  border-top: 1.5px solid #e5d8c8;
-  box-shadow: 0 -6px 20px rgba(45, 34, 28, 0.14);
+  border-top: 2px solid #e6d7c4;
+  box-shadow: 0 -6px 22px rgba(45, 31, 22, 0.16);
   padding: 7px 14px calc(9px + env(safe-area-inset-bottom));
   z-index: 90;
 }
@@ -526,10 +721,10 @@ a { color: inherit; }
   width: 100%;
   padding: 12px 16px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ff8b30 0%, #e15c10 100%);
+  background: linear-gradient(180deg, #ff8f32 0%, #e1580d 100%);
   color: #fff;
   text-decoration: none;
   font-size: 16.5px;
   font-weight: 900;
-  box-shadow: 0 4px 0 #a84005;
+  box-shadow: 0 4px 0 #a33b00;
 }
