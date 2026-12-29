@@ -151,18 +151,27 @@ a { color: inherit; }
   padding: 16px 4px 12px;
 }
 .fv-hand-h1 {
-  margin: 0 0 6px;
+  margin: 0 0 7px;
   font-family: var(--font-hand);
-  font-size: 31px;
+  font-size: 29px;
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.32;
   color: var(--ink-brown);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+}
+.fv-loss-em {
+  color: #cf4520;
+  font-size: 33px;
+}
+.fv-loss-ul {
+  color: #cf4520;
+  background: linear-gradient(transparent 66%, var(--marker-y) 66%, var(--marker-y) 96%, transparent 96%);
+  padding: 0 4px;
 }
 .fv-hand-sub {
   margin: 0;
   font-family: var(--font-hand);
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #6b4e3c;
 }
