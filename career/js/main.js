@@ -1,129 +1,105 @@
 /**
- * ひるナース｜プログレッシブ・エンハンスメント対応 3問アンケートLP
- * - 初期HTML原則：JSオフ環境では結果エリアが最初から全表示される
- * - JS有効ブラウザでは初期ロード時に結果エリアを折りたたみ、3問回答で自動展開＆スクロール
- * - ASP提携後に officialLogoUrl が設定されれば自動で公式ロゴ画像へ差し替え
+ * ひるナース｜ストーリーLP バリアント文脈自動同期＆モザイク求人スワイプ制御
  */
 (function () {
   'use strict';
 
-  function hydrateOfficialLogos() {
+  function syncVariantStory() {
     var cfg = window.NURSE_GUIDE_CONFIG || {};
-    var affiliates = cfg.affiliates || {};
-    document.querySelectorAll('[data-logo-slot]').forEach(function (slot) {
-      var id = slot.getAttribute('data-logo-slot');
-      var aff = affiliates[id];
-      if (aff && aff.officialLogoUrl) {
-        slot.innerHTML =
-          '<img src="' +
-          aff.officialLogoUrl +
-          '" alt="' +
-          aff.name +
-          ' 公式ロゴ" style="max-height:54px;margin:0 auto;">';
-      }
-    });
-  }
+    var tr = window.NurseGuideTracking;
+    if (!tr || typeof tr.getActiveVariant !== 'function') return;
+    var vKey = tr.getActiveVariant();
+    if (!vKey || !cfg.abVariants || !cfg.abVariants[vKey]) return;
 
-  function initSurveyFlow() {
-    var answers = {};
-    var buttons = document.querySelectorAll('.survey-opt-btn');
-    var progressEl = document.getElementById('surveyProgress');
-    var submitBtn = document.getElementById('surveySubmitBtn');
-    var skipBtn = document.getElementById('surveySkipBtn');
-    var resultArea = document.getElementById('resultArea');
-    var resultHeadline = document.getElementById('resultHeadline');
-    var stickyBar = document.getElementById('stickyCtaBar');
-    if (!buttons.length || !resultArea) return;
+    var affId = tr.resolveAffId('nursesenka', 'rank1_main');
+    var aff = cfg.affiliates && cfg.affiliates[affId];
+    if (!aff) return;
 
-    // JS有効な実ブラウザのみ初期折りたたみ（JSオフ・クローラーでは初期HTML全表示を維持）
-    resultArea.classList.add('is-collapsed');
+    var setHtml = function (id, val) { var el = document.getElementById(id); if (el && val) el.innerHTML = val; };
+    var setText = function (id, val) { var el = document.getElementById(id); if (el && val) el.textContent = val; };
 
-    function updateSticky() {
-      if (!stickyBar || resultArea.classList.contains('is-collapsed')) return;
-      var rect = resultArea.getBoundingClientRect();
-      var show = rect.top < 120;
-      stickyBar.hidden = !show;
-      stickyBar.classList.toggle('is-visible', show);
+    setText('fvKicker', aff.fvKicker);
+    setHtml('fvBigNum', aff.fvBigNumHtml);
+    setText('fvSubLine', aff.fvSubLine);
+    setHtml('fvPhotoCopy', aff.fvPhotoCopyHtml);
+    setText('fvPrText', 'PR：' + aff.name);
+    setText('storyServiceName', aff.name);
+
+    var pillsEl = document.getElementById('fvPills');
+    if (pillsEl && aff.fvPills) {
+      pillsEl.innerHTML = aff.fvPills.map(function (p) { return '<span class="fv-pill">' + p + '</span>'; }).join('');
     }
 
-    function revealResult(shouldScroll) {
-      var cond = answers['2'] || '日勤・好条件';
-      var work = answers['3'] || '病院以外の職場';
-      if (resultHeadline) {
-        resultHeadline.innerHTML =
-          '<span class="marker">「' + cond + '」×「' + work + '」</span>を<br>叶えたいあなたにおすすめの探し方';
-      }
-      var wasCollapsed = resultArea.classList.contains('is-collapsed');
-      resultArea.classList.remove('is-collapsed');
-      if (wasCollapsed && shouldScroll) {
-        setTimeout(function () {
-          resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 120);
-      }
-      updateSticky();
-    }
-
-    function updateProgress() {
-      var answeredCount = Object.keys(answers).length;
-      var remain = Math.max(0, 3 - answeredCount);
-      if (progressEl) {
-        progressEl.textContent =
-          remain === 0 ? '3問回答完了！下に結果が開きました' : 'かんたん3問（あと ' + remain + ' 問）';
-      }
-      if (answeredCount === 3) {
-        revealResult(true);
-      }
-    }
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var q = btn.getAttribute('data-q');
-        var val = btn.getAttribute('data-val');
-        answers[q] = val;
-
-        document.querySelectorAll('.survey-opt-btn[data-q="' + q + '"]').forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle('is-selected', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        updateProgress();
-      });
+    document.querySelectorAll('a[data-placement="rank1_main"], a[data-placement="bottom_rank1"]').forEach(function (a) {
+      var main = a.querySelector('.cta-solid-main');
+      if (main) main.textContent = aff.ctaText + ' ▶';
     });
 
-    if (submitBtn) {
-      submitBtn.addEventListener('click', function () {
-        revealResult(true);
-      });
+    if (aff.isDispatchMode) {
+      setText('line1b', '私、正社員やめて長期派遣にしたら委員会も残業もゼロで毎週土日休みだよ〜✨');
+      setText('line1c', 'それがね、高時給の派遣だと時給2,200円とか普通にあって手取りほぼ変わらないよｗ');
+      setHtml('clinicMetrics',
+        '<div class="cm-cell"><span class="cm-lbl">高時給例</span><span class="cm-val">2,200円〜</span></div>' +
+        '<div class="cm-cell"><span class="cm-lbl">月収目安</span><span class="cm-val">35万円〜</span></div>' +
+        '<div class="cm-cell"><span class="cm-lbl">働き方</span><span class="cm-val">日勤・派遣</span></div>'
+      );
+      setText('clinicFoot', '週4〜5日・残業なし契約／委員会ゼロ／更新も自由');
+
+      var slot0 = document.querySelector('[data-job-slot="0"]');
+      if (slot0) {
+        var c0 = slot0.querySelector('.m-cat');
+        var pb = slot0.querySelector('.m-pay-big');
+        var ps = slot0.querySelector('.m-pay-sub');
+        var cd = slot0.querySelector('.m-cond');
+        if (c0) c0.textContent = '長期派遣・日勤クリニック';
+        if (pb) pb.textContent = '時給 2,200円〜';
+        if (ps) ps.textContent = '月収目安 35.2万円〜（週5日日勤）';
+        if (cd) cd.textContent = '残業なし契約／委員会ゼロ／更新自由';
+      }
     }
 
-    if (skipBtn) {
-      skipBtn.addEventListener('click', function () {
-        revealResult(true);
-      });
-    }
-
-    window.addEventListener('scroll', updateSticky, { passive: true });
+    var syncAlt = function (rowId, origAffId, placement) {
+      var row = document.getElementById(rowId);
+      if (!row) return;
+      var effId = tr.resolveAffId(origAffId, placement);
+      var aObj = cfg.affiliates && cfg.affiliates[effId];
+      if (!aObj) return;
+      var nm = row.querySelector('.alt-name');
+      var ds = row.querySelector('.alt-desc');
+      var btn = row.querySelector('a.alt-btn');
+      if (nm) nm.textContent = aObj.name;
+      if (ds) ds.textContent = aObj.subName;
+      if (btn) {
+        btn.setAttribute('href', tr.buildTrackedUrl(aObj.url, origAffId, placement, ''));
+        btn.textContent = '詳細を見る ▶';
+        if (aObj.themeColor) btn.style.background = aObj.themeColor;
+      }
+    };
+    syncAlt('rank2', 'levwell', 'rank2_main');
+    syncAlt('rank3', 'supernurse', 'rank3_main');
   }
 
-  function initJobCarousel() {
-    var track = document.getElementById('jobCarouselTrack');
-    var prevBtn = document.getElementById('jobPrevBtn');
-    var nextBtn = document.getElementById('jobNextBtn');
-    if (!track) return;
-
-    function scrollByCard(dir) {
-      var card = track.querySelector('.job-ticket');
-      var step = card ? card.getBoundingClientRect().width + 10 : 280;
-      track.scrollBy({ left: dir * step, behavior: 'smooth' });
-    }
-
-    if (prevBtn) prevBtn.addEventListener('click', function () { scrollByCard(-1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { scrollByCard(1); });
+  function initMosaicSwipe() {
+    var track = document.getElementById('mosaicTrack');
+    var dots = document.querySelectorAll('#swipeDots .swipe-dot');
+    if (!track || !dots.length) return;
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var idx = parseInt(dot.getAttribute('data-idx') || '0', 10);
+        var card = track.querySelectorAll('.m-sheet')[idx];
+        if (card) track.scrollTo({ left: card.offsetLeft - 14, behavior: 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', function () {
+      var card = track.querySelector('.m-sheet');
+      if (!card) return;
+      var idx = Math.round(track.scrollLeft / (card.offsetWidth + 10));
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
+    }, { passive: true });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    hydrateOfficialLogos();
-    initSurveyFlow();
-    initJobCarousel();
+    syncVariantStory();
+    initMosaicSwipe();
   });
 })();

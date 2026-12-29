@@ -91,9 +91,11 @@
     var cfg = window.NURSE_GUIDE_CONFIG || {};
     var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
     if (forced && cfg.abVariants && cfg.abVariants[forced]) return forced;
-    var params = readSavedParams();
-    var raw = (params.v || '').toLowerCase().trim();
-    return (cfg.abVariants && cfg.abVariants[raw]) ? raw : '';
+    try {
+      var directV = (new URLSearchParams(window.location.search).get('v') || '').toLowerCase().trim();
+      if (directV && cfg.abVariants && cfg.abVariants[directV]) return directV;
+    } catch (e) {}
+    return '';
   }
 
   function resolveEffectiveAff(affId) {
@@ -116,7 +118,10 @@
       if (placement === 'rank2_main') {
         return (affId === 'levwell' && targetId === 'levwell') ? 'nursesenka' : resolveEffectiveAff(affId).id;
       }
-      if (placement === 'rank3_main' || placement === 'job_company' || placement === 'job_visit') {
+      if (placement === 'rank3_main') {
+        return (affId === 'supernurse' && targetId === 'supernurse') ? 'mynavi' : resolveEffectiveAff(affId).id;
+      }
+      if (placement === 'job_company' || placement === 'job_visit') {
         return resolveEffectiveAff(affId).id;
       }
       if (affId === 'nursesenka' || (placement && /^(rank1_main|bottom_rank1|hero|sticky_bar|exit|primary|job_beauty|job_checkup|guide_.*rank1)/i.test(placement))) {
@@ -375,7 +380,7 @@
     var microEl = cardEl.querySelector('.cta-micro');
     if (microEl) microEl.style.color = dark;
     var cta = cardEl.querySelector('a.cta-btn');
-    if (cta && aff.ctaText) {
+    if (cta && aff.ctaText && !cta.classList.contains('gloss-cta') && !cta.classList.contains('alt-btn') && !cta.classList.contains('lime-btn')) {
       cta.innerHTML = aff.ctaText + '<span class="cta-btn-sub">' + (aff.ctaSub || '利用無料（公式サイトへ）') + '</span>';
       cta.style.background = 'linear-gradient(180deg, ' + gradTop + ' 0%, ' + color + ' 100%)';
       cta.style.boxShadow = '0 5px 0 ' + dark + ', 0 8px 18px rgba(15, 23, 42, 0.16)';
@@ -393,9 +398,12 @@
     // 1位カード（#rank1）のロゴ・色・見出し・特徴・ボタン文言を飛び先案件と100%一致させる
     paintBrandCard(document.getElementById('rank1'), aff, true);
 
-    // 重複防止：1位がレバウェル看護(?v=b)のとき、2位カード(#rank2)をナース専科へ入れ替えて重複0件保証
+    // 重複防止：1位がレバウェル看護(?v=b)のとき2位をナース専科へ、1位がスーパーナース(?v=d)のとき3位をマイナビへ自動スワップ
     if (resolved.id === 'levwell' && cfg.affiliates && cfg.affiliates.nursesenka) {
       paintBrandCard(document.getElementById('rank2'), cfg.affiliates.nursesenka, false);
+    }
+    if (resolved.id === 'supernurse' && cfg.affiliates && cfg.affiliates.mynavi) {
+      paintBrandCard(document.getElementById('rank3'), cfg.affiliates.mynavi, false);
     }
 
     // 追従バー左側のサービス名テキスト・色も飛び先案件へ完全同期
@@ -412,7 +420,7 @@
       if (placement === 'sticky_bar') {
         if (aff.stickyText) anchor.textContent = aff.stickyText;
         if (aff.themeColor) anchor.style.background = aff.themeColor;
-      } else if (placement === 'bottom_rank1' || /^guide_.*rank1/i.test(placement)) {
+      } else if ((placement === 'bottom_rank1' || /^guide_.*rank1/i.test(placement)) && !anchor.classList.contains('gloss-cta') && !anchor.classList.contains('lime-btn') && !anchor.classList.contains('cta-solid')) {
         if (aff.ctaText) {
           var ctaGradTop = aff.ctaGradTop || aff.themeColor || '#ff7994';
           var ctaDark = aff.themeDark || aff.themeColor || '#b33650';
