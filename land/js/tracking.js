@@ -1,0 +1,284 @@
+/**
+ * 空き地ちゃん・図面ちゃん 計測・パラメータ引き回し・UI補助スクリプト
+ * - fbclid / gclid / yclid / ldtag_cl / utm_* を sessionStorage へ保持
+ * - ASPリンクには原則 clickIdParam（1項目）のみ安全付与（過剰パラメータによる計測欠損を防止）
+ * - Meta Pixel / Google gtag / Yahoo ytag / LINE Tag の PageView・AffiliateClick 発火対応
+ */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'lane_c_tracking_params_v1';
+  var EXIT_SHOWN_KEY = 'lane_c_exit_modal_shown_v1';
+  var TRACK_KEYS = [
+    'fbclid',
+    'gclid',
+    'yclid',
+    'ldtag_cl',
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_content',
+    'utm_term'
+  ];
+
+  function generateEventId(prefix) {
+    var rand = Math.random().toString(36).slice(2, 10);
+    return prefix + '_' + Date.now() + '_' + rand;
+  }
+
+  function loadStoredParams() {
+    try {
+      var raw = sessionStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  var CLICK_ID_KEYS = ['fbclid', 'gclid', 'yclid', 'ldtag_cl'];
+
+  function saveTrackingParams() {
+    var stored = loadStoredParams();
+    var search = new URLSearchParams(window.location.search);
+    var updated = false;
+
+    TRACK_KEYS.forEach(function (key) {
+      var val = search.get(key);
+      if (val && val.trim() !== '') {
+        stored[key] = val.trim();
+        if (CLICK_ID_KEYS.indexOf(key) !== -1) {
+          stored.latest_click_id = val.trim();
+        }
+        updated = true;
+      }
+    });
+
+    if (updated || Object.keys(stored).length > 0) {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+      } catch (e) {
+        // 保存不可環境でも導線は止めない
+      }
+    }
+    return stored;
+  }
+
+  function buildAffiliateUrl(affKey, slotName, params, fallbackHref) {
+    var cfg = window.LANE_C_CONFIG || {};
+    var affMap = cfg.affiliates || {};
+    var item = affMap[affKey];
+    var baseUrl = (item && item.url) ? item.url : (fallbackHref || '');
+    if (!baseUrl || baseUrl === '#') {
+      return fallbackHref || '#';
+    }
+
+    try {
+      var url = new URL(baseUrl);
+      var clickId = params.latest_click_id || params.fbclid || params.gclid || params.yclid || params.ldtag_cl || '';
+      var subParam = (item && item.clickIdParam) ? item.clickIdParam : 'sub_id';
+
+      // 原則はクリックID（なければ配置スロット名）の1項目のみを安全付与
+      if (clickId) {
+        url.searchParams.set(subParam, clickId);
+      } else if (slotName) {
+        url.searchParams.set(subParam, slotName);
+      }
+
+      // 明示的に有効化された場合のみUTMを転送
+      if (cfg.passUtmToAffiliate === true) {
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
+          if (params[key] && !url.searchParams.has(key)) {
+            url.searchParams.set(key, params[key]);
+          }
+        });
+      }
+      return url.toString();
+    } catch (e) {
+      return baseUrl;
+    }
+  }
+
+  function initAdTags() {
+    var cfg = window.LANE_C_CONFIG || {};
+    var ids = cfg.tagIds || {};
+    var pvEventId = generateEventId('pv');
+
+    // Meta Pixel
+    if (ids.metaPixelId && !window.fbq) {
+      (function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = true;
+        n.version = '2.0';
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = true;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', ids.metaPixelId);
+      window.fbq('track', 'PageView', {}, { eventID: pvEventId });
+    }
+
+    // Google Ads gtag
+    if (ids.googleAdsId && !window.gtag) {
+      var gScript = document.createElement('script');
+      gScript.async = true;
+      gScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ids.googleAdsId);
+      document.head.appendChild(gScript);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', ids.googleAdsId);
+    }
+
+    // Yahoo!広告 サイトジェネラルタグ（ytag）
+    if (ids.yahooAdsId && !window.ytag) {
+      var yScript = document.createElement('script');
+      yScript.async = true;
+      yScript.src = 'https://s.yimg.jp/images/listing/tool/cv/ytag.js';
+      document.head.appendChild(yScript);
+      window.yjDataLayer = window.yjDataLayer || [];
+      window.ytag = function () {
+        window.yjDataLayer.push(arguments);
+      };
+      window.ytag({
+        type: 'yjad_retargeting',
+        config: { yahoo_retargeting_id: ids.yahooAdsId }
+      });
+    }
+
+    // LINE Tag
+    if (ids.lineTagId && !window._lt) {
+      (function (g, d) {
+        g._ltq = g._ltq || [];
+        g._lt = g._lt || function () { g._ltq.push(arguments); };
+        var s = d.createElement('script');
+        s.async = true;
+        s.src = 'https://d.line-scdn.net/n/line_tag/public/release/v1/lt.js';
+        var t = d.getElementsByTagName('script')[0];
+        t.parentNode.insertBefore(s, t);
+      })(window, document);
+      window._lt('init', { customerType: 'lap', tagId: ids.lineTagId, sharedCookieDomain: location.hostname });
+      window._lt('send', 'pv', [ids.lineTagId]);
+    }
+  }
+
+  function fireAffiliateClick(affKey, slotName) {
+    var cfg = window.LANE_C_CONFIG || {};
+    var ids = cfg.tagIds || {};
+    var eventId = generateEventId('aff');
+
+    if (typeof window.fbq === 'function') {
+      window.fbq('trackCustom', 'AffiliateClick', {
+        partner: affKey,
+        slot: slotName
+      }, { eventID: eventId });
+    }
+
+    if (typeof window.gtag === 'function' && ids.googleAdsId && ids.googleAdsLabel) {
+      window.gtag('event', 'conversion', {
+        send_to: ids.googleAdsId + '/' + ids.googleAdsLabel,
+        transaction_id: eventId
+      });
+    }
+
+    if (typeof window.ytag === 'function' && ids.yahooAdsId && ids.yahooAdsLabel) {
+      window.ytag({
+        type: 'yss_conversion',
+        config: {
+          yahoo_conversion_id: ids.yahooAdsId,
+          yahoo_conversion_label: ids.yahooAdsLabel,
+          yahoo_conversion_value: '0'
+        }
+      });
+    }
+
+    if (typeof window._lt === 'function' && ids.lineTagId) {
+      window._lt('send', 'cv', { type: 'AffiliateClick' }, [ids.lineTagId]);
+    }
+  }
+
+  function wireAffiliateLinks(params) {
+    var links = document.querySelectorAll('a[data-aff-key]');
+    links.forEach(function (link) {
+      var affKey = link.getAttribute('data-aff-key');
+      var slotName = link.getAttribute('data-aff-slot') || 'inline';
+      var fallbackHref = link.getAttribute('href') || '';
+      var resolvedUrl = buildAffiliateUrl(affKey, slotName, params, fallbackHref);
+      link.setAttribute('href', resolvedUrl);
+      link.setAttribute('rel', 'noopener noreferrer sponsored');
+      link.setAttribute('target', '_blank');
+
+      link.addEventListener('click', function () {
+        fireAffiliateClick(affKey, slotName);
+      });
+    });
+  }
+
+  function initStickyBar() {
+    var sticky = document.getElementById('stickyCta');
+    if (!sticky) return;
+
+    function onScroll() {
+      if (window.scrollY > 420) {
+        sticky.classList.add('is-visible');
+      } else {
+        sticky.classList.remove('is-visible');
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  function initExitModal() {
+    var modal = document.getElementById('exitModal');
+    if (!modal) return;
+
+    var closeBtns = modal.querySelectorAll('[data-close-modal]');
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    closeBtns.forEach(function (btn) {
+      btn.addEventListener('click', closeModal);
+    });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+
+    function openOnce() {
+      try {
+        if (sessionStorage.getItem(EXIT_SHOWN_KEY) === '1') return;
+        sessionStorage.setItem(EXIT_SHOWN_KEY, '1');
+      } catch (e) {
+        // ignore
+      }
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    document.addEventListener('mouseout', function (e) {
+      if (!e.relatedTarget && e.clientY <= 8 && window.scrollY > 360) {
+        openOnce();
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var params = saveTrackingParams();
+    initAdTags();
+    wireAffiliateLinks(params);
+    initStickyBar();
+    initExitModal();
+  });
+})();

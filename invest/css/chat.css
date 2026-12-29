@@ -1,0 +1,474 @@
+/* マンション投資ちゃん｜1画面完結チャット診断スタイル */
+:root {
+  --bg-page: #eef2f6;
+  --bg-chat: #f7f8fa;
+  --navy: #123257;
+  --mint: #2c9d6e;
+  --blue: #1a6cb5;
+  --green: #2c9d52;
+  --green-dark: #217d40;
+  --gold: #c9921a;
+  --text: #1c2836;
+  --muted: #52606d;
+  --border: #d9e2ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.chat-app {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bg-chat);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 24px rgba(18, 50, 87, 0.08);
+  overflow-x: clip;
+}
+
+.chat-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--mint);
+  color: #ffffff;
+  padding: 10px 14px 9px;
+}
+
+.chat-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.chat-brand {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.chat-pr {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 4px;
+  padding: 0 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chat-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-step-pill {
+  background: var(--navy);
+  color: #ffe875;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.chat-progress-track {
+  flex: 1;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.chat-progress-bar {
+  width: 12%;
+  height: 100%;
+  background: #ffe875;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.chat-time-tag {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* コンパクト上部バナー */
+.chat-hero-strip {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7fd 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 14px 12px;
+  text-align: center;
+}
+
+.chat-hero-title {
+  margin: 0 0 10px;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.chat-hero-title span {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: 2px;
+}
+
+.chat-medals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.medal {
+  background: #ffffff;
+  border: 1.5px solid #e1c066;
+  border-radius: 10px;
+  padding: 6px 4px;
+}
+
+.medal strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 900;
+  color: #8f5400;
+  line-height: 1.25;
+}
+
+.medal span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* チャットストリーム */
+.chat-stream {
+  flex: 1;
+  padding: 16px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.msg-row.is-user {
+  justify-content: flex-end;
+}
+
+.bot-avatar {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #9ad7bd;
+  background: #e4f4ec;
+}
+
+.bot-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bubble {
+  max-width: 82%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.msg-row.is-bot .bubble {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top-left-radius: 4px;
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(18, 50, 87, 0.05);
+}
+
+.msg-row.is-user .bubble {
+  background: var(--mint);
+  color: #ffffff;
+  border-top-right-radius: 4px;
+}
+
+/* 入力中ドット（1回だけ表示して消える自然な挙動） */
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+}
+
+.typing-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8aa0b8;
+  display: block;
+}
+
+/* ピル型選択肢（RENOSY / JPリターンズ完全再現） */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 4px;
+}
+
+.choice-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
+.pill-btn {
+  appearance: none;
+  background: #ffffff;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  padding: 13px 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.3;
+  min-height: 52px;
+  transition: background-color 0.12s ease, transform 0.1s ease;
+}
+
+.pill-btn:active {
+  transform: scale(0.98);
+  background: #e8f3fc;
+}
+
+.pill-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* 結果カード */
+.result-card {
+  background: #ffffff;
+  border: 2px solid var(--green);
+  border-radius: 16px;
+  padding: 16px 14px;
+  box-shadow: 0 6px 18px rgba(44, 157, 82, 0.12);
+}
+
+.result-card.is-warn {
+  border-color: #d97777;
+  background: #fff7f7;
+}
+
+.result-badge {
+  display: inline-block;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.result-card.is-warn .result-badge {
+  background: #b83232;
+}
+
+.result-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.result-nums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rnum {
+  background: #f4fbf7;
+  border: 1px solid #c5e6d2;
+  border-radius: 10px;
+  padding: 9px 8px;
+  text-align: center;
+}
+
+.rnum span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.rnum strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-top: 2px;
+}
+
+.reco-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: #fafcff;
+  margin-bottom: 10px;
+}
+
+.reco-rank {
+  display: inline-block;
+  background: var(--gold);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.reco-rank.is-sub {
+  background: var(--blue);
+}
+
+.reco-name {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.chat-cta {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 15px 12px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(180deg, #34b35f 0%, var(--green) 100%);
+  box-shadow: 0 4px 0 var(--green-dark);
+}
+
+.chat-cta.is-blue {
+  background: linear-gradient(180deg, #257dc9 0%, var(--blue) 100%);
+  box-shadow: 0 4px 0 #114c82;
+}
+
+.chat-cta.is-navy {
+  background: linear-gradient(180deg, #1d4a7d 0%, var(--navy) 100%);
+  box-shadow: 0 4px 0 #0b223d;
+}
+
+.result-subnote {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.retry-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* 極小フッター＆折りたたみ根拠 */
+.chat-seo-details {
+  margin: 0 14px 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.chat-seo-details summary {
+  padding: 9px 12px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.chat-seo-body {
+  padding: 0 12px 12px;
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+
+.chat-seo-body p {
+  margin: 8px 0 0;
+}
+
+.chat-footer {
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  padding: 12px 14px 18px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chat-risk-note {
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+
+.chat-footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chat-footer-links a {
+  color: var(--navy);
+  text-decoration: underline;
+}

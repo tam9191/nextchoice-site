@@ -188,8 +188,41 @@ a {
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--border);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   box-shadow: var(--shadow);
+}
+
+.hero-medals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.hero-medal {
+  background: #ffffff;
+  border: 2px solid #eab308;
+  border-radius: 12px;
+  padding: 8px 4px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(15, 45, 38, 0.06);
+}
+
+.hero-medal-sub {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-sub);
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.hero-medal-num {
+  display: block;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--accent-red);
+  line-height: 1.25;
 }
 
 .hero-photo img {
@@ -1342,6 +1375,40 @@ a {
 }
 
 /* 法務ページ用 */
+.seo-fold-details {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.seo-fold-summary {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  cursor: pointer;
+  list-style: none;
+  text-align: center;
+  padding: 4px 0;
+}
+
+.seo-fold-summary::-webkit-details-marker {
+  display: none;
+}
+
+.seo-fold-summary::before {
+  content: "▶ ";
+  font-size: 13px;
+}
+
+.seo-fold-details[open] .seo-fold-summary::before {
+  content: "▼ ";
+}
+
+.seo-fold-inner {
+  margin-top: 16px;
+}
+
 .legal-body {
   padding: 24px 18px 40px;
 }
