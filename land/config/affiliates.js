@@ -22,31 +22,74 @@ window.LANE_C_CONFIG = {
     };
   })(),
 
-  // 提携先比較サービス設定
+  // 提携先比較サービス設定（URLだけでなくボタン表示文言・サービス名も完全連動）
   affiliates: {
     townlifeLand: {
       name: 'タウンライフ土地活用',
+      ctaLabel: 'タウンライフで活用プラン比較',
       category: 'land',
       url: 'https://www.town-life.jp/land/',
       clickIdParam: 'sub_id'
     },
     home4uLand: {
       name: 'HOME4U土地活用',
+      ctaLabel: 'HOME4Uで土地活用を比較',
       category: 'land',
       url: 'https://land.home4u.jp/',
       clickIdParam: 'sub_id'
     },
     townlifeHouse: {
       name: 'タウンライフ家づくり',
+      ctaLabel: 'タウンライフで間取り請求',
       category: 'house',
       url: 'https://www.town-life.jp/home/',
       clickIdParam: 'sub_id'
     },
     home4uHouse: {
       name: 'HOME4U家づくりのとびら',
+      ctaLabel: 'HOME4Uで無料相談を予約',
       category: 'house',
       url: 'https://house.home4u.jp/',
       clickIdParam: 'sub_id'
+    },
+    kufuIetate: {
+      name: 'くふうイエタテカウンター',
+      ctaLabel: 'くふうイエタテで無料相談',
+      category: 'house',
+      expectedPayoutYen: 20000, // 2026-12-29 A8即時承認（新規相談実施20,000円・確定率75%）
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BJ2A1+B9G9AA+5NVG+5YRHE',
+      clickIdParam: 'sid'
+    },
+    townlifeLandA8: {
+      name: 'タウンライフ土地活用',
+      ctaLabel: 'タウンライフで土地活用を比較',
+      category: 'land',
+      expectedPayoutYen: 12000,
+      status: 'pending',
+      fallbackKey: 'kufuIetate',
+      url: '',
+      clickIdParam: 'sid'
+    },
+    lifullSumai: {
+      name: 'LIFULL HOME\'S 住まいの窓口',
+      ctaLabel: '住まいの窓口で無料相談',
+      category: 'house',
+      expectedPayoutYen: 12500,
+      status: 'pending',
+      fallbackKey: 'kufuIetate',
+      url: '',
+      clickIdParam: 'sid'
     }
+  },
+
+  // 案件別ABテスト用バリアント（?v=a 〜 ?v=g で飛び先案件を切替＆計測IDへ刻印）
+  abVariants: {
+    a: { label: 'くふうイエタテ2万円(即時承認・本番稼働)', primaryHouse: 'kufuIetate', primaryLand: 'kufuIetate' },
+    b: { label: 'タウンライフ土地活用VC 22,077円(審査後切替)', primaryHouse: 'kufuIetate', primaryLand: 'townlifeLand' },
+    c: { label: 'タウンライフ土地活用A8 1.2万円(リスティング用)', primaryHouse: 'kufuIetate', primaryLand: 'townlifeLandA8' },
+    d: { label: 'タウンライフ家づくりVC 13,376円(審査後切替)', primaryHouse: 'townlifeHouse', primaryLand: 'townlifeLand' },
+    e: { label: 'LIFULL住まいの窓口1.25万円(審査後切替)', primaryHouse: 'lifullSumai', primaryLand: 'kufuIetate' },
+    f: { label: 'HOME4U比較枠', primaryHouse: 'home4uHouse', primaryLand: 'home4uLand' },
+    g: { label: 'くふうイエタテ×タウンライフ2社比較テスト', primaryHouse: 'kufuIetate', primaryLand: 'townlifeLand' }
   }
 };

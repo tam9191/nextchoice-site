@@ -9,6 +9,7 @@
 
   var STORAGE_KEY = 'nurse_guide_tracking_v2';
   var TRACK_KEYS = [
+    'v',
     'fbclid',
     'gclid',
     'yclid',
@@ -81,43 +82,76 @@
     return saved;
   }
 
+  function getActiveVariant() {
+    var params = readSavedParams();
+    var raw = (params.v || '').toLowerCase().trim();
+    var cfg = window.NURSE_GUIDE_CONFIG || {};
+    return (cfg.abVariants && cfg.abVariants[raw]) ? raw : '';
+  }
+
+  function resolveAffId(affId, placement) {
+    var cfg = window.NURSE_GUIDE_CONFIG || {};
+    var vKey = getActiveVariant();
+    // ?v=a〜g 指定時、メイン導線（nursesenka枠・hero/sticky/exit等の主要CTA）をバリアント指定案件へ切替
+    if (vKey && cfg.abVariants && cfg.abVariants[vKey] && cfg.abVariants[vKey].primaryAffId) {
+      if (affId === 'nursesenka' || (placement && /hero|sticky|exit|main|primary/i.test(placement))) {
+        return cfg.abVariants[vKey].primaryAffId;
+      }
+    }
+    return affId;
+  }
+
   function buildTrackedUrl(baseUrl, affId, placement, extraArea) {
     var params = readSavedParams();
     var cfg = window.NURSE_GUIDE_CONFIG || {};
-    var aff = (cfg.affiliates && cfg.affiliates[affId]) || {};
+    var vKey = getActiveVariant();
+    var effectiveAffId = resolveAffId(affId, placement);
+    var aff = (cfg.affiliates && cfg.affiliates[effectiveAffId]) || {};
+    var targetUrl = aff.url || baseUrl;
     var subKey = aff.subIdParam || cfg.defaultSubIdParam || 'pbid';
 
+    var clickId =
+      params.fbclid ||
+      params.gclid ||
+      params.yclid ||
+      params.gbraid ||
+      params.wbraid ||
+      params._fbc ||
+      params.click_session_id ||
+      '';
+    var sourceTag = params.utm_source || 'direct';
+    var packedParts = [];
+    if (vKey) packedParts.push('v_' + vKey);
+    packedParts.push(clickId || 'na', sourceTag, effectiveAffId || 'unknown', placement || 'cta');
+    if (extraArea) packedParts.push(extraArea);
+    var safePacked = packedParts
+      .join('__')
+      .replace(/[^a-zA-Z0-9._-]/g, '')
+      .slice(0, 128);
+
+    // A8.netリンクはa8mat内の「+」を壊さないよう手動付与
+    if (targetUrl && targetUrl.indexOf('px.a8.net/') !== -1) {
+      var sep = targetUrl.indexOf('?') === -1 ? '?' : '&';
+      var extra = [encodeURIComponent(subKey) + '=' + encodeURIComponent(safePacked)];
+      if (vKey) extra.push('ab_v=' + encodeURIComponent(vKey));
+      return targetUrl + sep + extra.join('&');
+    }
+
     try {
-      var u = new URL(baseUrl, window.location.origin);
-      var clickId =
-        params.fbclid ||
-        params.gclid ||
-        params.yclid ||
-        params.gbraid ||
-        params.wbraid ||
-        params._fbc ||
-        params.click_session_id ||
-        '';
-      var sourceTag = params.utm_source || 'direct';
-      var packedParts = [clickId || 'na', sourceTag, affId || 'unknown', placement || 'cta'];
-      if (extraArea) packedParts.push(extraArea);
-      // ASP側の長さ制限・記号制限に配慮し英数字とアンダースコア・ハイフンのみで安全に格納
-      var safePacked = packedParts
-        .join('__')
-        .replace(/[^a-zA-Z0-9._-]/g, '')
-        .slice(0, 128);
+      var u = new URL(targetUrl, window.location.origin);
       u.searchParams.set(subKey, safePacked);
+      if (vKey) u.searchParams.set('ab_v', vKey);
 
       if (cfg.passRawUtm === true) {
         TRACK_KEYS.forEach(function (key) {
-          if (params[key] && !u.searchParams.has(key)) {
+          if (key !== 'v' && params[key] && !u.searchParams.has(key)) {
             u.searchParams.set(key, params[key]);
           }
         });
       }
       return u.toString();
     } catch (e) {
-      return baseUrl;
+      return targetUrl;
     }
   }
 
@@ -260,16 +294,61 @@
     return eventId;
   }
 
+  function applyVariantVisuals() {
+    var cfg = window.NURSE_GUIDE_CONFIG || {};
+    var vKey = getActiveVariant();
+    if (!vKey || !cfg.abVariants || !cfg.abVariants[vKey]) return;
+    var primaryId = cfg.abVariants[vKey].primaryAffId;
+    var aff = cfg.affiliates && cfg.affiliates[primaryId];
+    if (!aff) return;
+
+    // 1位カード（#rank1）の見た目・社名・特徴・ボタン文言を飛び先案件と100%一致させる
+    var rank1 = document.getElementById('rank1');
+    if (rank1) {
+      var stripSpan = rank1.querySelector('.brand-rank-strip span');
+      if (stripSpan && aff.badge) stripSpan.textContent = aff.badge;
+      var logoMain = rank1.querySelector('.brand-logo-main');
+      if (logoMain) logoMain.textContent = aff.name;
+      var logoSub = rank1.querySelector('.brand-logo-sub');
+      if (logoSub && aff.subName) logoSub.textContent = aff.subName;
+      var vals = rank1.querySelectorAll('.highlight-val');
+      if (aff.highlights && vals.length) {
+        aff.highlights.forEach(function (hv, i) {
+          if (vals[i]) vals[i].textContent = hv;
+        });
+      }
+      var descEl = rank1.querySelector('.brand-desc');
+      if (descEl && aff.desc) descEl.textContent = aff.desc;
+    }
+
+    // 主力CTAボタン（rank1_main / bottom_rank1 / sticky_bar）の表示文言も完全同期
+    document.querySelectorAll('a[data-aff-id]').forEach(function (anchor) {
+      var placement = anchor.getAttribute('data-placement') || '';
+      var affId = anchor.getAttribute('data-aff-id');
+      if (affId === 'nursesenka' || /rank1|bottom_rank1|sticky|hero|main/i.test(placement)) {
+        if (placement === 'sticky_bar') {
+          if (aff.stickyText) anchor.textContent = aff.stickyText;
+        } else if (placement === 'rank1_main' || placement === 'bottom_rank1') {
+          if (aff.ctaText) {
+            anchor.innerHTML = aff.ctaText + '<span class="cta-btn-sub">' + (aff.ctaSub || '利用無料（公式サイトへ）') + '</span>';
+          }
+        }
+      }
+    });
+  }
+
   function bindAffiliateLinks() {
     var cfg = window.NURSE_GUIDE_CONFIG || {};
     var affiliates = cfg.affiliates || {};
+    applyVariantVisuals();
     var links = document.querySelectorAll('a[data-aff-id]');
 
     links.forEach(function (anchor) {
       var affId = anchor.getAttribute('data-aff-id');
       var placement = anchor.getAttribute('data-placement') || 'cta';
       var area = anchor.getAttribute('data-area') || '';
-      var aff = affiliates[affId];
+      var effectiveId = resolveAffId(affId, placement);
+      var aff = affiliates[effectiveId] || affiliates[affId];
       if (!aff || !aff.url) return;
 
       anchor.setAttribute('href', buildTrackedUrl(aff.url, affId, placement, area));
@@ -278,7 +357,7 @@
 
       anchor.addEventListener('click', function () {
         anchor.setAttribute('href', buildTrackedUrl(aff.url, affId, placement, area));
-        fireAffiliateClick(affId, placement, area);
+        fireAffiliateClick(effectiveId, placement, area);
       });
     });
   }
@@ -286,6 +365,8 @@
   window.NurseGuideTracking = {
     captureUrlParams: captureUrlParams,
     readSavedParams: readSavedParams,
+    getActiveVariant: getActiveVariant,
+    resolveAffId: resolveAffId,
     buildTrackedUrl: buildTrackedUrl,
     fireAffiliateClick: fireAffiliateClick,
     bindAffiliateLinks: bindAffiliateLinks

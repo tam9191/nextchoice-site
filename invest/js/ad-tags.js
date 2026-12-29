@@ -63,21 +63,75 @@
     return saved;
   }
 
+  function getActiveVariant() {
+    const params = getStoredParams();
+    const raw = String(params.v || "").toLowerCase().trim();
+    const variants = (window.SITE_CONFIG && window.SITE_CONFIG.abVariants) || {};
+    return variants[raw] ? raw : "";
+  }
+
+  function getVariantPrimaryKey() {
+    const vKey = getActiveVariant();
+    const variants = (window.SITE_CONFIG && window.SITE_CONFIG.abVariants) || {};
+    if (vKey && variants[vKey] && variants[vKey].primaryKey) {
+      return variants[vKey].primaryKey;
+    }
+    return "";
+  }
+
+  function resolveAffiliateKey(affiliateKey, placement) {
+    // 重要：個別社名ボタン（manga_renosy等）を別会社URLへ誤飛ばししない！
+    // 社名指定のない汎用スロット（hero/sticky/sim_primary/chat_primary等）のみバリアント切替し、
+    // ランキング領域はカードごと最上位へ並べ替えることで見た目と飛び先を100%一致させる。
+    const primaryKey = getVariantPrimaryKey();
+    if (primaryKey && placement && /^(hero|sticky|main|primary|sim_primary|chat_primary)$/i.test(placement)) {
+      return primaryKey;
+    }
+    return affiliateKey;
+  }
+
+  function getResolvedAffiliate(affiliateKey, placement) {
+    const affMap = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates) || {};
+    const effectiveKey = resolveAffiliateKey(affiliateKey, placement);
+    let aff = affMap[effectiveKey];
+    let resolvedKey = effectiveKey;
+    if (aff && !aff.url && aff.fallbackKey && affMap[aff.fallbackKey]) {
+      resolvedKey = aff.fallbackKey;
+      aff = affMap[aff.fallbackKey];
+    }
+    return { key: resolvedKey, requestedKey: effectiveKey, aff };
+  }
+
   function buildTrackedAffiliateUrl(affiliateKey, placement) {
-    const aff = window.SITE_CONFIG && window.SITE_CONFIG.affiliates && window.SITE_CONFIG.affiliates[affiliateKey];
+    const vKey = getActiveVariant();
+    const resolved = getResolvedAffiliate(affiliateKey, placement);
+    const aff = resolved.aff;
     if (!aff || !aff.url) return "#";
 
     const params = getStoredParams();
+    const clickId = params.fbclid || params.gclid || params.yclid || params.ldtag_cl || "";
+    const subParts = [];
+    if (vKey) subParts.push("v_" + vKey);
+    subParts.push(resolved.key);
+    if (clickId) subParts.push(clickId.slice(0, 64));
+    if (placement) subParts.push(placement);
+    const subVal = subParts.join("__").replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 128);
+
+    // A8.netリンクはa8mat内の「+」を壊さないよう手動で安全付与
+    if (aff.url.indexOf("px.a8.net/") !== -1) {
+      const sep = aff.url.indexOf("?") === -1 ? "?" : "&";
+      const extra = [];
+      if (subVal && aff.aspParamKey) extra.push(encodeURIComponent(aff.aspParamKey) + "=" + encodeURIComponent(subVal));
+      if (vKey) extra.push("ab_v=" + encodeURIComponent(vKey));
+      return extra.length ? aff.url + sep + extra.join("&") : aff.url;
+    }
+
     try {
       const urlObj = new URL(aff.url);
-      const clickId = params.fbclid || params.gclid || params.yclid || params.ldtag_cl || "";
-      const subParts = [];
-      if (clickId) subParts.push(clickId.slice(0, 64));
-      if (placement) subParts.push(placement);
-      if (subParts.length && aff.aspParamKey) {
-        urlObj.searchParams.set(aff.aspParamKey, subParts.join("__"));
+      if (subVal && aff.aspParamKey) {
+        urlObj.searchParams.set(aff.aspParamKey, subVal);
       }
-      // UTM引き回しは案件設定で明示許可された場合のみ付与（ASPリダイレクトURL保護）
+      if (vKey) urlObj.searchParams.set("ab_v", vKey);
       if (aff.appendUtm) {
         ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((k) => {
           if (params[k] && !urlObj.searchParams.has(k)) {
@@ -193,20 +247,70 @@
     return eventId;
   }
 
+  function applyRankingOrderByVariant() {
+    const ranking = document.getElementById("ranking");
+    const primaryKey = getVariantPrimaryKey();
+    if (!ranking || !primaryKey || ranking.dataset.variantApplied === primaryKey) return;
+    ranking.dataset.variantApplied = primaryKey;
+
+    const resolved = getResolvedAffiliate(primaryKey, "primary");
+    const displayKey = resolved.key;
+    const aff = resolved.aff;
+    if (!aff) return;
+
+    const boxes = [...ranking.querySelectorAll(".offer-box")];
+    const existingBox = boxes.find((b) => b.querySelector(`a[data-affiliate="${displayKey}"]`));
+    const firstBox = boxes[0];
+    if (existingBox && firstBox) {
+      if (existingBox !== firstBox) {
+        ranking.insertBefore(existingBox, firstBox);
+      }
+      if (!existingBox.querySelector(".variant-top-pill")) {
+        const pill = document.createElement("div");
+        pill.className = "variant-top-pill";
+        pill.style.cssText = "background:#0f766e;color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;display:inline-block;margin:0 0 10px;";
+        pill.textContent = `★ 今回いちおし｜${aff.name}`;
+        existingBox.insertBefore(pill, existingBox.firstChild);
+      }
+    } else if (firstBox) {
+      // 新規比較枠（FIGIC / ウェルスコーチ / ランドネット等）は社名・特徴・ボタンが一致する専用カードを最上位に生成
+      const card = document.createElement("div");
+      card.className = "offer-box variant-dynamic-card";
+      card.style.cssText = "background:#f8fcfb;border:2px solid #0d9488;border-radius:14px;padding:20px;margin:0 16px 20px;";
+      card.innerHTML = `
+        <div style="display:inline-block;background:#0d9488;color:#fff;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px;">★ 今回いちおし｜${aff.badge || aff.name}</div>
+        <h3 style="margin:0 0 8px;font-size:21px;font-weight:900;color:#0f172a;">${aff.name}</h3>
+        <p style="margin:0 0 8px;font-size:16px;color:#334155;">${aff.summaryDesc || ""}</p>
+        <p style="margin:0 0 14px;font-size:14px;font-weight:700;color:#0f766e;">対象目安：${aff.targetIncome || "個人年収500万円以上"}</p>
+        <div class="offer-cta">
+          <a class="cta-btn cta-btn-green" data-affiliate="${displayKey}" data-placement="primary" href="#">${aff.ctaText || aff.name + "の無料相談を見る"}</a>
+        </div>
+      `;
+      ranking.insertBefore(card, firstBox);
+    }
+  }
+
   function decorateAffiliateLinks() {
+    applyRankingOrderByVariant();
     document.querySelectorAll("a[data-affiliate]").forEach((anchor) => {
       const key = anchor.getAttribute("data-affiliate");
       const placement = anchor.getAttribute("data-placement") || "article";
+      const resolved = getResolvedAffiliate(key, placement);
       const finalUrl = buildTrackedAffiliateUrl(key, placement);
       anchor.setAttribute("href", finalUrl);
       anchor.setAttribute("rel", "noopener noreferrer nofollow sponsored");
       anchor.setAttribute("target", "_blank");
+      // 汎用スロットの場合はボタン文言も飛び先社名と100%同期
+      if (resolved.aff && resolved.aff.ctaText && /^(hero|sticky|main|primary|sim_primary|chat_primary)$/i.test(placement)) {
+        anchor.textContent = resolved.aff.ctaText;
+      }
 
       if (!anchor.dataset.boundTracking) {
         anchor.dataset.boundTracking = "1";
         anchor.addEventListener("click", function () {
           emitEvent("AffiliateClick", {
-            affiliate: key,
+            abVariant: getActiveVariant() || "default",
+            affiliate: resolved.key,
             placement: placement,
             hasClickId: Boolean(getStoredParams().fbclid || getStoredParams().gclid || getStoredParams().yclid || getStoredParams().ldtag_cl)
           });
@@ -221,6 +325,10 @@
   window.AssetNaviTracking = {
     captureUrlParams,
     getStoredParams,
+    getActiveVariant,
+    getVariantPrimaryKey,
+    resolveAffiliateKey,
+    getResolvedAffiliate,
     buildTrackedAffiliateUrl,
     emitEvent,
     decorateAffiliateLinks

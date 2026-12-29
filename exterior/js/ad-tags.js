@@ -7,6 +7,7 @@
 
   var STORAGE_KEY = 'lane_b_tracking_v1';
   var TRACK_KEYS = [
+    'v',
     'fbclid',
     'gclid',
     'yclid',
@@ -60,14 +61,43 @@
     return stored;
   }
 
+  function getActiveVariant() {
+    var params = saveTrackingParams();
+    var raw = (params.v || '').toLowerCase().trim();
+    var cfg = window.LANE_B_CONFIG || {};
+    var variants = cfg.abVariants || {};
+    return variants[raw] ? raw : '';
+  }
+
+  function resolveOffer(offerKey) {
+    var cfg = window.LANE_B_CONFIG || {};
+    var offers = cfg.offers || {};
+    var pool = cfg.offerPool || {};
+    var vKey = getActiveVariant();
+    if (vKey && cfg.abVariants && cfg.abVariants[vKey] && cfg.abVariants[vKey][offerKey]) {
+      var targetId = cfg.abVariants[vKey][offerKey];
+      var candidate = pool[targetId];
+      if (candidate) {
+        if (candidate.url) return candidate;
+        if (candidate.fallbackId && pool[candidate.fallbackId] && pool[candidate.fallbackId].url) {
+          return Object.assign({}, pool[candidate.fallbackId], { requestedId: targetId });
+        }
+      }
+    }
+    return offers[offerKey] || null;
+  }
+
   function buildTrackedUrl(baseUrl, clickIdParam, placement, offerId) {
     var params = saveTrackingParams();
+    var vKey = getActiveVariant();
     try {
-      var clickId = params.fbclid || params.gclid || params.yclid || params.ldtag_cl || params.session_uid;
+      var rawClickId = params.fbclid || params.gclid || params.yclid || params.ldtag_cl || params.session_uid;
+      var clickId = vKey ? ('v_' + vKey + '__' + rawClickId) : rawClickId;
       // A8.netリンクはa8mat内の「+」をエンコードせず安全に末尾へパラメータ付与する
       if (baseUrl.indexOf('px.a8.net/') !== -1) {
         var extra = [];
         if (clickIdParam && clickId) extra.push(encodeURIComponent(clickIdParam) + '=' + encodeURIComponent(clickId));
+        if (vKey) extra.push('ab_v=' + encodeURIComponent(vKey));
         if (params.utm_source) extra.push('utm_source=' + encodeURIComponent(params.utm_source));
         if (params.utm_medium) extra.push('utm_medium=' + encodeURIComponent(params.utm_medium));
         if (params.utm_campaign) extra.push('utm_campaign=' + encodeURIComponent(params.utm_campaign));
@@ -84,6 +114,7 @@
       if (clickIdParam && clickId) {
         url.searchParams.set(clickIdParam, clickId);
       }
+      if (vKey) url.searchParams.set('ab_v', vKey);
       if (params.utm_source) url.searchParams.set('utm_source', params.utm_source);
       if (params.utm_medium) url.searchParams.set('utm_medium', params.utm_medium);
       if (params.utm_campaign) url.searchParams.set('utm_campaign', params.utm_campaign);
@@ -218,24 +249,42 @@
     return detail;
   }
 
+  function syncButtonCopy(el, offer, placement) {
+    if (!offer) return;
+    if (el.classList && el.classList.contains('sticky-btn')) {
+      if (offer.stickyText) el.textContent = offer.stickyText;
+      return;
+    }
+    var miniEl = el.querySelector && el.querySelector('.btn-cta-mini');
+    if (miniEl && offer.ctaMini && offer.ctaText) {
+      el.innerHTML = '<span class="btn-cta-mini">' + offer.ctaMini + '</span>' + offer.ctaText;
+    } else if (offer.ctaText && (placement === 'sim_result_exterior' || placement === 'sim_result_solar' || placement === 'after_cases_exterior' || placement === 'after_cases_solar' || placement === 'footer_exterior' || placement === 'footer_solar')) {
+      el.textContent = offer.ctaText;
+    }
+  }
+
   function hydrateOfferLinks() {
-    var cfg = window.LANE_B_CONFIG || {};
-    var offers = cfg.offers || {};
+    var vKey = getActiveVariant();
     var nodes = document.querySelectorAll('[data-offer]');
 
     nodes.forEach(function (el) {
       var offerKey = el.getAttribute('data-offer');
       var placement = el.getAttribute('data-placement') || 'inline';
-      var offer = offers[offerKey];
+      var offer = resolveOffer(offerKey);
       if (!offer) return;
 
       var trackedHref = buildTrackedUrl(offer.url, offer.clickIdParam, placement, offer.id);
       el.setAttribute('href', trackedHref);
+      // ?v=a〜g 指定時はURLだけでなくボタン文言・サービス名も飛び先案件へ完全同期
+      if (vKey && (offerKey === 'exterior_main' || offerKey === 'solar_main')) {
+        syncButtonCopy(el, offer, placement);
+      }
 
       if (!el.getAttribute('data-bound-track')) {
         el.setAttribute('data-bound-track', '1');
         el.addEventListener('click', function () {
           trackEvent('AffiliateClick', {
+            abVariant: vKey || 'default',
             offerKey: offerKey,
             offerId: offer.id,
             category: offer.category,
@@ -249,6 +298,8 @@
 
   window.LaneBTracking = {
     getParams: saveTrackingParams,
+    getActiveVariant: getActiveVariant,
+    resolveOffer: resolveOffer,
     buildTrackedUrl: buildTrackedUrl,
     trackEvent: trackEvent,
     hydrateOfferLinks: hydrateOfferLinks

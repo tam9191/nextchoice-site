@@ -10,6 +10,7 @@
   var STORAGE_KEY = 'lane_c_tracking_params_v1';
   var EXIT_SHOWN_KEY = 'lane_c_exit_modal_shown_v1';
   var TRACK_KEYS = [
+    'v',
     'fbclid',
     'gclid',
     'yclid',
@@ -63,29 +64,60 @@
     return stored;
   }
 
-  function buildAffiliateUrl(affKey, slotName, params, fallbackHref) {
+  function getActiveVariant(params) {
+    var raw = ((params && params.v) || '').toLowerCase().trim();
+    var cfg = window.LANE_C_CONFIG || {};
+    return (cfg.abVariants && cfg.abVariants[raw]) ? raw : '';
+  }
+
+  function resolveAffiliateItem(affKey, params) {
     var cfg = window.LANE_C_CONFIG || {};
     var affMap = cfg.affiliates || {};
-    var item = affMap[affKey];
+    var vKey = getActiveVariant(params);
+    var resolvedKey = affKey;
+    if (vKey && cfg.abVariants && cfg.abVariants[vKey]) {
+      var vCfg = cfg.abVariants[vKey];
+      if ((affKey === 'townlifeHouse' || affKey === 'home4uHouse') && vCfg.primaryHouse) {
+        resolvedKey = vCfg.primaryHouse;
+      } else if ((affKey === 'townlifeLand' || affKey === 'home4uLand') && vCfg.primaryLand) {
+        resolvedKey = vCfg.primaryLand;
+      }
+    }
+    var item = affMap[resolvedKey];
+    if (item && !item.url && item.fallbackKey && affMap[item.fallbackKey]) {
+      item = affMap[item.fallbackKey];
+    }
+    return { key: resolvedKey, item: item || affMap[affKey], variant: vKey };
+  }
+
+  function buildAffiliateUrl(affKey, slotName, params, fallbackHref) {
+    var cfg = window.LANE_C_CONFIG || {};
+    var resolved = resolveAffiliateItem(affKey, params);
+    var item = resolved.item;
+    var vKey = resolved.variant;
     var baseUrl = (item && item.url) ? item.url : (fallbackHref || '');
     if (!baseUrl || baseUrl === '#') {
       return fallbackHref || '#';
     }
 
+    var rawClickId = (params && (params.latest_click_id || params.fbclid || params.gclid || params.yclid || params.ldtag_cl)) || slotName || 'direct';
+    var subVal = vKey ? ('v_' + vKey + '__' + resolved.key + '__' + rawClickId) : rawClickId;
+    var subParam = (item && item.clickIdParam) ? item.clickIdParam : 'sub_id';
+
+    // A8.netリンクはa8mat内の「+」を壊さないよう手動で安全付与
+    if (baseUrl.indexOf('px.a8.net/') !== -1) {
+      var extra = [encodeURIComponent(subParam) + '=' + encodeURIComponent(subVal.slice(0, 128))];
+      if (vKey) extra.push('ab_v=' + encodeURIComponent(vKey));
+      var sep = baseUrl.indexOf('?') === -1 ? '?' : '&';
+      return baseUrl + sep + extra.join('&');
+    }
+
     try {
       var url = new URL(baseUrl);
-      var clickId = params.latest_click_id || params.fbclid || params.gclid || params.yclid || params.ldtag_cl || '';
-      var subParam = (item && item.clickIdParam) ? item.clickIdParam : 'sub_id';
+      url.searchParams.set(subParam, subVal.slice(0, 128));
+      if (vKey) url.searchParams.set('ab_v', vKey);
 
-      // 原則はクリックID（なければ配置スロット名）の1項目のみを安全付与
-      if (clickId) {
-        url.searchParams.set(subParam, clickId);
-      } else if (slotName) {
-        url.searchParams.set(subParam, slotName);
-      }
-
-      // 明示的に有効化された場合のみUTMを転送
-      if (cfg.passUtmToAffiliate === true) {
+      if (cfg.passUtmToAffiliate === true && params) {
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
           if (params[key] && !url.searchParams.has(key)) {
             url.searchParams.set(key, params[key]);
@@ -207,18 +239,30 @@
   }
 
   function wireAffiliateLinks(params) {
+    var vKey = getActiveVariant(params);
     var links = document.querySelectorAll('a[data-aff-key]');
     links.forEach(function (link) {
       var affKey = link.getAttribute('data-aff-key');
       var slotName = link.getAttribute('data-aff-slot') || 'inline';
       var fallbackHref = link.getAttribute('href') || '';
+      var resolved = resolveAffiliateItem(affKey, params);
       var resolvedUrl = buildAffiliateUrl(affKey, slotName, params, fallbackHref);
       link.setAttribute('href', resolvedUrl);
       link.setAttribute('rel', 'noopener noreferrer sponsored');
       link.setAttribute('target', '_blank');
 
+      // ?v=a〜g 指定時はボタン表示テキストも飛び先サービス名に100%連動させ矛盾を防ぐ
+      if (vKey && resolved && resolved.item && resolved.item.ctaLabel) {
+        var badge = link.querySelector('.cta-badge');
+        if (badge) {
+          link.innerHTML = '<span class="cta-badge">' + badge.textContent + '</span>' + resolved.item.ctaLabel;
+        } else {
+          link.textContent = resolved.item.ctaLabel + '（無料）';
+        }
+      }
+
       link.addEventListener('click', function () {
-        fireAffiliateClick(affKey, slotName);
+        fireAffiliateClick(resolved ? resolved.key : affKey, slotName);
       });
     });
   }
@@ -273,6 +317,13 @@
       }
     });
   }
+
+  window.LaneCTracking = {
+    saveTrackingParams: saveTrackingParams,
+    getActiveVariant: getActiveVariant,
+    resolveAffiliateItem: resolveAffiliateItem,
+    buildAffiliateUrl: buildAffiliateUrl
+  };
 
   document.addEventListener('DOMContentLoaded', function () {
     var params = saveTrackingParams();

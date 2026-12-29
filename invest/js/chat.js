@@ -191,8 +191,19 @@
         firstKey = "jpreturns";
         secondKey = "renosy";
       }
+      // ?v=a〜g 指定時はチャット診断結果の相性1位もバリアント案件へ完全連動させる
+      if (window.AssetNaviTracking && typeof window.AssetNaviTracking.getVariantPrimaryKey === "function") {
+        const vPrimary = window.AssetNaviTracking.getVariantPrimaryKey();
+        if (vPrimary && affs[vPrimary]) {
+          const res = window.AssetNaviTracking.getResolvedAffiliate(vPrimary, "chat_primary");
+          if (res && res.key) {
+            if (secondKey === res.key) secondKey = firstKey;
+            firstKey = res.key;
+          }
+        }
+      }
       const first = affs[firstKey] || affs.renosy;
-      const second = affs[secondKey] || affs.jpreturns;
+      const second = affs[secondKey] || (firstKey === "jpreturns" ? affs.renosy : affs.jpreturns);
 
       wrap.className = "result-card";
       wrap.innerHTML = `
