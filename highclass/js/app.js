@@ -35,6 +35,11 @@
     var saved = loadParams();
     var search = new URLSearchParams(window.location.search);
     var updated = false;
+    var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
+    if (forced && saved.v !== forced) {
+      saved.v = forced;
+      updated = true;
+    }
     TRACK_KEYS.forEach(function (k) {
       var val = search.get(k);
       if (val) {

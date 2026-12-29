@@ -47,6 +47,12 @@
     const saved = getStoredParams();
     const search = new URLSearchParams(window.location.search);
     let updated = false;
+    // クリーンパス（/a/〜/g/）で注入された強制バリアントをsessionStorageへ保持（7日Cookieへは書かない）
+    const forced = (typeof window.__FORCED_VARIANT__ === "string" ? window.__FORCED_VARIANT__ : "").toLowerCase().trim();
+    if (forced && saved.v !== forced) {
+      saved.v = forced;
+      updated = true;
+    }
     keys.forEach((k) => {
       const val = search.get(k);
       if (val) {
@@ -58,7 +64,10 @@
       try {
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
       } catch (e) {}
-      writeCookie(COOKIE_NAME, saved);
+      // バリアント(v)はsessionStorage専用とし、7日Cookieへは保存しない（別バリアント訪問時の汚染防止）
+      const cookiePayload = Object.assign({}, saved);
+      delete cookiePayload.v;
+      writeCookie(COOKIE_NAME, cookiePayload);
     }
     return saved;
   }
@@ -67,8 +76,12 @@
     const variants = (window.SITE_CONFIG && window.SITE_CONFIG.abVariants) || {};
     const forced = (typeof window.__FORCED_VARIANT__ === "string" ? window.__FORCED_VARIANT__ : "").toLowerCase().trim();
     if (forced && variants[forced]) return forced;
-    const params = getStoredParams();
-    const raw = String(params.v || "").toLowerCase().trim();
+    let sessionV = "";
+    try {
+      const rawSession = sessionStorage.getItem(STORAGE_KEY);
+      if (rawSession) sessionV = String((JSON.parse(rawSession) || {}).v || "");
+    } catch (e) {}
+    const raw = sessionV.toLowerCase().trim();
     return variants[raw] ? raw : "";
   }
 
@@ -243,7 +256,7 @@
         }
       });
     }
-    if (typeof window._lt === "function" && cfg.lineTagId) {
+    if (typeof window._lt === "function" && cfg.lineTagId && eventName === "AffiliateClick") {
       window._lt("send", "cv", { type: eventName }, [cfg.lineTagId]);
     }
     return eventId;

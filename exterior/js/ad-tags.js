@@ -38,6 +38,12 @@
     var search = new URLSearchParams(window.location.search);
     var updated = false;
 
+    var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
+    if (forced && stored.v !== forced) {
+      stored.v = forced;
+      updated = true;
+    }
+
     TRACK_KEYS.forEach(function (key) {
       var val = search.get(key);
       if (val) {
@@ -76,8 +82,14 @@
     var offers = cfg.offers || {};
     var pool = cfg.offerPool || {};
     var vKey = getActiveVariant();
-    if (vKey && cfg.abVariants && cfg.abVariants[vKey] && cfg.abVariants[vKey][offerKey]) {
-      var targetId = cfg.abVariants[vKey][offerKey];
+    // vKey有効時は exterior_sub→exterior_main / solar_battery_sub→solar_main へ統一しAB純度を100%維持
+    var effectiveKey = offerKey;
+    if (vKey) {
+      if (offerKey === 'exterior_sub') effectiveKey = 'exterior_main';
+      if (offerKey === 'solar_battery_sub') effectiveKey = 'solar_main';
+    }
+    if (vKey && cfg.abVariants && cfg.abVariants[vKey] && cfg.abVariants[vKey][effectiveKey]) {
+      var targetId = cfg.abVariants[vKey][effectiveKey];
       var candidate = pool[targetId];
       if (candidate) {
         if (candidate.url) return candidate;
@@ -86,7 +98,7 @@
         }
       }
     }
-    return offers[offerKey] || null;
+    return offers[effectiveKey] || offers[offerKey] || null;
   }
 
   function buildTrackedUrl(baseUrl, clickIdParam, placement, offerId) {
@@ -222,17 +234,20 @@
     window.__LANE_B_EVENTS = window.__LANE_B_EVENTS || [];
     window.__LANE_B_EVENTS.push(detail);
 
-    if (typeof window.fbq === 'function' && adTags.metaPixelId) {
-      window.fbq('trackCustom', eventName, payload || {}, { eventID: eventId });
-    }
-    if (typeof window.gtag === 'function' && adTags.googleAdsId) {
-      if (eventName === 'AffiliateClick' && adTags.googleConvLabel) {
-        window.gtag('event', 'conversion', {
-          send_to: adTags.googleAdsId + '/' + adTags.googleConvLabel,
-          transaction_id: eventId
-        });
-      } else {
-        window.gtag('event', eventName, payload || {});
+    // PageViewはloadExternalTags内の公式初期化で1回だけ送信済みのため、外部媒体への二重送信を防止
+    if (eventName !== 'PageView') {
+      if (typeof window.fbq === 'function' && adTags.metaPixelId) {
+        window.fbq('trackCustom', eventName, payload || {}, { eventID: eventId });
+      }
+      if (typeof window.gtag === 'function' && adTags.googleAdsId) {
+        if (eventName === 'AffiliateClick' && adTags.googleConvLabel) {
+          window.gtag('event', 'conversion', {
+            send_to: adTags.googleAdsId + '/' + adTags.googleConvLabel,
+            transaction_id: eventId
+          });
+        } else {
+          window.gtag('event', eventName, payload || {});
+        }
       }
     }
     if (typeof window.ytag === 'function' && adTags.yahooAccountId && eventName === 'AffiliateClick') {

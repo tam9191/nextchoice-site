@@ -72,7 +72,7 @@ window.LANE_C_CONFIG = {
       category: 'land',
       expectedPayoutYen: 12000,
       status: 'pending',
-      fallbackKey: 'kufuIetate',
+      fallbackKey: 'townlifeLand',
       url: '',
       clickIdParam: 'sid'
     },
@@ -83,20 +83,20 @@ window.LANE_C_CONFIG = {
       category: 'house',
       expectedPayoutYen: 12500,
       status: 'pending',
-      fallbackKey: 'kufuIetate',
+      fallbackKey: 'townlifeLand',
       url: '',
       clickIdParam: 'sid'
     }
   },
 
-  // 案件別ABテスト用バリアント（?v=a 〜 ?v=g で飛び先案件を切替＆計測IDへ刻印）
+  // 案件別ABテスト用バリアント（空き地ちゃん＝土地活用専業のみ、図面ちゃん＝注文住宅専業のみへ厳格分離）
   abVariants: {
-    a: { label: 'くふうイエタテ2万円(即時承認・本番稼働)', primaryHouse: 'kufuIetate', primaryLand: 'kufuIetate' },
-    b: { label: 'タウンライフ土地活用VC 22,077円(審査後切替)', primaryHouse: 'kufuIetate', primaryLand: 'townlifeLand' },
-    c: { label: 'タウンライフ土地活用A8 1.2万円(リスティング用)', primaryHouse: 'kufuIetate', primaryLand: 'townlifeLandA8' },
-    d: { label: 'タウンライフ家づくりVC 13,376円(審査後切替)', primaryHouse: 'townlifeHouse', primaryLand: 'townlifeLand' },
-    e: { label: 'LIFULL住まいの窓口1.25万円(審査後切替)', primaryHouse: 'lifullSumai', primaryLand: 'kufuIetate' },
+    a: { label: '図面:くふうイエタテ2万(A8即時承認) / 空き地:タウンライフ土地活用VC', primaryHouse: 'kufuIetate', primaryLand: 'townlifeLand' },
+    b: { label: 'タウンライフ土地活用VC 22,077円', primaryHouse: 'kufuIetate', primaryLand: 'townlifeLand' },
+    c: { label: 'タウンライフ土地活用A8 1.2万円(承認後自動切替)', primaryHouse: 'kufuIetate', primaryLand: 'townlifeLandA8' },
+    d: { label: 'タウンライフ家づくりVC 13,376円', primaryHouse: 'townlifeHouse', primaryLand: 'townlifeLand' },
+    e: { label: '図面:LIFULL住まいの窓口1.25万 / 空き地:HOME4U土地活用', primaryHouse: 'lifullSumai', primaryLand: 'home4uLand' },
     f: { label: 'HOME4U比較枠', primaryHouse: 'home4uHouse', primaryLand: 'home4uLand' },
-    g: { label: 'くふうイエタテ×タウンライフ2社比較テスト', primaryHouse: 'kufuIetate', primaryLand: 'townlifeLand' }
+    g: { label: 'くふうイエタテ×タウンライフ比較テスト', primaryHouse: 'kufuIetate', primaryLand: 'townlifeLand' }
   }
 };

@@ -43,6 +43,13 @@
     var search = new URLSearchParams(window.location.search);
     var updated = false;
 
+    // クリーンパス（/a/〜/g/）で注入された強制バリアントをsessionStorageへ保持し、guides/*.html回遊時も維持
+    var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
+    if (forced && stored.v !== forced) {
+      stored.v = forced;
+      updated = true;
+    }
+
     TRACK_KEYS.forEach(function (key) {
       var val = search.get(key);
       if (val && val.trim() !== '') {
@@ -290,10 +297,23 @@
       document.querySelectorAll('.sub-band').forEach(function (sb) { sb.hidden = true; });
     }
 
-    // 空き地ちゃん 3点セットカードのカプセル文言も飛び先サービス名へ100%連動
+    // 空き地ちゃん・図面ちゃん：タウンライフ固有スライドと非タウンライフ用HTMLカードの切替＆社名同期
+    var isTownlife = !mainResolvedKey || mainResolvedKey === 'townlifeLand' || mainResolvedKey === 'townlifeLandA8' || mainResolvedKey === 'townlifeHouse';
+    document.querySelectorAll('[data-townlife-only]').forEach(function (el) {
+      el.hidden = !isTownlife;
+    });
+    document.querySelectorAll('[data-non-townlife-card]').forEach(function (el) {
+      el.hidden = isTownlife;
+    });
+
     var land3setPill = document.getElementById('land3setPill');
     if (land3setPill && vKey && mainResolvedItem && mainResolvedItem.name) {
       land3setPill.textContent = mainResolvedItem.name + 'なら相談無料！';
+    }
+    if (mainResolvedItem && mainResolvedItem.name) {
+      document.querySelectorAll('[data-brand-pill]').forEach(function (p) {
+        p.textContent = mainResolvedItem.name + 'なら相談無料！';
+      });
     }
   }
 

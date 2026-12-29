@@ -820,3 +820,95 @@ body.theme-house .site-footer {
   left: 0;
   font-weight: 900;
 }
+
+
+/* 非タウンライフ案件用の汎用ステップカード・図面ちゃん向けカラー・クロージング帯 */
+.land-3set-card.is-house-card {
+  background: linear-gradient(180deg, #b84a20 0%, #8e3615 100%);
+}
+.land-3set-card.is-house-card .land-3set-num {
+  background: #c4572c;
+}
+.land-3set-card.is-house-card .land-3set-item strong {
+  color: #a63d17;
+}
+.generic-steps-card {
+  background: #f4faf7;
+  padding: 24px 16px;
+  text-align: center;
+}
+.generic-steps-card.is-house-steps {
+  background: #fff7f2;
+}
+.generic-steps-sub {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.generic-steps-title {
+  margin: 0 0 14px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text-main);
+}
+.generic-steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+.generic-steps-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 2px solid var(--primary-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.generic-steps-list li span {
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.generic-steps-list li strong {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+.closing-house-card {
+  background: linear-gradient(180deg, #d84b36 0%, #b93322 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 16px;
+}
+.closing-house-sub {
+  font-size: 15px;
+  font-weight: 900;
+  color: #fde047;
+  margin-bottom: 8px;
+}
+.closing-house-title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.42;
+}
+.closing-house-title span {
+  color: #fde047;
+}
+.closing-house-arrow {
+  font-size: 15px;
+  font-weight: 900;
+  color: #fde047;
+}

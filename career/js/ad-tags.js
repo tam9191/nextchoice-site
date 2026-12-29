@@ -52,6 +52,11 @@
     try {
       var search = new URLSearchParams(window.location.search);
       var updated = false;
+      var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
+      if (forced && saved.v !== forced) {
+        saved.v = forced;
+        updated = true;
+      }
       TRACK_KEYS.forEach(function (key) {
         var val = search.get(key);
         if (val) {
@@ -104,17 +109,17 @@
   function resolveAffId(affId, placement) {
     var cfg = window.NURSE_GUIDE_CONFIG || {};
     var vKey = getActiveVariant();
-    // ?v=a〜e または独立パス指定時、メイン導線（nursesenka枠・rank1_main・bottom_rank1・sticky_bar・jobカード等）のみバリアント指定案件へ切替
-    // ※ rank2_main / rank3_main を誤マッチさせないよう完全プレフィックス一致にする
+    // ?v=a〜e または独立パス指定時、メイン導線（rank1_main・bottom_rank1・sticky_bar・job_beauty/job_checkup・guide_*_rank1）のみバリアント指定案件へ切替
+    // ※ job_company(mynavi) / job_visit(levwell) / rank2_main / rank3_main の誤上書きを防止
     if (vKey && cfg.abVariants && cfg.abVariants[vKey] && cfg.abVariants[vKey].primaryAffId) {
       var targetId = resolveEffectiveAff(cfg.abVariants[vKey].primaryAffId).id;
       if (placement === 'rank2_main') {
         return (affId === 'levwell' && targetId === 'levwell') ? 'nursesenka' : resolveEffectiveAff(affId).id;
       }
-      if (placement === 'rank3_main') {
+      if (placement === 'rank3_main' || placement === 'job_company' || placement === 'job_visit') {
         return resolveEffectiveAff(affId).id;
       }
-      if (affId === 'nursesenka' || (placement && /^(rank1_main|bottom_rank1|hero|sticky_bar|exit|primary|job_)/i.test(placement))) {
+      if (affId === 'nursesenka' || (placement && /^(rank1_main|bottom_rank1|hero|sticky_bar|exit|primary|job_beauty|job_checkup|guide_.*rank1)/i.test(placement))) {
         return targetId;
       }
     }
@@ -163,7 +168,12 @@
       if (vKey) u.searchParams.set('ab_v', vKey);
 
       if (cfg.passRawUtm === true) {
-        TRACK_KEYS.forEach(function (key) {
+        var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
+      if (forced && saved.v !== forced) {
+        saved.v = forced;
+        updated = true;
+      }
+      TRACK_KEYS.forEach(function (key) {
           if (key !== 'v' && params[key] && !u.searchParams.has(key)) {
             u.searchParams.set(key, params[key]);
           }
@@ -252,9 +262,7 @@
     if (typeof window.fbq === 'function' && tags.metaPixelId) {
       window.fbq('track', 'PageView', {}, { eventID: eventId });
     }
-    if (typeof window.gtag === 'function' && tags.googleAdsId) {
-      window.gtag('event', 'page_view', { event_id: eventId, transport_type: 'beacon' });
-    }
+    // Google Ads (gtag) は loadExternalTags() の gtag('config', ...) で自動PV計測されるため二重送信しない
     if (typeof window.ytag === 'function' && tags.yahooAdsId) {
       window.ytag({ type: 'yjad_retargeting', config: { yahoo_retargeting_id: tags.yahooAdsId } });
     }
@@ -329,6 +337,10 @@
     }
     var stripSpan = cardEl.querySelector('.brand-rank-strip span');
     if (stripSpan && aff.badge) stripSpan.textContent = (isRank1 ? '人気 No.1｜' : '併用おすすめ｜') + aff.badge.replace(/^人気 No\.1｜/, '');
+    var logoStage = cardEl.querySelector('[data-logo-slot]');
+    if (logoStage && aff.id) {
+      logoStage.setAttribute('data-logo-slot', aff.id);
+    }
     var plate = cardEl.querySelector('.brand-logo-plate');
     if (plate) {
       plate.style.background = soft;
@@ -400,7 +412,7 @@
       if (placement === 'sticky_bar') {
         if (aff.stickyText) anchor.textContent = aff.stickyText;
         if (aff.themeColor) anchor.style.background = aff.themeColor;
-      } else if (placement === 'bottom_rank1') {
+      } else if (placement === 'bottom_rank1' || /^guide_.*rank1/i.test(placement)) {
         if (aff.ctaText) {
           var ctaGradTop = aff.ctaGradTop || aff.themeColor || '#ff7994';
           var ctaDark = aff.themeDark || aff.themeColor || '#b33650';
