@@ -249,6 +249,31 @@
     return eventId;
   }
 
+  function renderCompareSummaryCard(orderedKeys) {
+    const listEl = document.getElementById("compare-summary-list");
+    const affMap = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates) || {};
+    if (!listEl || !orderedKeys || !orderedKeys.length) return;
+    const top3 = orderedKeys.slice(0, 3);
+    listEl.innerHTML = top3.map((key, idx) => {
+      const a = affMap[key];
+      if (!a) return "";
+      const rankNum = idx + 1;
+      const badgeCls = rankNum === 1 ? "is-1" : rankNum === 2 ? "is-2" : "is-3";
+      return `
+        <div class="cmp-row${rankNum === 1 ? " is-first" : ""}" data-cmp-key="${key}">
+          <div class="cmp-row-top">
+            <div class="cmp-row-brand"><span class="cmp-rank-badge ${badgeCls}">${rankNum}位</span><strong>${a.shortName || a.name}</strong></div>
+            <span class="cmp-pill">${a.comparePill || "厳選比較"}</span>
+          </div>
+          <div class="cmp-row-grid">
+            <div class="cmp-cell"><span>対象年収</span><strong>${a.compareIncome || a.targetIncome || "年収500万円〜"}</strong></div>
+            <div class="cmp-cell"><span>最大の強み</span><strong>${a.compareStrength || a.badge || "オンライン無料相談"}</strong></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
   function applyRankingOrderByVariant() {
     const ranking = document.getElementById("ranking");
     const primaryKey = getVariantPrimaryKey();
@@ -261,35 +286,70 @@
     if (!aff) return;
 
     const boxes = [...ranking.querySelectorAll(".offer-box")];
-    const existingBox = boxes.find((b) => b.querySelector(`a[data-affiliate="${displayKey}"]`));
+    const existingBox = boxes.find((b) => b.getAttribute("data-offer-card") === displayKey || b.querySelector(`a[data-affiliate="${displayKey}"]`));
     const firstBox = boxes[0];
     if (existingBox && firstBox) {
       if (existingBox !== firstBox) {
         ranking.insertBefore(existingBox, firstBox);
       }
-      if (!existingBox.querySelector(".variant-top-pill")) {
-        const pill = document.createElement("div");
-        pill.className = "variant-top-pill";
-        pill.style.cssText = "background:#0f766e;color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;display:inline-block;margin:0 0 10px;";
-        pill.textContent = `★ 今回いちおし｜${aff.name}`;
-        existingBox.insertBefore(pill, existingBox.firstChild);
-      }
     } else if (firstBox) {
-      // 新規比較枠（FIGIC / ウェルスコーチ / ランドネット等）は社名・特徴・ボタンが一致する専用カードを最上位に生成
+      // 新規比較枠（FIGIC / ウェルスコーチ / ランドネット等）は統一デザインのリッチカードを最上位に生成
+      const color = aff.brandColor || "#0d7a72";
+      const dark = aff.brandDark || "#08524d";
+      const soft = aff.brandSoft || "#ebf8f7";
       const card = document.createElement("div");
       card.className = "offer-box variant-dynamic-card";
-      card.style.cssText = "background:#f8fcfb;border:2px solid #0d9488;border-radius:14px;padding:20px;margin:0 16px 20px;";
+      card.setAttribute("data-offer-card", displayKey);
       card.innerHTML = `
-        <div style="display:inline-block;background:#0d9488;color:#fff;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px;">★ 今回いちおし｜${aff.badge || aff.name}</div>
-        <h3 style="margin:0 0 8px;font-size:21px;font-weight:900;color:#0f172a;">${aff.name}</h3>
-        <p style="margin:0 0 8px;font-size:16px;color:#334155;">${aff.summaryDesc || ""}</p>
-        <p style="margin:0 0 14px;font-size:14px;font-weight:700;color:#0f766e;">対象目安：${aff.targetIncome || "個人年収500万円以上"}</p>
+        <div class="rank-brand-card" style="border-color:${color};">
+          <div class="rbc-head" style="background:linear-gradient(90deg,${color},${dark});">
+            <span class="rbc-rank-label">総合おすすめ第1位</span>
+            <span class="rbc-stars">★★★★★ ${aff.rating || "4.7"}</span>
+          </div>
+          <div class="rbc-body">
+            <div class="rbc-brand-row">
+              <div class="rbc-logo-box" style="background:${color};">${aff.logoMark || "★"}</div>
+              <div>
+                <h3 class="rbc-name" style="color:${dark};">${aff.name}</h3>
+                <p class="rbc-sub">${aff.subTitle || aff.badge || ""}</p>
+              </div>
+            </div>
+            <p class="rbc-catch">${aff.catchCopy || aff.summaryDesc || ""}</p>
+            <div class="rbc-metrics">
+              <div class="rbc-metric" style="background:${soft};border-color:${color}44;"><span>${aff.metric1Label || "相談方式"}</span><strong>${aff.metric1Val || "オンライン無料"}</strong></div>
+              <div class="rbc-metric" style="background:${soft};border-color:${color}44;"><span>${aff.metric2Label || "強み"}</span><strong>${aff.metric2Val || "収支比較"}</strong></div>
+            </div>
+            <div class="rbc-feature" style="background:${soft};border-color:${color}44;">${aff.featureLine || aff.summaryDesc || "無料で融資条件と収支表を確認"}</div>
+            <div class="rbc-target" style="background:${dark};">対象目安：${aff.targetIncome || "個人年収500万円以上"}</div>
+          </div>
+        </div>
         <div class="offer-cta">
           <a class="cta-btn cta-btn-green" data-affiliate="${displayKey}" data-placement="primary" href="#">${aff.ctaText || aff.name + "の無料相談を見る"}</a>
         </div>
       `;
       ranking.insertBefore(card, firstBox);
     }
+
+    // 並び替え後の実際の順序に合わせて各カードの順位ラベルと比較カード（1位〜3位）を100%同期
+    const updatedBoxes = [...ranking.querySelectorAll(".offer-box")];
+    const rankLabels = ["★ 総合おすすめ第1位", "併用おすすめ 第2位", "比較検討 第3位", "あわせて比較 第4位"];
+    const orderedKeys = [];
+    updatedBoxes.forEach((box, idx) => {
+      const cardKey = box.getAttribute("data-offer-card") || (box.querySelector("a[data-affiliate]") && box.querySelector("a[data-affiliate]").getAttribute("data-affiliate"));
+      if (cardKey) orderedKeys.push(cardKey);
+      const labelEl = box.querySelector(".rbc-rank-label");
+      if (labelEl) {
+        labelEl.textContent = rankLabels[idx] || `おすすめ第${idx + 1}位`;
+      }
+      const ctaBtn = box.querySelector("a.cta-btn");
+      if (ctaBtn) {
+        if (idx === 0) {
+          ctaBtn.classList.remove("cta-btn-navy");
+          ctaBtn.classList.add("cta-btn-green");
+        }
+      }
+    });
+    renderCompareSummaryCard(orderedKeys);
   }
 
   function propagateVariantToInternalLinks() {

@@ -12,14 +12,18 @@ window.LANE_B_CONFIG = {
   operatorName: 'リフォームちゃん運営事務局',
   mode: 'asp', // 'asp' | 'direct_form'
 
-  // 広告計測タグID（共通ポートフォリオ・アカウントID設定済み／学習はレーン別イベント・URLで分離）
-  adTags: {
-    metaPixelId: '1214341731118434',
-    googleAdsId: 'AW-18661302554',
-    googleConvLabel: 'LyKICL-YydYdEJrCs8JF',
-    yahooAccountId: '',    // 例: '1000XXXXXX'
-    lineTagId: ''          // 例: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
-  },
+  // 広告計測タグID（本番ドメイン nextchoice.jp 配下でのみ自動有効化）
+  adTags: (function () {
+    var host = (typeof window !== 'undefined' && window.location && window.location.hostname) ? window.location.hostname : '';
+    var isProd = host === 'nextchoice.jp' || host.endsWith('.nextchoice.jp');
+    return {
+      metaPixelId: isProd ? '1214341731118434' : '',
+      googleAdsId: isProd ? 'AW-18661302554' : '',
+      googleConvLabel: isProd ? 'LyKICL-YydYdEJrCs8JF' : '',
+      yahooAccountId: '',    // 例: '1000XXXXXX'
+      lineTagId: ''          // 例: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+    };
+  })(),
 
   // 高単価ASP案件マスタ（2026-12-29 A8.net承認済みニッカホーム【Re:est】20,000円をexterior_mainへ昇格反映済み）
   offers: {
@@ -79,7 +83,7 @@ window.LANE_B_CONFIG = {
       category: 'exterior',
       shortName: 'ニッカホーム Re:est',
       ctaMini: '大手ニッカホーム運営 Re:est｜無料・最短60秒',
-      ctaText: 'ニッカホーム Re:estで外壁・リフォーム見積りを比べる',
+      ctaText: 'ニッカホーム Re:estで外壁見積りを比べる',
       stickyText: 'Re:estで相場確認',
       expectedPayoutYen: 20000,
       status: 'live',
@@ -91,7 +95,7 @@ window.LANE_B_CONFIG = {
       category: 'exterior',
       shortName: '外装工事ヒカーク',
       ctaMini: '地元の優良塗装店を一括比較｜無料・最短60秒',
-      ctaText: '外装工事ヒカークで外壁塗装の相場と助成金を見る',
+      ctaText: '外装工事ヒカークで外壁の相場を見る',
       stickyText: 'ヒカークで相場確認',
       expectedPayoutYen: 10000,
       status: 'live',
@@ -142,7 +146,7 @@ window.LANE_B_CONFIG = {
       category: 'solar',
       shortName: 'AD-HOME',
       ctaMini: '太陽光・蓄電池の優良社比較｜無料・最短60秒',
-      ctaText: 'AD-HOMEで太陽光・蓄電池の補助金と相場を見る',
+      ctaText: 'AD-HOMEで太陽光・蓄電池を比較する',
       stickyText: 'AD-HOMEで試算',
       expectedPayoutYen: 10000,
       status: 'live',
@@ -154,7 +158,7 @@ window.LANE_B_CONFIG = {
       category: 'solar',
       shortName: 'エコ×エネの相談窓口',
       ctaMini: '業界最大級の太陽光・蓄電池比較｜無料相談',
-      ctaText: 'エコ×エネの相談窓口で蓄電池と電気代を比較',
+      ctaText: 'エコ×エネで蓄電池の相場を比較する',
       stickyText: 'エコ×エネで試算',
       expectedPayoutYen: 10000,
       status: 'live',

@@ -316,21 +316,42 @@
 
   function paintBrandCard(cardEl, aff, isRank1) {
     if (!cardEl || !aff) return;
+    var color = aff.themeColor || '#e84d6b';
+    var dark = aff.themeDark || color;
+    var soft = aff.themeSoft || '#fff4f6';
+    var border = aff.themeBorder || color;
+    var gradTop = aff.ctaGradTop || color;
+
+    cardEl.style.borderColor = border;
     var strip = cardEl.querySelector('.brand-rank-strip');
-    if (strip && aff.themeColor) {
-      strip.style.background = aff.themeColor;
+    if (strip) {
+      strip.style.background = 'linear-gradient(90deg, ' + gradTop + ' 0%, ' + color + ' 100%)';
     }
     var stripSpan = cardEl.querySelector('.brand-rank-strip span');
     if (stripSpan && aff.badge) stripSpan.textContent = (isRank1 ? '人気 No.1｜' : '併用おすすめ｜') + aff.badge.replace(/^人気 No\.1｜/, '');
+    var plate = cardEl.querySelector('.brand-logo-plate');
+    if (plate) {
+      plate.style.background = soft;
+      plate.style.borderColor = border;
+    }
     var svg = cardEl.querySelector('.brand-logo-svg');
     if (svg && aff.logoSvg) svg.innerHTML = aff.logoSvg;
     var logoMain = cardEl.querySelector('.brand-logo-main');
     if (logoMain) {
       logoMain.textContent = aff.name;
-      if (aff.themeColor) logoMain.style.color = aff.themeColor;
+      logoMain.style.color = color;
     }
     var logoSub = cardEl.querySelector('.brand-logo-sub');
     if (logoSub && aff.subName) logoSub.textContent = aff.subName;
+    cardEl.querySelectorAll('.highlight-pill').forEach(function (hp) {
+      hp.style.background = soft;
+    });
+    var tops = cardEl.querySelectorAll('.highlight-top');
+    if (aff.highlightLabels && tops.length) {
+      aff.highlightLabels.forEach(function (hl, i) {
+        if (tops[i]) tops[i].textContent = hl;
+      });
+    }
     var vals = cardEl.querySelectorAll('.highlight-val');
     if (aff.highlights && vals.length) {
       aff.highlights.forEach(function (hv, i) {
@@ -339,12 +360,13 @@
     }
     var descEl = cardEl.querySelector('.brand-desc');
     if (descEl && aff.desc) descEl.textContent = aff.desc;
+    var microEl = cardEl.querySelector('.cta-micro');
+    if (microEl) microEl.style.color = dark;
     var cta = cardEl.querySelector('a.cta-btn');
     if (cta && aff.ctaText) {
       cta.innerHTML = aff.ctaText + '<span class="cta-btn-sub">' + (aff.ctaSub || '利用無料（公式サイトへ）') + '</span>';
-      if (aff.themeColor) {
-        cta.style.background = aff.themeColor;
-      }
+      cta.style.background = 'linear-gradient(180deg, ' + gradTop + ' 0%, ' + color + ' 100%)';
+      cta.style.boxShadow = '0 5px 0 ' + dark + ', 0 8px 18px rgba(15, 23, 42, 0.16)';
     }
   }
 
@@ -380,8 +402,13 @@
         if (aff.themeColor) anchor.style.background = aff.themeColor;
       } else if (placement === 'bottom_rank1') {
         if (aff.ctaText) {
+          var ctaGradTop = aff.ctaGradTop || aff.themeColor || '#ff7994';
+          var ctaDark = aff.themeDark || aff.themeColor || '#b33650';
           anchor.innerHTML = aff.ctaText + '<span class="cta-btn-sub">' + (aff.ctaSub || '利用無料（公式サイトへ）') + '</span>';
-          if (aff.themeColor) anchor.style.background = aff.themeColor;
+          if (aff.themeColor) {
+            anchor.style.background = 'linear-gradient(180deg, ' + ctaGradTop + ' 0%, ' + aff.themeColor + ' 100%)';
+            anchor.style.boxShadow = '0 5px 0 ' + ctaDark + ', 0 8px 18px rgba(15, 23, 42, 0.16)';
+          }
         }
       }
     });

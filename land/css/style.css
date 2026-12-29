@@ -647,3 +647,176 @@ body.theme-house .site-footer {
   padding-top: 16px;
   border-top: 1px solid var(--border-soft);
 }
+
+
+/* 空き地ちゃん 動的社名連動3点セットカード（A〜G切替時の社名矛盾ゼロ） */
+.land-3set-card {
+  background: linear-gradient(180deg, #136847 0%, #0d5036 100%);
+  padding: 26px 16px 28px;
+  text-align: center;
+}
+
+.land-3set-pill {
+  display: inline-block;
+  background: #fde047;
+  color: #14281f;
+  font-size: 16px;
+  font-weight: 900;
+  padding: 6px 18px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+}
+
+.land-3set-title {
+  margin: 0 0 18px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.38;
+}
+
+.land-3set-title span {
+  color: #fde047;
+}
+
+.land-3set-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.land-3set-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border-left: 6px solid #f59e0b;
+  border-radius: 12px;
+  padding: 13px 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.land-3set-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #146c53;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.land-3set-item strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 900;
+  color: #146c53;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.land-3set-item p {
+  margin: 0;
+  font-size: 14px;
+  color: #1f2933;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+
+/* 社名・固有数値に依存しない安心3連メダルカード（A〜G全案件で矛盾ゼロ） */
+.trust-card-dynamic {
+  background: #ffffff;
+  padding: 24px 16px 26px;
+  text-align: center;
+}
+
+.trust-card-title {
+  margin: 0 0 16px;
+  font-size: 21px;
+  font-weight: 900;
+  color: #1f2933;
+}
+
+.trust-card-title span {
+  color: var(--primary);
+}
+
+.trust-medals-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.trust-medal {
+  background: linear-gradient(180deg, #fffbe6 0%, #f7d358 100%);
+  border: 2px solid #eab308;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-shadow: 0 4px 10px rgba(202, 138, 4, 0.18);
+}
+
+.trust-medal span {
+  font-size: 11px;
+  font-weight: 800;
+  color: #422006;
+  line-height: 1.2;
+}
+
+.trust-medal strong {
+  font-size: 19px;
+  font-weight: 900;
+  color: #b91c1c;
+  line-height: 1.2;
+  margin: 2px 0;
+}
+
+.trust-medal small {
+  font-size: 11px;
+  font-weight: 800;
+  color: #422006;
+  line-height: 1.2;
+}
+
+.trust-check-box {
+  margin: 0;
+  padding: 14px 16px;
+  list-style: none;
+  text-align: left;
+  background: var(--primary-light);
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+}
+
+.trust-check-box li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+
+.trust-check-box li:last-child {
+  margin-bottom: 0;
+}
+
+.trust-check-box li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 900;
+}

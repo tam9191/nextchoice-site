@@ -199,6 +199,9 @@
           if (res && res.key) {
             if (secondKey === res.key) secondKey = firstKey;
             firstKey = res.key;
+            if (secondKey === firstKey) {
+              secondKey = firstKey === "jpreturns" ? "renosy" : "jpreturns";
+            }
           }
         }
       }

@@ -12,11 +12,11 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="マンション投資ちゃん｜漫画で30秒 マンション投資おすすめ大手3社比較">
   <meta property="og:description" content="年収500万円以上の会社員・公務員向け。提携銀行の金利差約211.6万円と厳選大手3社の違いをゆるかわ漫画で分かりやすく解説。">
-  <meta property="og:image" content="img/manga_00_cover.jpg">
+  <meta property="og:image" content="https://nextchoice.jp/invest/img/manga_00_cover.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123257'/%3E%3Cpath d='M7 23V13l9-6 9 6v10h-6v-6h-6v6H7z' fill='%23ffffff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../config/affiliates.js?v=20261229b"></script>
-  <script src="../js/ad-tags.js?v=20261229b"></script>
+  <link rel="stylesheet" href="../css/style.css?v=20261229c">
+  <script src="../config/affiliates.js?v=20261229c"></script>
+  <script src="../js/ad-tags.js?v=20261229c"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -119,7 +119,7 @@
         <img class="card-img" src="../img/sec04_monthly_cf.jpg" alt="都心2,500万円マンション1戸の35年試算：頭金10万円〜、毎月手出し目安−8,277円（家賃85,000円−ローン77,777円−管理修繕12,000円−管理代行3,500円）、15年後元本約903万円減、完済後は毎月＋69,500円（年間＋83.4万円／家賃10%下落保守試算でも月＋61,000円・年73.2万円）" width="540" height="960" loading="lazy">
       </div>
       <div class="cta-wrap">
-        <a href="../chat.html" class="cta-btn cta-btn-green">30秒チャットで自分の融資目安と相性2社を見る</a>
+        <a href="../chat.html" class="cta-btn cta-btn-green">30秒チャットで融資目安と相性2社を見る</a>
       </div>
     </section>
 
@@ -128,28 +128,129 @@
       <img class="full-img" src="../img/manga_04.jpg" alt="最終話 まずは自分専用の収支表を2社から比べて正解" width="800" height="715" loading="lazy">
 
       <div class="card-pad">
-        <img class="card-img" src="../img/sec05_compare_card.jpg" alt="2026年12月最新 高年収会社員に選ばれる大手3社比較 RENOSY・JPリターンズ・GLM" width="540" height="740" loading="lazy">
+        <!-- 動的3社比較カード（A〜G切替時に1〜3位の順位と社名が100%連動し矛盾ゼロ） -->
+        <div class="cmp-card-box" id="compare-summary-card">
+          <div class="cmp-card-head">
+            <span class="cmp-card-date">【2026年12月最新】</span>
+            <h2 class="cmp-card-title">まず比べたい厳選大手3社</h2>
+          </div>
+          <div class="cmp-row-list" id="compare-summary-list">
+            <div class="cmp-row is-first" data-cmp-key="renosy">
+              <div class="cmp-row-top">
+                <div class="cmp-row-brand"><span class="cmp-rank-badge is-1">1位</span><strong>RENOSY</strong></div>
+                <span class="cmp-pill">入居率 99.6%</span>
+              </div>
+              <div class="cmp-row-grid">
+                <div class="cmp-cell"><span>対象年収</span><strong>年収500万円〜</strong></div>
+                <div class="cmp-cell"><span>最大の強み</span><strong>AI選定×アプリ管理</strong></div>
+              </div>
+            </div>
+            <div class="cmp-row" data-cmp-key="jpreturns">
+              <div class="cmp-row-top">
+                <div class="cmp-row-brand"><span class="cmp-rank-badge is-2">2位</span><strong>JPリターンズ</strong></div>
+                <span class="cmp-pill">入居率 99.98%</span>
+              </div>
+              <div class="cmp-row-grid">
+                <div class="cmp-cell"><span>対象年収</span><strong>500〜700万〜</strong></div>
+                <div class="cmp-cell"><span>最大の強み</span><strong>超都心駅近×専属</strong></div>
+              </div>
+            </div>
+            <div class="cmp-row" data-cmp-key="glm">
+              <div class="cmp-row-top">
+                <div class="cmp-row-brand"><span class="cmp-rank-badge is-3">3位</span><strong>GLM（上場）</strong></div>
+                <span class="cmp-pill">14期連続98%超</span>
+              </div>
+              <div class="cmp-row-grid">
+                <div class="cmp-cell"><span>対象年収</span><strong>年収500万円〜</strong></div>
+                <div class="cmp-cell"><span>最大の強み</span><strong>プライム上場×新築</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- 第1位 RENOSY -->
-      <div class="offer-box">
-        <img class="card-img" src="../img/sec06_renosy_banner.jpg" alt="第1位 RENOSY（リノシー）入居率99.6%・東京23区中心・専用アプリ管理・年収500万円〜" width="540" height="560" loading="lazy">
+      <div class="offer-box" data-offer-card="renosy">
+        <div class="rank-brand-card" style="border-color:#1d5be0;">
+          <div class="rbc-head" style="background:linear-gradient(90deg,#1d5be0,#143d99);">
+            <span class="rbc-rank-label">総合おすすめ第1位</span>
+            <span class="rbc-stars" aria-label="評価4.8">★★★★★ 4.8</span>
+          </div>
+          <div class="rbc-body">
+            <div class="rbc-brand-row">
+              <div class="rbc-logo-box" style="background:#1d5be0;">R</div>
+              <div>
+                <h3 class="rbc-name" style="color:#143d99;">RENOSY（リノシー）</h3>
+                <p class="rbc-sub">リノシー｜AI選定 × アプリ管理</p>
+              </div>
+            </div>
+            <p class="rbc-catch">データで選ぶ都心築浅中古。家賃管理もスマホアプリで完結！</p>
+            <div class="rbc-metrics">
+              <div class="rbc-metric" style="background:#eef4ff;border-color:#c6d9fc;"><span>入居率実績</span><strong>99.6%</strong></div>
+              <div class="rbc-metric" style="background:#eef4ff;border-color:#c6d9fc;"><span>得意エリア</span><strong>東京23区中心</strong></div>
+            </div>
+            <div class="rbc-feature" style="background:#f5f8ff;border-color:#c6d9fc;">専用アプリで収支・確定申告書類も一括管理</div>
+            <div class="rbc-target" style="background:#143d99;">対象目安：個人年収500万円以上の会社員・公務員等</div>
+          </div>
+        </div>
         <div class="offer-cta">
           <a class="cta-btn cta-btn-green" data-affiliate="renosy" data-placement="manga_renosy" href="#">RENOSYの無料オンライン面談を見る</a>
         </div>
       </div>
 
       <!-- 第2位 JPリターンズ -->
-      <div class="offer-box">
-        <img class="card-img" src="../img/sec07_jpreturns_banner.jpg" alt="第2位 JPリターンズ 入居率99.98%・超都心駅近・専属コンサル・年収500万〜700万円〜" width="540" height="560" loading="lazy">
+      <div class="offer-box" data-offer-card="jpreturns">
+        <div class="rank-brand-card" style="border-color:#176b54;">
+          <div class="rbc-head" style="background:linear-gradient(90deg,#176b54,#104c3b);">
+            <span class="rbc-rank-label">立地・高年収相談第2位</span>
+            <span class="rbc-stars" aria-label="評価4.8">★★★★★ 4.8</span>
+          </div>
+          <div class="rbc-body">
+            <div class="rbc-brand-row">
+              <div class="rbc-logo-box" style="background:#176b54;">JP</div>
+              <div>
+                <h3 class="rbc-name" style="color:#104c3b;">J.P.RETURNS（JPリターンズ）</h3>
+                <p class="rbc-sub">JPリターンズ｜超都心 × 駅近</p>
+              </div>
+            </div>
+            <p class="rbc-catch">空室リスクを抑える超都心駅近！専属コンサルが年収別に融資設計</p>
+            <div class="rbc-metrics">
+              <div class="rbc-metric" style="background:#fffbeb;border-color:#f3d27a;"><span>入居率（2026年3月末）</span><strong>99.98%</strong></div>
+              <div class="rbc-metric" style="background:#fffbeb;border-color:#f3d27a;"><span>厳選エリア</span><strong>東京23区駅近</strong></div>
+            </div>
+            <div class="rbc-feature" style="background:#edf8f4;border-color:#b6e1d3;">オンライン・対面どちらもOK／他社比較相談も歓迎</div>
+            <div class="rbc-target" style="background:#104c3b;">対象目安：個人年収500万〜700万円以上の会社員等</div>
+          </div>
+        </div>
         <div class="offer-cta">
           <a class="cta-btn cta-btn-green" data-affiliate="jpreturns" data-placement="manga_jpreturns" href="#">JPリターンズの無料個別相談を見る</a>
         </div>
       </div>
 
       <!-- 第3位 GLM -->
-      <div class="offer-box">
-        <img class="card-img" src="../img/sec08_glm_banner.jpg" alt="第3位 グローバル・リンク・マネジメント 年間平均入居率98%超14期連続・東証プライム上場・年収500万円〜" width="540" height="560" loading="lazy">
+      <div class="offer-box" data-offer-card="glm">
+        <div class="rank-brand-card" style="border-color:#133258;">
+          <div class="rbc-head" style="background:linear-gradient(90deg,#133258,#0b203a);">
+            <span class="rbc-rank-label">上場企業の安心感第3位</span>
+            <span class="rbc-stars" aria-label="評価4.6">★★★★☆ 4.6</span>
+          </div>
+          <div class="rbc-body">
+            <div class="rbc-brand-row">
+              <div class="rbc-logo-box" style="background:#133258;">GLM</div>
+              <div>
+                <h3 class="rbc-name" style="color:#0b203a;">グローバル・リンク・マネジメント</h3>
+                <p class="rbc-sub">自社ブランド「アルテシモ」シリーズ</p>
+              </div>
+            </div>
+            <p class="rbc-catch">東京23区・省エネ新築マンション！中古中心の2社と新築比較にも最適</p>
+            <div class="rbc-metrics">
+              <div class="rbc-metric" style="background:#fffbeb;border-color:#f0cf7b;"><span>信頼の企業基盤</span><strong>東証プライム上場</strong></div>
+              <div class="rbc-metric" style="background:#eef3f9;border-color:#cad9ea;"><span>14期連続実績</span><strong>平均入居率98%超</strong></div>
+            </div>
+            <div class="rbc-feature" style="background:#f3f6fa;border-color:#cad9ea;">開発から賃貸管理まで上場グループが一貫対応</div>
+            <div class="rbc-target" style="background:#0b203a;">対象目安：個人年収500万円以上の会社員・公務員等</div>
+          </div>
+        </div>
         <div class="offer-cta">
           <a class="cta-btn cta-btn-navy" data-affiliate="glm" data-placement="manga_glm" href="#">GLMの無料オンライン面談を見る</a>
         </div>

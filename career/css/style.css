@@ -693,11 +693,17 @@ a {
   padding: 7px 14px;
   background: linear-gradient(90deg, #ff7a95 0%, #f06782 100%);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-rank-strip span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-rank-strip--mint {

@@ -72,12 +72,13 @@
     return (cfg.abVariants && cfg.abVariants[raw]) ? raw : '';
   }
 
-  function resolveAffiliateItem(affKey, params) {
+  function resolveAffiliateItem(affKey, params, slotName) {
     var cfg = window.LANE_C_CONFIG || {};
     var affMap = cfg.affiliates || {};
     var vKey = getActiveVariant(params);
     var resolvedKey = affKey;
-    if (vKey && cfg.abVariants && cfg.abVariants[vKey]) {
+    var isSubSlot = typeof slotName === 'string' && /^sub_/i.test(slotName);
+    if (!isSubSlot && vKey && cfg.abVariants && cfg.abVariants[vKey]) {
       var vCfg = cfg.abVariants[vKey];
       if ((affKey === 'townlifeHouse' || affKey === 'home4uHouse') && vCfg.primaryHouse) {
         resolvedKey = vCfg.primaryHouse;
@@ -87,6 +88,7 @@
     }
     var item = affMap[resolvedKey];
     if (item && !item.url && item.fallbackKey && affMap[item.fallbackKey]) {
+      resolvedKey = item.fallbackKey;
       item = affMap[item.fallbackKey];
     }
     return { key: resolvedKey, item: item || affMap[affKey], variant: vKey };
@@ -94,7 +96,7 @@
 
   function buildAffiliateUrl(affKey, slotName, params, fallbackHref) {
     var cfg = window.LANE_C_CONFIG || {};
-    var resolved = resolveAffiliateItem(affKey, params);
+    var resolved = resolveAffiliateItem(affKey, params, slotName);
     var item = resolved.item;
     var vKey = resolved.variant;
     var baseUrl = (item && item.url) ? item.url : (fallbackHref || '');
@@ -243,18 +245,28 @@
   function wireAffiliateLinks(params) {
     var vKey = getActiveVariant(params);
     var links = document.querySelectorAll('a[data-aff-key]');
+    var mainResolvedKey = '';
+    var mainResolvedItem = null;
+
     links.forEach(function (link) {
       var affKey = link.getAttribute('data-aff-key');
       var slotName = link.getAttribute('data-aff-slot') || 'inline';
+      var isSubSlot = /^sub_/i.test(slotName);
       var fallbackHref = link.getAttribute('href') || '';
-      var resolved = resolveAffiliateItem(affKey, params);
+      var resolved = resolveAffiliateItem(affKey, params, slotName);
       var resolvedUrl = buildAffiliateUrl(affKey, slotName, params, fallbackHref);
       link.setAttribute('href', resolvedUrl);
       link.setAttribute('rel', 'noopener noreferrer sponsored');
       link.setAttribute('target', '_blank');
 
-      // ?v=a〜g または独立パス指定時はボタン表示テキスト＋直上のマイクロコピーも飛び先サービス名に100%連動させ矛盾を防ぐ
-      if (vKey && resolved && resolved.item && resolved.item.ctaLabel) {
+      if (!isSubSlot && resolved && resolved.item) {
+        mainResolvedKey = resolved.key;
+        mainResolvedItem = resolved.item;
+      }
+
+      // ?v=a〜g または独立パス指定時はメイン枠のボタン表示テキスト＋直上のマイクロコピーを飛び先サービス名に100%連動
+      // ※サブ比較枠（sub_home4u等）は「NTTデータグループ運営」の見出しと矛盾しないよう上書きしない
+      if (!isSubSlot && vKey && resolved && resolved.item && resolved.item.ctaLabel) {
         var badge = link.querySelector('.cta-badge');
         if (badge) {
           link.innerHTML = '<span class="cta-badge">' + badge.textContent + '</span>' + resolved.item.ctaLabel;
@@ -272,6 +284,17 @@
         fireAffiliateClick(resolved ? resolved.key : affKey, slotName);
       });
     });
+
+    // メイン枠がHOME4U（?v=f）のときはサブ比較枠のHOME4U重複を防ぐため非表示にする
+    if (mainResolvedKey === 'home4uLand' || mainResolvedKey === 'home4uHouse') {
+      document.querySelectorAll('.sub-band').forEach(function (sb) { sb.hidden = true; });
+    }
+
+    // 空き地ちゃん 3点セットカードのカプセル文言も飛び先サービス名へ100%連動
+    var land3setPill = document.getElementById('land3setPill');
+    if (land3setPill && vKey && mainResolvedItem && mainResolvedItem.name) {
+      land3setPill.textContent = mainResolvedItem.name + 'なら相談無料！';
+    }
   }
 
   function initStickyBar() {

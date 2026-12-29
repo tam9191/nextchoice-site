@@ -1505,3 +1505,248 @@ button:focus-visible {
     align-items: center;
   }
 }
+
+
+/* 動的3社比較カード＆ランキングブランドカード（A〜G切替時の順位・社名100%同期） */
+.cmp-card-box {
+  background: #ffffff;
+  border: 2px solid #123257;
+  border-radius: 14px;
+  padding: 18px 14px;
+  box-shadow: 0 4px 16px rgba(18, 50, 87, 0.08);
+}
+
+.cmp-card-head {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.cmp-card-date {
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+  color: #123257;
+}
+
+.cmp-card-title {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: #0b223d;
+}
+
+.cmp-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cmp-row {
+  background: #ffffff;
+  border: 1.5px solid #cbd9e8;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.cmp-row.is-first {
+  border: 2.5px solid #d49b1a;
+  background: #fffdf6;
+}
+
+.cmp-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cmp-row-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 17px;
+  color: #0b223d;
+}
+
+.cmp-rank-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cmp-rank-badge.is-1 { background: #c82333; }
+.cmp-rank-badge.is-2 { background: #123257; }
+.cmp-rank-badge.is-3 { background: #334e68; }
+
+.cmp-pill {
+  background: #dff6e8;
+  color: #135d34;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.cmp-row-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cmp-cell {
+  background: #f8fafd;
+  border: 1px solid #dde6f0;
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.cmp-cell span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4a5968;
+}
+
+.cmp-cell strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+  color: #0b223d;
+  margin-top: 2px;
+}
+
+.rank-brand-card {
+  background: #ffffff;
+  border: 2.5px solid #123257;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(18, 50, 87, 0.09);
+}
+
+.rbc-head {
+  padding: 9px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+}
+
+.rbc-rank-label {
+  background: #ffe055;
+  color: #0b223d;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+
+.rbc-stars {
+  font-size: 14px;
+  font-weight: 900;
+  color: #ffe055;
+  white-space: nowrap;
+}
+
+.rbc-body {
+  padding: 15px 14px 14px;
+}
+
+.rbc-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 11px;
+}
+
+.rbc-logo-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+
+.rbc-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.rbc-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a5968;
+}
+
+.rbc-catch {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #0b223d;
+}
+
+.rbc-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rbc-metric {
+  border: 1.5px solid #cbd9e8;
+  border-radius: 10px;
+  padding: 9px 8px;
+  text-align: center;
+}
+
+.rbc-metric span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a5968;
+}
+
+.rbc-metric strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 900;
+  color: #0b223d;
+  margin-top: 2px;
+}
+
+.rbc-feature {
+  border: 1.5px solid #cbd9e8;
+  border-radius: 10px;
+  padding: 9px 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #123257;
+  margin-bottom: 10px;
+}
+
+.rbc-target {
+  color: #ffffff;
+  border-radius: 9px;
+  padding: 8px 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+}

@@ -1,6 +1,7 @@
 /**
  * ハイキャリちゃん（レーンF）
- * - ?v=a〜?v=g の案件別ABテスト切替（1位カード・見出し・ボタン文言・診断結果1位・飛び先URL＆sid刻印が100%連動）
+ * - ?v=a〜?v=g および window.__FORCED_VARIANT__ の案件別ABテスト切替
+ *   （1位カード・ロゴSVG・テーマ色・マイクロコピー・ボタン文言・追従バー・診断結果1位・飛び先URL＆sid刻印が100%連動）
  * - A8のa8mat内「+」記号を壊さない安全URLビルダー
  * - 3問30秒 想定年収アップ＆相性エージェント診断（暗算100%一致）
  */
@@ -148,20 +149,49 @@
     var primaryOffer = resolveOffer('');
     if (!primaryOffer) return;
 
+    var cardEl = document.getElementById('primaryCard');
+    var stripEl = document.getElementById('primaryRankStrip');
     var badgeEl = document.getElementById('primaryBadge');
+    var logoEl = document.getElementById('primaryLogoSvg');
+    var plateEl = document.getElementById('primaryBrandPlate');
     var nameEl = document.getElementById('primaryName');
+    var subEl = document.getElementById('primarySubName');
     var descEl = document.getElementById('primaryDesc');
     var targetEl = document.getElementById('primaryTarget');
     var pillsEl = document.getElementById('primaryHighlights');
+    var microEl = document.getElementById('primaryCtaMicro');
+    var bottomMicroEl = document.getElementById('bottomCtaMicro');
+    var stickyNameEl = document.getElementById('stickyOfferName');
+
+    if (cardEl && primaryOffer.themeColor) cardEl.style.borderColor = primaryOffer.themeColor;
+    if (stripEl && primaryOffer.themeColor) stripEl.style.background = primaryOffer.themeColor;
     if (badgeEl) badgeEl.textContent = '★ おすすめ第1位｜' + primaryOffer.badge;
-    if (nameEl) nameEl.textContent = primaryOffer.name;
+    if (logoEl && primaryOffer.logoSvg) logoEl.innerHTML = primaryOffer.logoSvg;
+    if (plateEl && primaryOffer.themeSoft) {
+      plateEl.style.background = primaryOffer.themeSoft;
+      if (primaryOffer.themeColor) plateEl.style.borderColor = primaryOffer.themeColor;
+    }
+    if (nameEl) {
+      nameEl.textContent = primaryOffer.name;
+      if (primaryOffer.themeDark) nameEl.style.color = primaryOffer.themeDark;
+    }
+    if (subEl && primaryOffer.subName) subEl.textContent = primaryOffer.subName;
     if (descEl) descEl.textContent = primaryOffer.desc;
-    if (targetEl) targetEl.textContent = '向いている方：' + primaryOffer.targetProfile;
+    if (targetEl) {
+      targetEl.textContent = '向いている方：' + primaryOffer.targetProfile;
+      if (primaryOffer.themeColor) targetEl.style.borderLeftColor = primaryOffer.themeColor;
+    }
     if (pillsEl && primaryOffer.highlights) {
       pillsEl.innerHTML = primaryOffer.highlights.map(function (h) {
-        return '<span class="pill">' + h + '</span>';
+        return '<span class="pill" style="' +
+          (primaryOffer.themeSoft ? 'background:' + primaryOffer.themeSoft + ';' : '') +
+          (primaryOffer.themeDark ? 'color:' + primaryOffer.themeDark + ';' : '') +
+          '">' + h + '</span>';
       }).join('');
     }
+    if (microEl && primaryOffer.ctaMicro) microEl.textContent = primaryOffer.ctaMicro;
+    if (bottomMicroEl && primaryOffer.ctaMicro) bottomMicroEl.textContent = primaryOffer.ctaMicro;
+    if (stickyNameEl && primaryOffer.shortName) stickyNameEl.textContent = primaryOffer.shortName + '（無料面談）';
 
     document.querySelectorAll('a[data-hc-offer]').forEach(function (a) {
       var slotOfferId = a.getAttribute('data-hc-offer');
@@ -173,7 +203,7 @@
       a.setAttribute('target', '_blank');
 
       if (placement === 'sticky_cta') {
-        a.textContent = resolved.stickyText || (resolved.shortName + 'で無料相談');
+        a.textContent = resolved.stickyText || (resolved.shortName + 'で相談');
       } else if (slotOfferId === 'primary') {
         a.innerHTML = '<span class="cta-main-txt">' + resolved.ctaText + '</span><span class="cta-sub-txt">' + resolved.ctaSub + '</span>';
       }
@@ -190,23 +220,58 @@
     if (!root) return;
     var state = { income: null, role: null, timing: null };
     var resultBox = document.getElementById('diagResult');
+    var progressFill = document.getElementById('diagProgressFill');
+    var progressText = document.getElementById('diagProgressText');
+
+    function updateProgress() {
+      var answered = [state.income, state.role, state.timing].filter(Boolean).length;
+      if (progressFill) progressFill.style.width = (answered === 0 ? 10 : Math.round((answered / 3) * 100)) + '%';
+      if (progressText) {
+        progressText.textContent = answered < 3 ? '3問タップ（あと ' + (3 - answered) + ' 問）' : '診断完了！下に結果が出ました';
+      }
+    }
 
     function renderResult() {
       if (!state.income || !state.role || !state.timing || !resultBox) return;
       var m = SALARY_MODELS[state.income] || SALARY_MODELS['700_1000'];
       var targetMin = m.baseMan + m.upMin;
       var targetMax = m.baseMan + m.upMax;
+      var roleLabels = {
+        consult: 'コンサル・事業企画領域',
+        it: 'ITエンジニア・PM・ITコンサル領域',
+        exec: '外資系・管理職・マネジメント領域'
+      };
+      var timingNotes = {
+        soon: '3ヶ月〜半年以内の好条件オファー獲得に向けて、早めに非公開枠と面接対策を押さえるのが有利です。',
+        info: 'まずは情報収集段階として、現職を続けながら市場相場と非公開求人の水準を確認するのが安心です。'
+      };
+      var roleText = roleLabels[state.role] || 'ハイクラス領域';
+      var timingText = timingNotes[state.timing] || '';
       var primaryOffer = resolveOffer('');
       var trackedUrl = buildTrackedUrl(primaryOffer, 'diag_primary');
+      var accent = primaryOffer.themeColor || '#0f766e';
+      var soft = primaryOffer.themeSoft || '#e7f6f4';
+      var dark = primaryOffer.themeDark || '#0b524c';
 
       resultBox.innerHTML =
-        '<div class="res-badge">診断完了｜あなたの想定年収レンジと相性1位</div>' +
-        '<h3 class="res-title">' + m.currentLabel + ' → 想定 ' + targetMin + '〜' + targetMax + '万円（+' + m.upMin + '〜' + m.upMax + '万円）</h3>' +
-        '<p class="res-note">' + m.marketNote + '</p>' +
-        '<div class="res-offer-card">' +
-          '<div class="res-offer-rank">今回の相性1位エージェント</div>' +
-          '<div class="res-offer-name">' + primaryOffer.name + '</div>' +
-          '<p class="res-offer-desc">' + primaryOffer.desc + '</p>' +
+        '<div class="res-badge">診断完了｜' + roleText + 'の想定年収と相性1位</div>' +
+        '<div class="res-range-box">' +
+          '<div class="res-current">' + m.currentLabel + '（' + roleText + '）</div>' +
+          '<div class="res-target-num">想定 ' + targetMin.toLocaleString() + '〜' + targetMax.toLocaleString() + '万円</div>' +
+          '<span class="res-up-pill">年収 +' + m.upMin + '〜' + m.upMax + '万円アップ目安</span>' +
+        '</div>' +
+        '<p class="res-note">' + m.marketNote + (timingText ? ' ' + timingText : '') + '</p>' +
+        '<div class="res-offer-card" style="border-color:' + accent + ';">' +
+          '<div class="res-offer-rank" style="background:' + accent + ';">今回の相性1位エージェント</div>' +
+          '<div class="brand-plate" style="background:' + soft + ';border-color:' + accent + ';">' +
+            '<svg class="brand-logo-svg" viewBox="0 0 40 40" aria-hidden="true">' + (primaryOffer.logoSvg || '') + '</svg>' +
+            '<div class="brand-wordmark">' +
+              '<div class="offer-name" style="color:' + dark + ';">' + primaryOffer.name + '</div>' +
+              '<span class="offer-subname">' + (primaryOffer.subName || primaryOffer.badge) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="offer-desc">' + primaryOffer.desc + '</p>' +
+          '<span class="cta-micro">' + (primaryOffer.ctaMicro || '＼ オンライン面談・利用無料 ／') + '</span>' +
           '<a class="btn-cta" href="' + trackedUrl + '" target="_blank" rel="noopener noreferrer sponsored" data-hc-offer="primary" data-placement="diag_primary">' +
             '<span class="cta-main-txt">' + primaryOffer.ctaText + '</span>' +
             '<span class="cta-sub-txt">' + primaryOffer.ctaSub + '</span>' +
@@ -230,9 +295,23 @@
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
+        updateProgress();
         if (state.income && state.role && state.timing) renderResult();
       });
     });
+
+    updateProgress();
+  }
+
+  function initStickyBar() {
+    var sticky = document.getElementById('stickyBar');
+    if (!sticky) return;
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      sticky.classList.toggle('is-visible', y > 320);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   window.LaneFTracking = {
@@ -249,5 +328,6 @@
     loadTags();
     hydratePrimaryUI();
     initDiagnosis();
+    initStickyBar();
   });
 })();

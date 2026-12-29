@@ -35,7 +35,7 @@ window.LANE_C_CONFIG = {
     home4uLand: {
       name: 'HOME4U土地活用',
       ctaLabel: 'HOME4Uで土地活用を比較',
-      ctaMicro: '＼NTTデータグループ運営 HOME4U｜無料一括比較／',
+      ctaMicro: '＼NTTデータグループ運営 HOME4Uで無料比較／',
       category: 'land',
       url: 'https://land.home4u.jp/',
       clickIdParam: 'sub_id'
@@ -59,7 +59,7 @@ window.LANE_C_CONFIG = {
     kufuIetate: {
       name: 'くふうイエタテカウンター',
       ctaLabel: 'くふうイエタテで無料相談',
-      ctaMicro: '＼くふうイエタテカウンター｜中立アドバイザーに無料相談／',
+      ctaMicro: '＼くふうイエタテ｜中立アドバイザーに無料相談／',
       category: 'house',
       expectedPayoutYen: 20000, // 2026-12-29 A8即時承認（新規相談実施20,000円・確定率75%）
       url: 'https://px.a8.net/svt/ejp?a8mat=4BJ2A1+B9G9AA+5NVG+5YRHE',

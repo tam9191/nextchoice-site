@@ -277,6 +277,7 @@
 
       var trackedHref = buildTrackedUrl(offer.url, offer.clickIdParam, placement, offer.id);
       el.setAttribute('href', trackedHref);
+      el.setAttribute('rel', 'noopener noreferrer sponsored');
       // ?v=a〜g 指定時はURLだけでなくボタン文言・サービス名も飛び先案件へ完全同期
       if (vKey && (offerKey === 'exterior_main' || offerKey === 'solar_main')) {
         syncButtonCopy(el, offer, placement);
