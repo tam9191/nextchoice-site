@@ -321,6 +321,12 @@
       if (descEl && aff.desc) descEl.textContent = aff.desc;
     }
 
+    // 追従バー左側のサービス名テキストも飛び先案件へ完全同期
+    var stickyNameEl = document.querySelector('#stickyCtaBar .sticky-cta-text span');
+    if (stickyNameEl && aff.name) {
+      stickyNameEl.textContent = aff.name + '（無料）';
+    }
+
     // 主力CTAボタン（rank1_main / bottom_rank1 / sticky_bar）の表示文言も完全同期
     document.querySelectorAll('a[data-aff-id]').forEach(function (anchor) {
       var placement = anchor.getAttribute('data-placement') || '';
