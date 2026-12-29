@@ -83,7 +83,7 @@ window.LANE_C_CONFIG = {
       category: 'house',
       expectedPayoutYen: 12500,
       status: 'pending',
-      fallbackKey: 'kufuIetate',
+      fallbackKey: 'townlifeLand',
       url: '',
       clickIdParam: 'sid'
     }
