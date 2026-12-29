@@ -154,11 +154,8 @@
     var primaryOffer = resolveOffer('');
     if (!primaryOffer) return;
 
-    var cardEl = document.getElementById('primaryCard');
-    var stripEl = document.getElementById('primaryRankStrip');
     var badgeEl = document.getElementById('primaryBadge');
     var logoEl = document.getElementById('primaryLogoSvg');
-    var plateEl = document.getElementById('primaryBrandPlate');
     var nameEl = document.getElementById('primaryName');
     var subEl = document.getElementById('primarySubName');
     var descEl = document.getElementById('primaryDesc');
@@ -168,30 +165,19 @@
     var bottomMicroEl = document.getElementById('bottomCtaMicro');
     var stickyNameEl = document.getElementById('stickyOfferName');
 
-    if (cardEl && primaryOffer.themeColor) cardEl.style.borderColor = primaryOffer.themeColor;
-    if (stripEl && primaryOffer.themeColor) stripEl.style.background = primaryOffer.themeColor;
     if (badgeEl) badgeEl.textContent = '★ おすすめ第1位｜' + primaryOffer.badge;
     if (logoEl && primaryOffer.logoSvg) logoEl.innerHTML = primaryOffer.logoSvg;
-    if (plateEl && primaryOffer.themeSoft) {
-      plateEl.style.background = primaryOffer.themeSoft;
-      if (primaryOffer.themeColor) plateEl.style.borderColor = primaryOffer.themeColor;
-    }
     if (nameEl) {
       nameEl.textContent = primaryOffer.name;
-      if (primaryOffer.themeDark) nameEl.style.color = primaryOffer.themeDark;
     }
     if (subEl && primaryOffer.subName) subEl.textContent = primaryOffer.subName;
     if (descEl) descEl.textContent = primaryOffer.desc;
     if (targetEl) {
       targetEl.textContent = '向いている方：' + primaryOffer.targetProfile;
-      if (primaryOffer.themeColor) targetEl.style.borderLeftColor = primaryOffer.themeColor;
     }
     if (pillsEl && primaryOffer.highlights) {
       pillsEl.innerHTML = primaryOffer.highlights.map(function (h) {
-        return '<span class="pill" style="' +
-          (primaryOffer.themeSoft ? 'background:' + primaryOffer.themeSoft + ';' : '') +
-          (primaryOffer.themeDark ? 'color:' + primaryOffer.themeDark + ';' : '') +
-          '">' + h + '</span>';
+        return '<span class="pill">' + h + '</span>';
       }).join('');
     }
     if (microEl && primaryOffer.ctaMicro) microEl.textContent = primaryOffer.ctaMicro;
@@ -254,9 +240,6 @@
       var timingText = timingNotes[state.timing] || '';
       var primaryOffer = resolveOffer('');
       var trackedUrl = buildTrackedUrl(primaryOffer, 'diag_primary');
-      var accent = primaryOffer.themeColor || '#0f766e';
-      var soft = primaryOffer.themeSoft || '#e7f6f4';
-      var dark = primaryOffer.themeDark || '#0b524c';
 
       resultBox.innerHTML =
         '<div class="res-badge">診断完了｜' + roleText + 'の想定年収と相性1位</div>' +
@@ -266,12 +249,12 @@
           '<span class="res-up-pill">年収 +' + m.upMin + '〜' + m.upMax + '万円アップ目安</span>' +
         '</div>' +
         '<p class="res-note">' + m.marketNote + (timingText ? ' ' + timingText : '') + '</p>' +
-        '<div class="res-offer-card" style="border-color:' + accent + ';">' +
-          '<div class="res-offer-rank" style="background:' + accent + ';">今回の相性1位エージェント</div>' +
-          '<div class="brand-plate" style="background:' + soft + ';border-color:' + accent + ';">' +
+        '<div class="res-offer-card">' +
+          '<div class="res-offer-rank">今回の相性1位エージェント</div>' +
+          '<div class="brand-plate">' +
             '<svg class="brand-logo-svg" viewBox="0 0 40 40" aria-hidden="true">' + (primaryOffer.logoSvg || '') + '</svg>' +
             '<div class="brand-wordmark">' +
-              '<div class="offer-name" style="color:' + dark + ';">' + primaryOffer.name + '</div>' +
+              '<div class="offer-name">' + primaryOffer.name + '</div>' +
               '<span class="offer-subname">' + (primaryOffer.subName || primaryOffer.badge) + '</span>' +
             '</div>' +
           '</div>' +

@@ -1,33 +1,32 @@
 @charset "UTF-8";
 
 /* ==========================================================================
-   ハイキャリちゃん（レーンF：コンサル・IT・管理職ハイクラス転職専門）
-   現役ハイクラス転職アドアフィLP TTP × 清潔ビジュアル主体デザイン
+   ハイキャリちゃん（レーンF：ハイクラス・コンサル・IT・管理職転職専門）
+   現役競合実物TTP（JAC Recruitment × doda X × AXIS Agent × ビズリーチ × MyVision）
+   - AI実写人物0人・ミッドナイトネイビー × シャンパンゴールド × ウォームアイボリー
+   - 明朝体見出し＋リアル非公開ポジション票＋繊細線画アイコン＋高級感CTA
    ========================================================================== */
 
 :root {
-  --bg-outer: #eef3f5;
-  --bg-surface: #ffffff;
-  --bg-soft: #f5f9fa;
-  --bg-warm: #fffdf2;
-  --navy: #0f2b46;
-  --navy-deep: #091d31;
-  --teal: #0f766e;
-  --teal-dark: #0b524c;
-  --teal-soft: #e7f6f4;
-  --gold: #c98a12;
-  --gold-soft: #fef9e7;
-  --cta-green: #0f8a5f;
-  --cta-green-top: #14a673;
-  --cta-green-shadow: #09593d;
-  --cta-amber: #f59e0b;
-  --red-em: #c82333;
-  --ink: #111827;
-  --sub: #475569;
-  --border: #d8e3e8;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --shadow-card: 0 6px 20px rgba(15, 43, 70, 0.08);
+  --navy-deep: #081322;
+  --navy: #0e2038;
+  --navy-mid: #1a3354;
+  --gold: #b8944c;
+  --gold-bright: #d4b06a;
+  --gold-dark: #8c6d32;
+  --gold-soft: #f9f5eb;
+  --ivory: #f5f2eb;
+  --ivory-deep: #ece7dc;
+  --surface: #ffffff;
+  --ink: #121821;
+  --sub: #525f70;
+  --border: #dfd9cc;
+  --border-dark: rgba(212, 176, 106, 0.35);
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --radius: 10px;
+  --shadow-soft: 0 8px 24px rgba(8, 19, 34, 0.08);
+  --shadow-deep: 0 12px 32px rgba(8, 19, 34, 0.22);
 }
 
 * {
@@ -40,11 +39,11 @@ html {
 
 body {
   margin: 0;
-  padding: 0 0 86px;
-  background: var(--bg-outer);
+  padding: 0 0 84px;
+  background: #e6e2d8;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-  font-size: 17px;
+  font-family: var(--font-sans);
+  font-size: 16px;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
@@ -57,7 +56,7 @@ img {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 2px solid var(--gold-bright);
   outline-offset: 2px;
 }
 
@@ -65,308 +64,488 @@ button:focus-visible {
   width: 100%;
   max-width: 680px;
   margin: 0 auto;
-  background: var(--bg-surface);
+  background: var(--surface);
   min-height: 100vh;
-  box-shadow: 0 0 28px rgba(15, 43, 70, 0.08);
+  box-shadow: 0 0 40px rgba(8, 19, 34, 0.14);
   overflow-x: clip;
 }
 
-/* 極薄清潔ヘッダー（公式キャラ付き） */
+/* ヘッダー（ビズリーチ・doda X・JAC式 ダークネイビー×モノグラム） */
 .top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 16px;
-  background: #ffffff;
-  border-bottom: 1px solid var(--border);
+  padding: 12px 18px;
+  background: var(--navy-deep);
+  border-bottom: 1px solid rgba(212, 176, 106, 0.3);
   gap: 10px;
 }
 
 .site-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   text-decoration: none;
-  color: var(--navy);
+  color: #ffffff;
 }
 
-.brand-mascot {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 2px solid var(--teal);
-  background: #ffffff;
-  object-fit: cover;
+.brand-emblem {
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .brand-name {
-  font-size: 19px;
-  font-weight: 900;
-  color: var(--navy);
-  letter-spacing: 0.02em;
-}
-
-.brand-name em {
-  font-style: normal;
-  color: var(--teal);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.08em;
 }
 
 .brand-sub {
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
-  color: var(--sub);
+  color: var(--gold-bright);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   margin-top: 2px;
 }
 
 .pr-tag {
-  font-size: 12px;
-  font-weight: 800;
-  color: #64748b;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 3px;
   padding: 2px 8px;
-  white-space: nowrap;
+  letter-spacing: 0.08em;
 }
 
-/* ファーストビュー（明るい白×ネイビー×笑顔プロ写真） */
+/* ① ファーストビュー（JAC Recruitment × AXIS Agent × MyVision 完全TTP） */
 .hero {
-  background: linear-gradient(180deg, #f1f8f7 0%, #ffffff 78%);
-  padding: 16px 16px 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.badge-date {
-  background: var(--navy);
+  position: relative;
+  background: var(--navy-deep);
   color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 3px 10px;
-  border-radius: 4px;
+  overflow: hidden;
 }
 
-.badge-target {
-  background: var(--gold-soft);
-  color: #92400e;
-  border: 1px solid #f6d365;
+.hero-bg-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 468px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 26px 18px 28px;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  z-index: 0;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 19, 34, 0.48) 0%,
+    rgba(8, 19, 34, 0.74) 44%,
+    rgba(8, 19, 34, 0.96) 88%,
+    rgba(8, 19, 34, 1) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  border: 1px solid rgba(212, 176, 106, 0.65);
+  background: rgba(8, 19, 34, 0.65);
+  color: var(--gold-bright);
   font-size: 12px;
-  font-weight: 800;
-  padding: 2px 10px;
-  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 14px;
 }
 
 .hero-title {
-  margin: 0 0 10px;
-  font-size: 23px;
-  line-height: 1.38;
-  font-weight: 900;
-  color: var(--navy-deep);
-  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
-.hero-title .em-red {
-  color: var(--red-em);
-  background: linear-gradient(transparent 62%, #fef08a 62%);
-  padding: 0 2px;
+.hero-title .gold {
+  color: var(--gold-bright);
 }
 
 .hero-lead {
-  margin: 0 0 14px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--ink);
-  font-weight: 600;
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
 }
 
-.marker {
-  background: linear-gradient(transparent 58%, #fef08a 58%);
-  font-weight: 800;
-  padding: 0 2px;
-}
-
-.hero-photo {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  margin-bottom: 14px;
-  background: #e6eff2;
-}
-
-.hero-photo img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-/* 3連ゴールド＆ティール実績メダル */
-.hero-medals {
+/* JAC Recruitment式 3連ゴールド数字帯 */
+.hero-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
+  border-top: 1px solid rgba(212, 176, 106, 0.35);
+  border-bottom: 1px solid rgba(212, 176, 106, 0.35);
+  padding: 13px 0;
+  margin-bottom: 20px;
+  background: rgba(8, 19, 34, 0.45);
 }
 
-.hero-medal {
-  background: linear-gradient(180deg, #fffdf5 0%, #fef5d4 100%);
-  border: 2px solid #e5b94c;
-  border-radius: 12px;
-  padding: 9px 4px;
+.hero-stat {
   text-align: center;
-  box-shadow: 0 2px 8px rgba(201, 138, 18, 0.12);
+  padding: 0 6px;
+  border-right: 1px solid rgba(212, 176, 106, 0.25);
 }
 
-.hero-medal-sub {
+.hero-stat:last-child {
+  border-right: none;
+}
+
+.hero-stat-label {
   display: block;
   font-size: 11px;
-  font-weight: 800;
-  color: #7c5206;
-  line-height: 1.2;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 3px;
 }
 
-.hero-medal-num {
+.hero-stat-num {
   display: block;
-  font-size: 16px;
-  font-weight: 900;
-  color: var(--navy-deep);
-  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold-bright);
   line-height: 1.2;
 }
 
-/* このページでわかる3点ボックス */
-.summary-box {
-  background: var(--bg-warm);
-  border: 2px solid #f0d46b;
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  margin-bottom: 16px;
+/* MyVision × JAC式 FV2択アクション */
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.summary-title {
-  margin: 0 0 10px;
-  font-size: 16px;
-  font-weight: 900;
-  color: var(--navy);
-}
-
-.summary-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.summary-list li {
-  position: relative;
-  padding-left: 28px;
-  margin-bottom: 8px;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.summary-list li:last-child {
-  margin-bottom: 0;
-}
-
-.summary-num {
-  position: absolute;
-  left: 0;
-  top: 2px;
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  background: var(--teal);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 900;
-  display: inline-flex;
+.btn-gold {
+  display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.hero-sub-jump {
-  display: block;
-  text-align: center;
-  margin-top: 10px;
-  font-size: 14px;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, #c9a65d 0%, #a4823d 100%);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
   font-weight: 800;
-  color: var(--teal-dark);
-  text-decoration: underline;
+  letter-spacing: 0.04em;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  transition: opacity 0.15s ease, transform 0.1s ease;
 }
 
-/* 共通セクション */
+.btn-gold:active {
+  transform: translateY(1px);
+  opacity: 0.92;
+}
+
+.btn-gold-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 176, 106, 0.65);
+  color: #f3e4c3;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 6px;
+}
+
+.btn-pill-tag {
+  background: #ffffff;
+  color: var(--navy-deep);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: 0;
+}
+
+/* セクション共通（doda X × MyVision エディトリアル設計） */
 .sec {
-  padding: 26px 16px;
+  padding: 36px 18px;
   border-bottom: 1px solid var(--border);
 }
 
-.sec.is-soft {
-  background: var(--bg-soft);
+.sec.is-ivory {
+  background: var(--ivory);
+}
+
+.sec.is-dark {
+  background: var(--navy-deep);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(212, 176, 106, 0.25);
+}
+
+.sec-head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.sec-en {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold-dark);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.sec.is-dark .sec-en {
+  color: var(--gold-bright);
 }
 
 .sec-title {
-  margin: 0 0 14px;
-  font-size: 21px;
-  font-weight: 900;
-  line-height: 1.38;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
   color: var(--navy-deep);
-  border-left: 5px solid var(--teal);
-  padding-left: 12px;
+  letter-spacing: 0.03em;
+}
+
+.sec.is-dark .sec-title {
+  color: #ffffff;
+}
+
+.sec-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+  margin: 12px auto 0;
 }
 
 .sec-lead {
-  margin: 0 0 14px;
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink);
+  margin: 14px auto 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--sub);
+  max-width: 560px;
 }
 
-/* ビフォーアフター画像＋比較カード */
-.ba-visual-card {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1.5px solid var(--border);
-  box-shadow: var(--shadow-card);
-  margin-bottom: 14px;
-  background: #ffffff;
+.sec.is-dark .sec-lead {
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.ba-head-strip {
+/* ② 非公開ハイクラス求人モデル一覧（JAC Recruitment 完全TTP） */
+.position-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.position-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 116px 1fr;
+  gap: 12px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--navy);
+  border-radius: 6px;
+  padding: 14px 13px;
+  box-shadow: 0 3px 12px rgba(8, 19, 34, 0.05);
+}
+
+.pos-salary-box {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 9px 6px;
   text-align: center;
+}
+
+.pos-salary-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold-dark);
+  margin-bottom: 2px;
+}
+
+.pos-salary-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  line-height: 1.3;
+}
+
+.pos-cat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-dark);
+  background: var(--gold-soft);
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-bottom: 5px;
+}
+
+.pos-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.42;
+  color: var(--navy-deep);
+}
+
+.pos-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.45;
+}
+
+/* 建築・空間エディトリアル写真枠（人物ゼロ・高級感） */
+.arch-figure {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
+}
+
+.arch-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.arch-caption {
+  padding: 12px 14px;
   font-size: 13px;
-  font-weight: 900;
+  line-height: 1.6;
+  color: var(--sub);
+  background: #ffffff;
+  border-top: 1px solid var(--border);
 }
 
-.ba-head-left {
-  background: #475569;
-  color: #ffffff;
-  padding: 7px 6px;
+.arch-caption strong {
+  color: var(--navy-deep);
 }
 
-.ba-head-right {
-  background: var(--teal);
-  color: #ffffff;
-  padding: 7px 6px;
+/* ③ 専門エージェントで年収レンジが上がる3つの理由（MyVision 01-03 × doda X線画アイコン） */
+.reason-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
-.ba-visual-card img {
+.reason-card {
+  position: relative;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 16px 18px 16px;
+  overflow: hidden;
+}
+
+.reason-bg-num {
+  position: absolute;
+  top: 6px;
+  right: 14px;
+  font-family: var(--font-serif);
+  font-size: 46px;
+  font-weight: 700;
+  color: rgba(184, 148, 76, 0.18);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.reason-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.reason-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.reason-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy-deep);
+}
+
+.reason-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sub);
+  position: relative;
+}
+
+/* 上昇グラフィック＋年収アップ比較カード */
+.compare-panel {
+  background: var(--navy-deep);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 176, 106, 0.35);
+  box-shadow: var(--shadow-deep);
+}
+
+.compare-panel img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -375,148 +554,92 @@ button:focus-visible {
 .compare-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 1px;
+  background: rgba(212, 176, 106, 0.25);
 }
 
 .c-col {
-  border-radius: var(--radius-md);
-  padding: 14px 12px;
-  border: 2px solid var(--border);
-}
-
-.c-col.is-bad {
-  background: #f8fafc;
+  padding: 16px 12px;
+  background: var(--navy);
+  color: #ffffff;
 }
 
 .c-col.is-good {
-  background: var(--teal-soft);
-  border-color: var(--teal);
+  background: linear-gradient(180deg, #132946 0%, #0b1b30 100%);
 }
 
 .c-tag {
   display: inline-block;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: 2px;
   margin-bottom: 6px;
-}
-
-.c-col.is-bad .c-tag {
-  background: #e2e8f0;
-  color: #334155;
+  background: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
 }
 
 .c-col.is-good .c-tag {
-  background: var(--teal);
-  color: #ffffff;
+  background: var(--gold);
+  color: var(--navy-deep);
 }
 
 .c-num {
-  font-size: 20px;
-  font-weight: 900;
-  line-height: 1.25;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
   margin-bottom: 6px;
-}
-
-.c-col.is-bad .c-num {
-  color: #475569;
+  color: #cbd5e1;
 }
 
 .c-col.is-good .c-num {
-  color: var(--red-em);
+  color: var(--gold-bright);
 }
 
 .c-col p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink);
-}
-
-.gap-callout {
-  background: #fefce8;
-  border: 2px solid #eab308;
-  border-radius: 12px;
-  padding: 12px 14px;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--navy-deep);
+  font-size: 13px;
   line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.gap-callout strong {
-  color: var(--red-em);
-  font-size: 17px;
-}
-
-/* 30秒診断ボックス（マスコット吹き出し付き） */
+/* ④ 30秒・市場価値＆相性診断（洗練ダークネイビー×ゴールド枠） */
 .diag-box {
   background: #ffffff;
-  border: 2px solid var(--teal);
-  border-radius: var(--radius-lg);
-  padding: 18px 15px;
-  box-shadow: var(--shadow-card);
-}
-
-.mascot-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.mascot-avatar {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: 2.5px solid var(--teal);
-  background: #ffffff;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.mascot-bubble {
-  flex: 1;
-  background: var(--teal-soft);
-  border: 1.5px solid #99d9d2;
-  border-radius: 14px;
-  padding: 10px 13px;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--navy-deep);
+  border: 1.5px solid var(--gold);
+  border-radius: 10px;
+  padding: 20px 16px;
+  box-shadow: var(--shadow-soft);
 }
 
 .diag-progress-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--teal-dark);
-  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-dark);
+  margin-bottom: 7px;
 }
 
 .diag-progress-track {
-  height: 8px;
-  background: #e2eef0;
+  height: 5px;
+  background: var(--ivory-deep);
   border-radius: 999px;
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .diag-progress-fill {
   height: 100%;
   width: 10%;
-  background: var(--teal);
+  background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
   transition: width 0.25s ease;
 }
 
 .q-block {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .q-block:last-of-type {
@@ -526,10 +649,10 @@ button:focus-visible {
 .q-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 900;
-  margin-bottom: 8px;
-  font-size: 16px;
+  gap: 9px;
+  font-weight: 800;
+  margin-bottom: 9px;
+  font-size: 15px;
   color: var(--navy-deep);
 }
 
@@ -537,13 +660,13 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: var(--navy);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 900;
+  background: var(--navy-deep);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 800;
   flex-shrink: 0;
 }
 
@@ -560,150 +683,148 @@ button:focus-visible {
   align-items: center;
   text-align: left;
   padding: 13px 15px;
-  font-size: 17px;
-  font-weight: 800;
-  background: #f8fbfc;
-  border: 2px solid #cbd9e2;
-  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--ivory);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
   cursor: pointer;
   color: var(--navy-deep);
   font-family: inherit;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition: all 0.15s ease;
 }
 
 .opt-btn::after {
   content: "›";
-  font-size: 20px;
-  color: #94a3b8;
-  font-weight: 900;
-}
-
-.opt-btn:active {
-  transform: scale(0.99);
+  font-size: 19px;
+  color: var(--gold-dark);
 }
 
 .opt-btn.is-active {
-  background: var(--teal);
+  background: var(--navy-deep);
   color: #ffffff;
-  border-color: var(--teal-dark);
-  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.24);
+  border-color: var(--gold);
+  box-shadow: 0 4px 12px rgba(8, 19, 34, 0.2);
 }
 
 .opt-btn.is-active::after {
   content: "✓";
-  color: #fef08a;
-  font-size: 18px;
+  color: var(--gold-bright);
+  font-size: 16px;
 }
 
-/* 診断結果パネル */
 .diag-result {
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 2px dashed #99d9d2;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 }
 
 .res-badge {
   display: inline-block;
-  background: var(--navy);
-  color: #fef08a;
-  font-size: 13px;
-  font-weight: 900;
+  background: var(--navy-deep);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 10px;
+  border-radius: 3px;
+  margin-bottom: 12px;
 }
 
 .res-range-box {
-  background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%);
-  border: 2px solid var(--teal);
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 12px;
+  background: var(--navy-deep);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 16px 14px;
+  margin-bottom: 14px;
   text-align: center;
+  color: #ffffff;
 }
 
 .res-current {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--sub);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .res-target-num {
+  font-family: var(--font-serif);
   font-size: 24px;
-  font-weight: 900;
-  color: var(--red-em);
-  margin: 4px 0;
-  line-height: 1.3;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin: 5px 0 8px;
+  line-height: 1.25;
 }
 
 .res-up-pill {
   display: inline-block;
-  background: var(--red-em);
+  background: rgba(212, 176, 106, 0.2);
+  border: 1px solid var(--gold-bright);
   color: #ffffff;
-  font-size: 14px;
-  font-weight: 900;
+  font-size: 13px;
+  font-weight: 700;
   padding: 3px 12px;
   border-radius: 999px;
 }
 
 .res-note {
-  margin: 0 0 14px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--ink);
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sub);
 }
 
 .res-offer-card {
-  background: #ffffff;
-  border: 2px solid var(--teal);
-  border-radius: var(--radius-md);
+  background: var(--ivory);
+  border: 1.5px solid var(--gold);
+  border-radius: 8px;
   padding: 16px 14px;
 }
 
 .res-offer-rank {
   display: inline-block;
-  font-size: 12px;
-  font-weight: 900;
+  font-size: 11px;
+  font-weight: 800;
   color: #ffffff;
-  background: var(--teal);
+  background: var(--navy-deep);
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: 3px;
   margin-bottom: 10px;
 }
 
-/* おすすめ第1位ブランドカード（A〜G 100%色＆ロゴ連動） */
+/* ⑤ おすすめ専門エージェント第1位カード（A〜G 100%連動） */
 .offer-card {
   background: #ffffff;
-  border: 2.5px solid var(--teal);
-  border-radius: var(--radius-lg);
+  border: 2px solid var(--navy);
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-soft);
 }
 
 .offer-rank-strip {
-  background: var(--teal);
+  background: var(--navy-deep);
   color: #ffffff;
-  padding: 9px 14px;
+  padding: 10px 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
-  font-weight: 900;
+  font-size: 13px;
+  font-weight: 800;
 }
 
 .offer-free-chip {
-  background: #fef08a;
+  background: var(--gold-bright);
   color: var(--navy-deep);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 900;
   padding: 2px 9px;
-  border-radius: 999px;
+  border-radius: 3px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .offer-body {
-  padding: 16px 15px 18px;
+  padding: 18px 16px 20px;
 }
 
 .brand-plate {
@@ -711,15 +832,15 @@ button:focus-visible {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--teal-soft);
-  border: 1.5px solid #bfe6e1;
+  border-radius: 8px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
   margin-bottom: 14px;
 }
 
 .brand-logo-svg {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
 }
 
@@ -729,15 +850,16 @@ button:focus-visible {
 
 .offer-name {
   margin: 0;
-  font-size: 20px;
-  font-weight: 900;
-  line-height: 1.28;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--navy-deep);
 }
 
 .offer-subname {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--sub);
   margin-top: 2px;
@@ -751,19 +873,20 @@ button:focus-visible {
 }
 
 .pill {
-  background: var(--teal-soft);
-  color: var(--teal-dark);
-  font-weight: 900;
-  font-size: 13px;
+  background: var(--gold-soft);
+  color: var(--navy-deep);
+  border: 1px solid var(--border);
+  font-weight: 800;
+  font-size: 12px;
   padding: 8px 4px;
-  border-radius: 8px;
+  border-radius: 4px;
   text-align: center;
   line-height: 1.25;
 }
 
 .card-photo-figure {
   margin: 0 0 14px;
-  border-radius: 12px;
+  border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--border);
 }
@@ -775,9 +898,9 @@ button:focus-visible {
 }
 
 .card-photo-cap {
-  background: #f8fafc;
-  padding: 7px 12px;
-  font-size: 13px;
+  background: var(--ivory);
+  padding: 8px 12px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--sub);
   text-align: center;
@@ -785,29 +908,27 @@ button:focus-visible {
 
 .offer-desc {
   margin: 0 0 12px;
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.72;
   color: var(--ink);
 }
 
 .offer-target {
-  background: #f8fafc;
-  border-left: 4px solid var(--teal);
+  background: var(--ivory);
+  border-left: 3px solid var(--gold);
   padding: 9px 12px;
-  border-radius: 0 8px 8px 0;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy-deep);
   margin: 0 0 16px;
 }
 
-/* 押しやすい特大立体CTAボタン */
 .cta-micro {
   display: block;
   text-align: center;
-  font-size: 14px;
-  font-weight: 900;
-  color: var(--teal-dark);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-dark);
   margin-bottom: 8px;
 }
 
@@ -819,31 +940,22 @@ button:focus-visible {
   width: 100%;
   min-height: 62px;
   text-align: center;
-  background: linear-gradient(180deg, var(--cta-green-top) 0%, var(--cta-green) 100%);
+  background: linear-gradient(180deg, #c6a157 0%, #9c7936 100%);
   color: #ffffff;
   text-decoration: none;
-  padding: 14px 16px;
-  border-radius: 14px;
-  font-size: 18px;
-  font-weight: 900;
+  padding: 13px 16px;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: 800;
   line-height: 1.32;
-  box-shadow: 0 5px 0 var(--cta-green-shadow), 0 8px 18px rgba(15, 138, 95, 0.26);
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 0 #6f5422, 0 8px 18px rgba(8, 19, 34, 0.2);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 .btn-cta:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 var(--cta-green-shadow);
-}
-
-.btn-cta.is-jump {
-  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-  color: #ffffff;
-  box-shadow: 0 5px 0 #92400e, 0 8px 18px rgba(217, 119, 6, 0.25);
-}
-
-.btn-cta.is-jump:active {
-  box-shadow: 0 2px 0 #92400e;
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #6f5422;
 }
 
 .cta-main-txt {
@@ -852,49 +964,33 @@ button:focus-visible {
 
 .cta-sub-txt {
   display: block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #ecfdf5;
-  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fcf5e3;
+  margin-top: 3px;
+  letter-spacing: 0;
 }
 
-.btn-cta.is-jump .cta-sub-txt {
-  color: #fef3c7;
-}
-
-/* モデル事例3選（写真＋年収ビフォーアフター） */
-.scene-photo {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  margin-bottom: 14px;
-}
-
-.scene-photo img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
+/* ⑥ ダークネイビー年収アップ実績帯（doda X 掲載求人実績セクション完全TTP） */
 .case-stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .case-card {
-  background: #ffffff;
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 176, 106, 0.35);
+  border-radius: 8px;
+  padding: 16px;
 }
 
 .case-meta {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--teal-dark);
-  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin: 0 0 6px;
+  letter-spacing: 0.03em;
 }
 
 .case-salary {
@@ -902,124 +998,117 @@ button:focus-visible {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .case-before {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--sub);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .case-after {
-  font-size: 20px;
-  font-weight: 900;
-  color: var(--navy-deep);
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .case-diff {
   display: inline-block;
-  background: #fee2e2;
-  color: var(--red-em);
-  font-size: 13px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-size: 12px;
   font-weight: 900;
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: 2px 9px;
+  border-radius: 3px;
 }
 
 .case-note {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .model-disclaimer {
-  margin: 10px 0 0;
-  font-size: 12px;
-  color: var(--sub);
+  margin: 12px 0 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.56);
+  text-align: center;
 }
 
-/* 遷移先スマホ事前公開＋3ステップ */
-.phone-preview-box {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1.5px solid var(--border);
-  box-shadow: var(--shadow-card);
-  margin-bottom: 16px;
-  background: #ffffff;
-}
-
-.phone-preview-box img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
+/* ⑦ ご利用の3ステップ（ビズリーチ・doda X式 縦ライン） */
 .step-list {
-  margin: 0 0 18px;
+  margin: 0 0 22px;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .step-item {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
   background: #ffffff;
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 15px 14px;
 }
 
 .step-num {
-  background: var(--navy);
-  color: #fef08a;
+  font-family: var(--font-serif);
+  background: var(--navy-deep);
+  color: var(--gold-bright);
   font-size: 12px;
-  font-weight: 900;
-  padding: 5px 9px;
-  border-radius: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: 3px;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .step-body strong {
   display: block;
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--navy-deep);
   margin-bottom: 3px;
 }
 
 .step-body p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--sub);
 }
 
 .closing-cta-box {
-  background: var(--teal-soft);
-  border: 2px solid var(--teal);
-  border-radius: var(--radius-md);
-  padding: 16px 14px;
+  background: var(--navy-deep);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 20px 16px;
 }
 
-/* FAQ・SEO折りたたみ */
+.closing-cta-box .cta-micro {
+  color: var(--gold-bright);
+}
+
+/* ⑧ FAQ（折りたたみ・初期HTML完備） */
 .faq-item {
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 13px 15px;
   margin-bottom: 10px;
   background: #ffffff;
 }
 
 .faq-item summary {
-  font-weight: 900;
+  font-weight: 800;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--navy-deep);
   list-style: none;
   display: flex;
@@ -1034,9 +1123,9 @@ button:focus-visible {
 
 .faq-item summary::after {
   content: "＋";
-  color: var(--teal);
-  font-size: 18px;
-  font-weight: 900;
+  color: var(--gold-dark);
+  font-size: 17px;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
@@ -1046,49 +1135,49 @@ button:focus-visible {
 
 .faq-item p {
   margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--ink);
-  border-top: 1px dashed var(--border);
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--sub);
+  border-top: 1px solid var(--ivory-deep);
   padding-top: 10px;
 }
 
 /* フッター */
 footer {
   background: var(--navy-deep);
-  color: #cbd5e1;
-  padding: 24px 16px;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 28px 16px;
   text-align: center;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .flinks {
   display: flex;
   justify-content: center;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .flinks a {
   color: #ffffff;
   text-decoration: underline;
-  font-weight: 700;
+  font-weight: 600;
 }
 
-/* 下部追従CTAバー（390pxスマホでも絶対に潰れない） */
+/* ⑨ 追従バー（JAC Recruitment式：ミッドナイトネイビー×シャンパンゴールド） */
 .sticky-bar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(9, 29, 49, 0.97);
-  border-top: 2px solid var(--teal);
-  padding: 9px 12px;
+  background: rgba(8, 19, 34, 0.96);
+  border-top: 1px solid rgba(212, 176, 106, 0.5);
+  padding: 10px 14px;
   display: flex;
   justify-content: center;
   z-index: 99;
-  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.28);
   transform: translateY(110%);
   opacity: 0;
   pointer-events: none;
@@ -1112,56 +1201,57 @@ footer {
 }
 
 .sticky-copy {
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 600;
   line-height: 1.35;
-  color: #e2e8f0;
+  color: rgba(255, 255, 255, 0.78);
   min-width: 0;
 }
 
 .sticky-copy strong {
   display: block;
   font-size: 13px;
-  color: #fef08a;
+  color: var(--gold-bright);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .sticky-btn {
-  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
-  color: #091d31;
+  background: linear-gradient(180deg, #c9a65d 0%, #a4823d 100%);
+  color: #ffffff;
   text-decoration: none;
-  font-weight: 900;
-  font-size: 15px;
-  padding: 11px 15px;
-  border-radius: 10px;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 10px 15px;
+  border-radius: 5px;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 3px 0 #b45309;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
 }
 
 @media (max-width: 420px) {
   .hero-title {
-    font-size: 21px;
+    font-size: 23px;
   }
-  .hero-medal-num {
-    font-size: 15px;
+  .hero-stat-num {
+    font-size: 16px;
   }
-  .compare-grid {
-    gap: 8px;
+  .position-card {
+    grid-template-columns: 104px 1fr;
+    gap: 10px;
+    padding: 12px 11px;
+  }
+  .pos-salary-num {
+    font-size: 14px;
   }
   .c-num {
     font-size: 16px;
   }
   .offer-name {
-    font-size: 18px;
-  }
-  .btn-cta {
     font-size: 17px;
   }
-  .sticky-btn {
-    font-size: 14px;
-    padding: 10px 12px;
+  .btn-cta {
+    font-size: 16px;
   }
 }
