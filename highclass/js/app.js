@@ -1,8 +1,8 @@
 /**
- * ハイキャリEX（レーンF：ハイクラス転職エージェント厳選比較ガイド）
+ * ハイキャリEX（レーンF：案A 記事LP ＋ 案B 年収1,000万到達チェック即診断LP 共通スクリプト）
  * - ?v=a〜?v=g および window.__FORCED_VARIANT__ の完全連動
- *   （比較一覧表1位行・おすすめ1位徹底レビュー・ロゴSVG・テーマ色・マイクロコピー・ボタン文言・追従バー・sid刻印）
- * - 未承認案件を別社URLへ誤飛ばししない厳格チェック（比較表2位以降は実承認済みのみ直リンク、未承認は比較情報のみ表示）
+ * - スワイプ非公開求人カード操作（矢印・ドット・スクロール連動）
+ * - 案B：3問即診断（現在年収・職種・重視点）に応じた到達年収試算＆一次ソース実例ハイライト
  * - A8のa8mat内「+」記号を保護する安全URLビルダー
  */
 (function () {
@@ -11,7 +11,6 @@
   var STORAGE_KEY = 'lane_f_highclass_tracking_v1';
   var TRACK_KEYS = ['v', 'fbclid', 'gclid', 'yclid', 'ldtag_cl', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
-  // 比較一覧表用の客観スペック定義
   var COMPARE_SPECS = {
     roughlogic: { field: 'コンサル・事業企画', range: '800万〜1,500万円', style: 'コンサル出身者直接担当', fee: '完全無料' },
     jac: { field: '管理職・外資・専門職', range: '600万〜2,000万円', style: '両面型コンサルタント制', fee: '完全無料' },
@@ -169,7 +168,7 @@
       var isLive = Boolean(o.url);
       var ctaCell = '';
       if (idx === 0) {
-        ctaCell = '<a class="tbl-btn is-primary" href="' + buildTrackedUrl(o, 'compare_table_rank1') + '" target="_blank" rel="noopener noreferrer sponsored" data-hc-offer="primary" data-placement="compare_table_rank1">公式サイトを見る ›</a>';
+        ctaCell = '<a class="tbl-btn is-primary" href="' + buildTrackedUrl(o, 'compare_table_rank1') + '" target="_blank" rel="noopener noreferrer sponsored" data-hc-offer="primary" data-placement="compare_table_rank1">非公開求人を見る ›</a>';
       } else if (isLive) {
         ctaCell = '<a class="tbl-btn" href="' + buildTrackedUrl(o, 'compare_table_rank' + (idx + 1)) + '" target="_blank" rel="noopener noreferrer sponsored" data-hc-offer="' + o.id + '" data-placement="compare_table_rank' + (idx + 1) + '">公式サイトを見る ›</a>';
       } else {
@@ -228,7 +227,7 @@
     }
     if (microEl && primaryOffer.ctaMicro) microEl.textContent = primaryOffer.ctaMicro;
     if (bottomMicroEl && primaryOffer.ctaMicro) bottomMicroEl.textContent = primaryOffer.ctaMicro;
-    if (stickyNameEl && primaryOffer.shortName) stickyNameEl.textContent = 'おすすめ第1位｜' + primaryOffer.shortName;
+    if (stickyNameEl && primaryOffer.shortName) stickyNameEl.textContent = '非公開求人を無料確認｜' + primaryOffer.shortName;
 
     document.querySelectorAll('a[data-hc-offer]').forEach(function (a) {
       var slotOfferId = a.getAttribute('data-hc-offer');
@@ -241,7 +240,7 @@
 
       if (placement === 'sticky_cta') {
         a.textContent = resolved.stickyText || (resolved.shortName + 'の公式へ');
-      } else if (slotOfferId === 'primary' && placement !== 'compare_table_rank1') {
+      } else if (slotOfferId === 'primary' && placement !== 'compare_table_rank1' && a.getAttribute('data-keep-label') !== '1') {
         a.innerHTML = '<span class="cta-main-txt">' + resolved.ctaText + '</span><span class="cta-sub-txt">' + resolved.ctaSub + '</span>';
       }
 
@@ -257,10 +256,169 @@
     if (!sticky) return;
     function onScroll() {
       var y = window.scrollY || window.pageYOffset || 0;
-      sticky.classList.toggle('is-visible', y > 360);
+      sticky.classList.toggle('is-visible', y > 320);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+  }
+
+  /* スワイプ非公開求人カード制御 */
+  function initSwipeCards() {
+    var track = document.getElementById('jobSwipeTrack');
+    if (!track) return;
+    var cards = Array.from(track.querySelectorAll('.job-card'));
+    var dots = Array.from(document.querySelectorAll('#jobSwipeDots .swipe-dot'));
+    var prevBtn = document.getElementById('swipePrev');
+    var nextBtn = document.getElementById('swipeNext');
+    var current = 0;
+
+    function goTo(idx) {
+      current = Math.max(0, Math.min(cards.length - 1, idx));
+      if (cards[current]) {
+        track.scrollTo({ left: cards[current].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      }
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === current); });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); });
+    dots.forEach(function (d, i) {
+      d.addEventListener('click', function () { goTo(i); });
+    });
+
+    track.addEventListener('scroll', function () {
+      var scrollLeft = track.scrollLeft;
+      var bestIdx = 0;
+      var bestDist = Infinity;
+      cards.forEach(function (c, i) {
+        var dist = Math.abs((c.offsetLeft - track.offsetLeft) - scrollLeft);
+        if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+      });
+      current = bestIdx;
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === current); });
+    }, { passive: true });
+  }
+
+  /* 案B：年収1,000万円到達可能性チェック 3問即診断ロジック */
+  function initQuickDiagnosis() {
+    var root = document.getElementById('diagApp');
+    if (!root) return;
+
+    var state = { income: '', role: '', goal: '' };
+    var steps = {
+      1: document.getElementById('diagStep1'),
+      2: document.getElementById('diagStep2'),
+      3: document.getElementById('diagStep3')
+    };
+    var resultEl = document.getElementById('diagResult');
+    var progressFill = document.getElementById('diagProgressFill');
+    var stepLabel = document.getElementById('diagStepLabel');
+    var pctLabel = document.getElementById('diagPctLabel');
+
+    var PROFILES = {
+      u450: {
+        range: '650万〜850万円',
+        verdict: '未経験から年収＋200万〜300万円ジャンプが狙える伸び代ゾーンです！',
+        example: '実例：20代後半・SIerデータ分析（400万→700万／1.75倍・JAC公式）、20代後半・IT保守開発（450万→650万・ラフロジック公式）',
+        secretJob: '未経験歓迎・大手総合系コンサル（DX・業務改革）／年収650万〜900万円・リモート可・年休125日以上'
+      },
+      b450_600: {
+        range: '780万〜1,050万円',
+        verdict: '未経験コンサル・上流シフトで一気に1.5倍〜1,000万円大台を狙える有力ゾーンです！',
+        example: '実例：20代半ば・証券リテール営業（520万→780万／1.50倍・ラフロジック公式）',
+        secretJob: 'ブティック戦略・総合系コンサル（未経験歓迎枠）／年収750万〜1,100万円・賞与年2回・上流課題解決経験'
+      },
+      b600_750: {
+        range: '950万〜1,200万円',
+        verdict: '年収1,000万円の大台突破が十分に狙えるハイクラス即戦力ゾーンです！',
+        example: '実例：20代後半・外資系IT開発リーダー（750万→1,100万／＋350万・大台突破・ラフロジック公式）',
+        secretJob: '外資・日系総合コンサルファーム（シニア枠・未経験OK）／年収900万〜1,300万円・非公開特別推薦ルート'
+      },
+      b750_900: {
+        range: '1,050万〜1,600万円',
+        verdict: '年収1,000万円超え〜1,600万円帯の超優良非公開求人が最も豊富に届くゾーンです！',
+        example: '実例：30代・Web系BI/DWHエンジニア（900万→1,600万／＋700万・JAC公式）、30代前半・メーカー経営企画（780万→1,050万・ラフロジック公式）',
+        secretJob: '戦略コンサル・大手事業会社DX統括・フルスタック上級枠／年収1,050万〜1,600万円・経営直下プロジェクト'
+      },
+      b900_1100: {
+        range: '1,300万〜1,750万円',
+        verdict: 'エグゼクティブ・上位管理職・シニアコンサルの極秘ポジションが狙える上位ゾーンです！',
+        example: '実例：50代・日系SIer金融PM（950万→1,480万／＋530万・エイジレス公式）、30代・Web系エンジニア（900万→1,600万／＋700万・JAC公式）',
+        secretJob: '上場ITコンサルPM・事業会社部長/執行役員候補／年収1,200万〜1,800万円・非公開エグゼクティブ枠'
+      },
+      o1100: {
+        range: '1,500万〜2,100万円超',
+        verdict: '一般には一切出回らない経営幹部・CxO・戦略シニア枠へ直接アクセスすべき希少ゾーンです！',
+        example: '実例：40代前半・化学メーカー経営企画（1,500万→2,100万／＋600万・JAC公式）',
+        secretJob: 'CIO・事業開発統括・戦略ファームマネージャー以上／年収1,500万〜2,100万円以上・完全非公開枠'
+      }
+    };
+
+    function showStep(n) {
+      [1, 2, 3].forEach(function (i) {
+        if (steps[i]) steps[i].classList.toggle('is-active', i === n);
+      });
+      if (resultEl) resultEl.classList.remove('is-active');
+      var pct = n === 1 ? 33 : (n === 2 ? 66 : 92);
+      if (progressFill) progressFill.style.width = pct + '%';
+      if (stepLabel) stepLabel.textContent = 'STEP ' + n + ' / 3';
+      if (pctLabel) pctLabel.textContent = 'あと' + (4 - n) + '問で結果表示';
+    }
+
+    function showResult() {
+      [1, 2, 3].forEach(function (i) {
+        if (steps[i]) steps[i].classList.remove('is-active');
+      });
+      if (progressFill) progressFill.style.width = '100%';
+      if (stepLabel) stepLabel.textContent = '判定完了！';
+      if (pctLabel) pctLabel.textContent = '100%';
+
+      var p = PROFILES[state.income] || PROFILES.b600_750;
+      var rangeEl = document.getElementById('diagResRange');
+      var verdictEl = document.getElementById('diagResVerdict');
+      var exampleEl = document.getElementById('diagResExample');
+      var secretEl = document.getElementById('diagResSecretJob');
+      var metaEl = document.getElementById('diagResMeta');
+
+      if (rangeEl) rangeEl.textContent = p.range;
+      if (verdictEl) verdictEl.textContent = p.verdict;
+      if (exampleEl) exampleEl.textContent = p.example;
+      if (secretEl) secretEl.textContent = p.secretJob;
+      if (metaEl) metaEl.textContent = 'あなたの条件：' + state.role + ' ／ 重視点：' + state.goal;
+
+      if (resultEl) {
+        resultEl.classList.add('is-active');
+        resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    root.querySelectorAll('[data-q="1"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.income = btn.getAttribute('data-val');
+        showStep(2);
+      });
+    });
+    root.querySelectorAll('[data-q="2"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.role = btn.getAttribute('data-val');
+        showStep(3);
+      });
+    });
+    root.querySelectorAll('[data-q="3"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.goal = btn.getAttribute('data-val');
+        showResult();
+      });
+    });
+
+    var back2 = document.getElementById('diagBack2');
+    var back3 = document.getElementById('diagBack3');
+    var resetBtn = document.getElementById('diagResetBtn');
+    if (back2) back2.addEventListener('click', function () { showStep(1); });
+    if (back3) back3.addEventListener('click', function () { showStep(2); });
+    if (resetBtn) resetBtn.addEventListener('click', function () { showStep(1); });
+
+    showStep(1);
   }
 
   window.LaneFTracking = {
@@ -276,5 +434,7 @@
     loadTags();
     hydratePrimaryUI();
     initStickyBar();
+    initSwipeCards();
+    initQuickDiagnosis();
   });
 })();
