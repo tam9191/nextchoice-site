@@ -1,10 +1,10 @@
-/* リフォームちゃん v6（完全競合TTP専用スタイル：案A=#8/#1純粋漫画LP、案B=#2外壁塗装123完全コピー） */
+/* リフォームちゃん v7（老眼対応・全体文字拡大版：案A=#8/#1純粋漫画LP、案B=#2外壁塗装123完全コピー） */
 *, *::before, *::after { box-sizing: border-box; }
 html, body {
   margin: 0;
   padding: 0;
   font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
-  color: #1f2937;
+  color: #111827;
   background: #ffffff;
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
@@ -13,7 +13,7 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: #0066cc; }
 
 /* =========================================================
-   案A：純粋漫画LP（#8 補助金ナビ × #1 節約マスター情報局 完全TTP）
+   案A：純粋漫画LP（#8 補助金ナビ × #1 節約マスター情報局 完全TTP・大きめ文字）
    ========================================================= */
 body.lp-manga-a {
   background: #f5f5f5;
@@ -29,9 +29,9 @@ body.lp-manga-a {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  padding: 6px 10px 4px;
-  font-size: 11px;
-  color: #6b7280;
+  padding: 7px 10px 5px;
+  font-size: 12.5px;
+  color: #4b5563;
   background: #ffffff;
 }
 .a-manga-stack {
@@ -52,23 +52,23 @@ body.lp-manga-a {
   background: #ffffff;
 }
 .a-footnote {
-  font-size: 11px;
-  line-height: 1.55;
-  color: #6b7280;
-  padding: 8px 12px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4b5563;
+  padding: 10px 14px 12px;
   margin: 0;
   background: #ffffff;
 }
 .a-text-block {
-  padding: 22px 16px;
+  padding: 24px 16px;
   text-align: center;
   background: #ffffff;
 }
 .a-text-block p {
-  margin: 0 0 10px;
-  font-size: 19px;
-  line-height: 1.7;
-  font-weight: 800;
+  margin: 0 0 12px;
+  font-size: 21px;
+  line-height: 1.78;
+  font-weight: 900;
   color: #111827;
 }
 .a-text-block p:last-child {
@@ -97,7 +97,7 @@ body.lp-manga-a {
   border-radius: 6px;
 }
 .a-cta-area {
-  padding: 16px 16px 24px;
+  padding: 16px 14px 26px;
   text-align: center;
   background: #ffffff;
 }
@@ -107,10 +107,10 @@ body.lp-manga-a {
   background: linear-gradient(180deg, #7ad11e 0%, #52ae0e 55%, #418e09 100%);
   color: #ffffff !important;
   text-decoration: none;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 900;
   line-height: 1.38;
-  padding: 18px 14px;
+  padding: 20px 14px;
   border-radius: 10px;
   box-shadow: 0 5px 0 #2d6605, 0 8px 18px rgba(65, 142, 9, 0.30);
   transition: transform 0.12s ease;
@@ -120,20 +120,20 @@ body.lp-manga-a {
 }
 .a-cta-sub {
   margin: 12px 0 0;
-  font-size: 12.5px;
-  color: #4b5563;
-  font-weight: 700;
+  font-size: 14px;
+  color: #374151;
+  font-weight: 800;
 }
 .a-pref-wrap {
-  padding: 12px 12px 26px;
+  padding: 12px 10px 28px;
   background: #ffffff;
 }
 .a-pref-title {
   text-align: center;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 900;
   color: #111827;
-  margin: 0 0 12px;
+  margin: 0 0 14px;
 }
 .a-pref-title span {
   background: linear-gradient(transparent 58%, #fff066 58%);
@@ -142,16 +142,17 @@ body.lp-manga-a {
 .a-pref-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 15.5px;
   border: 1px solid #cbd5e1;
 }
 .a-pref-table th {
-  width: 28%;
+  width: 26%;
   background: #4882b4;
   color: #ffffff;
-  font-weight: 800;
+  font-weight: 900;
+  font-size: 15px;
   text-align: center;
-  padding: 10px 6px;
+  padding: 10px 4px;
   border: 1px solid #cbd5e1;
   vertical-align: middle;
 }
@@ -163,18 +164,18 @@ body.lp-manga-a {
 .pref-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px 4px;
+  gap: 10px 4px;
 }
 .pref-link {
   display: inline-block;
   color: #111827;
   text-decoration: underline;
-  font-weight: 700;
-  font-size: 13.5px;
+  font-weight: 800;
+  font-size: 15.5px;
 }
 
 /* =========================================================
-   案B：検索比較ランキングLP（#2 外壁塗装123.com 完全TTP）
+   案B：検索比較ランキングLP（#2 外壁塗装123.com 完全TTP・老眼対応大きめ文字）
    ========================================================= */
 body.lp-rank-b {
   background: #f3f4f6;
@@ -191,17 +192,17 @@ body.lp-rank-b {
   display: block;
 }
 .b-inner {
-  padding: 12px 12px 28px;
+  padding: 12px 10px 28px;
 }
 .b-sec-bar {
   background: #7793b4;
   color: #ffffff;
-  font-size: 16px;
-  font-weight: 800;
+  font-size: 18.5px;
+  font-weight: 900;
   line-height: 1.4;
-  padding: 12px 14px;
+  padding: 13px 14px;
   position: relative;
-  margin: 14px 0 20px;
+  margin: 14px 0 22px;
   border-radius: 2px;
 }
 .b-sec-bar::after {
@@ -216,92 +217,94 @@ body.lp-rank-b {
   border-top: 10px solid #7793b4;
 }
 
-/* 3社比較表（#2完全準拠） */
+/* 3社比較表（老眼対応：文字13.5〜15px・見にくい長文を簡潔化） */
 .rank-table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  margin: 0 0 26px;
-  font-size: 12px;
+  margin: 0 0 28px;
+  font-size: 14px;
   background: #ffffff;
 }
 .rank-table th,
 .rank-table td {
-  border: 1px solid #d1d5db;
-  padding: 8px 4px;
+  border: 1px solid #cbd5e1;
+  padding: 10px 4px;
   text-align: center;
   vertical-align: middle;
   word-break: break-word;
 }
 .rank-table th {
-  width: 19%;
+  width: 20%;
   background: #f3f4f6;
-  color: #374151;
-  font-weight: 700;
-  font-size: 11.5px;
+  color: #1f2937;
+  font-weight: 800;
+  font-size: 13.5px;
   line-height: 1.35;
 }
 .rank-table td {
-  width: 27%;
+  width: 26.6%;
   background: #ffffff;
-  color: #1f2937;
+  color: #111827;
   line-height: 1.45;
+  font-size: 13.5px;
 }
 .tbl-wreath {
-  width: 62px;
-  height: 44px;
+  width: 64px;
+  height: 46px;
   margin: 0 auto;
   display: block;
 }
 .tbl-thumb {
   width: 100%;
   height: auto;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #d1d5db;
   border-radius: 3px;
   margin: 0 auto 6px;
 }
 .tbl-svc-link {
-  color: #0066cc;
-  font-weight: 800;
-  font-size: 11px;
+  color: #0055bb;
+  font-weight: 900;
+  font-size: 13.5px;
   text-decoration: underline;
   display: inline-block;
   line-height: 1.35;
 }
 .tbl-pt {
-  text-align: left !important;
-  font-size: 11.5px;
-  line-height: 1.5;
-  padding: 8px 5px !important;
+  text-align: center !important;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  padding: 10px 5px !important;
 }
 .tbl-stars {
   color: #f5b301;
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 0.5px;
   display: block;
 }
 .tbl-score {
-  font-size: 12px;
-  font-weight: 800;
-  color: #374151;
+  font-size: 15px;
+  font-weight: 900;
+  color: #111827;
 }
 .mark-ring {
   width: 34px;
   height: 34px;
-  margin: 0 auto 3px;
+  margin: 0 auto 4px;
   display: block;
 }
 .tbl-subval {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: #374151;
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #111827;
 }
 
-/* 1位〜3位 個別詳細ブロック（#2完全準拠） */
+/* 1位〜3位 個別詳細ブロック（#2完全準拠・大きめ文字） */
 .rank-card {
-  padding: 10px 0 28px;
+  padding: 10px 0 30px;
   border-bottom: 1px solid #e5e7eb;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 .rank-card.is-flash {
   outline: 3px solid #22c55e;
@@ -315,81 +318,83 @@ body.lp-rank-b {
   margin-bottom: 8px;
 }
 .rank-head-wreath {
-  width: 64px;
-  height: 46px;
+  width: 66px;
+  height: 48px;
   flex-shrink: 0;
 }
 .rank-head-title {
   margin: 0;
-  font-size: 21px;
+  font-size: 23px;
   line-height: 1.3;
   font-weight: 900;
 }
 .rank-head-title a {
-  color: #0066cc;
+  color: #0055bb;
   text-decoration: underline;
 }
 .rank-rating-line {
-  font-size: 14px;
-  font-weight: 800;
-  color: #374151;
+  font-size: 16.5px;
+  font-weight: 900;
+  color: #1f2937;
   margin: 0 0 12px;
 }
 .rank-rating-line .stars {
   color: #f5b301;
-  font-size: 17px;
+  font-size: 19px;
   margin-left: 4px;
 }
 .rank-preview-img {
   width: 100%;
   height: auto;
-  border: 1px solid #d1d5db;
-  margin-bottom: 14px;
+  border: 1px solid #cbd5e1;
+  margin-bottom: 16px;
 }
 .rank-copy p {
-  margin: 0 0 12px;
-  font-size: 15.5px;
-  line-height: 1.75;
-  color: #1f2937;
+  margin: 0 0 14px;
+  font-size: 17.5px;
+  line-height: 1.82;
+  color: #111827;
+  font-weight: 500;
 }
 .spec-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 14px 0 22px;
-  font-size: 13.5px;
+  margin: 16px 0 24px;
+  font-size: 15.5px;
 }
 .spec-table th {
-  width: 35%;
+  width: 36%;
   background: #f3f4f6;
-  color: #374151;
-  font-weight: 700;
+  color: #1f2937;
+  font-weight: 800;
   text-align: left;
-  padding: 9px 8px;
-  border: 1px solid #d1d5db;
+  padding: 11px 8px;
+  border: 1px solid #cbd5e1;
   vertical-align: top;
   line-height: 1.45;
 }
 .spec-table th::before {
   content: "● ";
   color: #84cc16;
-  font-size: 10px;
+  font-size: 11px;
   vertical-align: middle;
 }
 .spec-table td {
   background: #ffffff;
-  color: #1f2937;
-  padding: 9px 10px;
-  border: 1px solid #d1d5db;
-  line-height: 1.55;
+  color: #111827;
+  padding: 11px 10px;
+  border: 1px solid #cbd5e1;
+  line-height: 1.6;
+  font-weight: 600;
 }
 
-/* 編集部おすすめピンク枠（#2完全準拠） */
+/* 編集部おすすめピンク枠（大きめ文字） */
 .editor-box {
   position: relative;
   border: 2.5px solid #f4b4c0;
   border-radius: 10px;
-  padding: 20px 14px 14px;
-  margin: 26px 0 20px;
+  padding: 22px 14px 16px;
+  margin: 28px 0 22px;
   background: #ffffff;
 }
 .editor-box::after {
@@ -399,39 +404,39 @@ body.lp-rank-b {
 }
 .editor-box-title {
   position: absolute;
-  top: -13px;
+  top: -14px;
   left: 14px;
   background: #ffffff;
   padding: 0 8px;
-  color: #e87a90;
-  font-size: 16px;
+  color: #e25f7a;
+  font-size: 18px;
   font-weight: 900;
 }
 .editor-avatar {
   float: left;
-  width: 78px;
-  height: 78px;
+  width: 82px;
+  height: 82px;
   margin: 0 12px 6px 0;
   border-radius: 8px;
 }
 .editor-box p {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.78;
-  color: #1f2937;
+  font-size: 16.5px;
+  line-height: 1.82;
+  color: #111827;
 }
 
 /* #2準拠 緑CTAボタン */
 .b-cta-wrap {
-  margin: 18px 0 22px;
+  margin: 20px 0 24px;
   text-align: center;
 }
 .b-urgent {
   color: #d91c1c;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 900;
-  margin: 0 0 8px;
-  line-height: 1.45;
+  margin: 0 0 10px;
+  line-height: 1.48;
 }
 .b-green-btn {
   display: block;
@@ -439,9 +444,9 @@ body.lp-rank-b {
   background: linear-gradient(180deg, #8ed100 0%, #69b200 55%, #559400 100%);
   color: #ffffff !important;
   text-decoration: none;
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 900;
-  padding: 16px 14px;
+  padding: 18px 14px;
   border-radius: 10px;
   box-shadow: 0 4px 0 #3f6e00, 0 6px 14px rgba(85, 148, 0, 0.25);
 }
@@ -449,13 +454,13 @@ body.lp-rank-b {
   transform: translateY(2px);
 }
 
-/* 口コミ吹き出し（#2完全準拠） */
+/* 口コミ吹き出し（大きめ文字） */
 .rev-heading {
-  font-size: 15.5px;
+  font-size: 17.5px;
   font-weight: 900;
   color: #111827;
-  margin: 20px 0 14px;
-  padding-bottom: 6px;
+  margin: 22px 0 16px;
+  padding-bottom: 7px;
   border-bottom: 1.5px dotted #9ca3af;
   display: block;
   line-height: 1.45;
@@ -463,45 +468,45 @@ body.lp-rank-b {
 .rev-heading::before {
   content: "";
   display: inline-block;
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   background: #f5b301;
-  margin-right: 6px;
+  margin-right: 7px;
   vertical-align: -1px;
 }
 .rev-item {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .rev-user {
-  width: 64px;
+  width: 68px;
   flex-shrink: 0;
   text-align: center;
 }
 .rev-avatar {
-  width: 50px;
-  height: 50px;
-  margin: 0 auto 4px;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 5px;
   display: block;
 }
 .rev-name {
-  font-size: 11px;
-  color: #4b5563;
+  font-size: 13px;
+  color: #374151;
   line-height: 1.3;
-  font-weight: 700;
+  font-weight: 800;
 }
 .rev-bubble {
   flex: 1;
   position: relative;
   border: 1.5px solid #cbd5e1;
   border-radius: 10px;
-  padding: 12px 13px;
+  padding: 14px 14px;
   background: #ffffff;
-  font-size: 14px;
-  line-height: 1.72;
-  color: #1f2937;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #111827;
 }
 .rev-bubble::before {
   content: "";
@@ -527,54 +532,53 @@ body.lp-rank-b {
 }
 .rev-note {
   text-align: right;
-  font-size: 11.5px;
-  color: #6b7280;
+  font-size: 13px;
+  color: #4b5563;
   margin: 0 0 12px;
 }
 
-/* トラブル注意コラム枠（#2完全準拠） */
+/* トラブル注意コラム枠 */
 .b-warn-heading {
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 900;
   color: #2563a6;
   border-top: 2px solid #2563a6;
   border-bottom: 2px solid #2563a6;
-  padding: 8px 4px;
-  margin: 24px 0 16px;
+  padding: 9px 4px;
+  margin: 26px 0 16px;
 }
 .b-warn-box {
   background: #fffdf0;
   border: 2px dashed #e5dec0;
-  padding: 18px 14px;
-  margin-bottom: 26px;
-  position: relative;
+  padding: 20px 15px;
+  margin-bottom: 28px;
 }
 .b-warn-box p {
-  margin: 0 0 12px;
-  font-size: 15px;
-  line-height: 1.8;
-  color: #1f2937;
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.82;
+  color: #111827;
 }
 .b-warn-box p:last-child {
   margin-bottom: 0;
 }
 
-/* 絞り込み検索ボックス（#2下部完全準拠） */
+/* 絞り込み検索ボックス */
 .b-search-heading {
   border-left: 5px solid #4a7ebb;
   background: #f3f4f6;
-  padding: 10px 12px;
-  font-size: 16px;
+  padding: 11px 12px;
+  font-size: 18px;
   font-weight: 900;
-  color: #1f2937;
-  margin: 24px 0 12px;
+  color: #111827;
+  margin: 26px 0 14px;
 }
 .b-search-box {
   border: 1px solid #cbd5e1;
   background: #f8fafc;
-  padding: 12px;
+  padding: 14px;
   border-radius: 4px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 .b-search-grid {
   display: grid;
@@ -584,41 +588,41 @@ body.lp-rank-b {
 }
 .b-search-field {
   background: #ffffff;
-  border: 1px solid #d1d5db;
-  padding: 8px;
+  border: 1px solid #cbd5e1;
+  padding: 9px;
 }
 .b-search-field label {
   display: block;
-  font-size: 12px;
+  font-size: 14.5px;
   font-weight: 800;
-  color: #374151;
+  color: #1f2937;
   text-align: center;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 .b-search-field select {
   width: 100%;
-  font-size: 13px;
-  padding: 6px;
+  font-size: 15px;
+  padding: 7px 6px;
   border: 1px solid #9ca3af;
-  border-radius: 3px;
+  border-radius: 4px;
   background: #ffffff;
 }
 .b-search-radio {
   background: #ffffff;
-  border: 1px solid #d1d5db;
-  padding: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 12px;
   text-align: center;
-  font-size: 13px;
-  margin-bottom: 12px;
+  font-size: 15px;
+  margin-bottom: 14px;
 }
 .b-search-radio strong {
   display: block;
-  margin-bottom: 6px;
-  font-size: 12.5px;
+  margin-bottom: 7px;
+  font-size: 14.5px;
 }
 .b-search-radio label {
-  margin: 0 8px;
-  font-weight: 700;
+  margin: 0 10px;
+  font-weight: 800;
 }
 .b-search-btn {
   display: block;
@@ -627,9 +631,9 @@ body.lp-rank-b {
   cursor: pointer;
   background: linear-gradient(180deg, #8ed100 0%, #559400 100%);
   color: #ffffff;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 900;
-  padding: 14px;
+  padding: 16px;
   border-radius: 8px;
   box-shadow: 0 3px 0 #3f6e00;
 }
@@ -638,19 +642,20 @@ body.lp-rank-b {
 .lp-footer {
   border-top: 1px solid #e5e7eb;
   background: #f9fafb;
-  padding: 18px 12px 26px;
+  padding: 20px 12px 28px;
   text-align: center;
-  font-size: 12px;
-  color: #6b7280;
+  font-size: 13.5px;
+  color: #4b5563;
 }
 .lp-footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 8px;
+  gap: 16px;
+  margin-bottom: 10px;
 }
 .lp-footer-links a {
-  color: #4b5563;
+  color: #374151;
   text-decoration: underline;
+  font-weight: 700;
 }

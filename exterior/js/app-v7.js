@@ -1,8 +1,8 @@
 /**
- * リフォームちゃん v6 連動スクリプト（案A純粋漫画LP・案B検索比較ランキングLP共通）
+ * リフォームちゃん v7 連動スクリプト（老眼対応・文字拡大版）
  * - 47都道府県タップ表を動的生成し、全県リンクへ A〜G バリアント対応の本番ASP URL＋sid刻印を付与
- * - 案B（#2外壁塗装123完全コピー）の1位・2位・3位を affiliates.js の現在バリアントへ完全同期し、
- *   バリアントB/E/Gでは1位＝外装工事ヒカーク／2位＝ニッカホーム Re:est へ自動スワップ（1位≠2位を常時保証）
+ * - 案B（#2外壁塗装123完全コピー）の1位・2位・3位を affiliates.js の現在バリアントへ完全同期
+ *   比較表内は見やすさ最優先の短いサービス名・短い強みへ整理（詳細ブロックはフル名称表示）
  */
 (function () {
   'use strict';
@@ -19,9 +19,10 @@
   var SERVICE_PROFILES = {
     a8_nikka_reest: {
       name: 'ニッカホーム Re:est',
-      img: 'img/v6_b_svc_nikka.jpg',
+      tableName: 'ニッカホーム Re:est',
+      img: 'img/v7_b_svc_nikka.jpg',
       alt: 'ニッカホーム Re:est 外壁・屋根リフォーム一括見積もり画面イメージ',
-      tablePoint: '大手リフォームグループ運営で安心！外壁・屋根の複数社比較で適正相場が最短60秒でわかる。',
+      tablePoint: '大手運営で安心・最短60秒比較',
       score: '4.7/5',
       stars: '★★★★★',
       timeLabel: '約60秒',
@@ -32,11 +33,11 @@
       specs: {
         fee: '完全無料',
         area: '全国対応',
-        checkOnly: 'OK（見積り比較のみ可）',
+        checkOnly: 'OK（比較のみ可）',
         anon: '無料相談OK',
-        feature: '大手リフォームグループ運営・厳選優良社紹介',
+        feature: '大手グループ運営・厳選優良社紹介',
         works: '外壁塗装・屋根塗装・張り替え・防水・雨漏り修理',
-        buildings: '一戸建て・アパート・マンション・店舗等'
+        buildings: '一戸建て・アパート・マンション等'
       },
       editor: '大手リフォームグループの運営という安心感に加え、外壁塗装だけでなく屋根修繕や雨漏り対策までまとめて相談できるのが最大の強みです。入力フォームも最短60秒と簡単で、お住まいの地域で使える助成金の相談もあわせて進められるため、まず最初に相場を調べる1社目として最もおすすめできます。',
       ctaText: '→ 適正価格診断はこちら',
@@ -47,9 +48,10 @@
     },
     a8_gaisou_hikaku: {
       name: '外装工事ヒカーク',
-      img: 'img/v6_b_svc_hikaku.jpg',
+      tableName: '外装工事ヒカーク',
+      img: 'img/v7_b_svc_hikaku.jpg',
       alt: '外装工事ヒカーク 地域別外壁塗装一括比較画面イメージ',
-      tablePoint: '地元の優良塗装店をまとめて無料比較！中間マージンを抑えた最安相場と助成金対象を確認できる。',
+      tablePoint: '地元優良店を最安比較・無料',
       score: '4.5/5',
       stars: '★★★★★',
       timeLabel: '約60秒',
@@ -60,9 +62,9 @@
       specs: {
         fee: '完全無料',
         area: '全国エリア対応',
-        checkOnly: 'OK（相場確認のみ可）',
+        checkOnly: 'OK（相場確認可）',
         anon: '無料相談OK',
-        feature: '地元の優良外装会社を厳選して一括比較',
+        feature: '地元の優良外装会社を厳選比較',
         works: '外壁塗装・屋根塗装・カバー工法・シーリング補修',
         buildings: '一戸建て・二世帯住宅・アパート等'
       },
@@ -75,9 +77,10 @@
     },
     a8_ad_home: {
       name: 'AD-HOME（屋根×太陽光セット相談）',
-      img: 'img/v6_b_svc_adhome.jpg',
+      tableName: 'AD-HOME',
+      img: 'img/v7_b_svc_adhome.jpg',
       alt: 'AD-HOME 屋根塗装と太陽光・蓄電池セット比較画面イメージ',
-      tablePoint: '外壁・屋根の足場を組むタイミングで太陽光・蓄電池もまとめて無料試算！光熱費対策にも人気。',
+      tablePoint: '足場共用で太陽光も無料試算',
       score: '4.3/5',
       stars: '★★★★☆',
       timeLabel: '約60秒',
@@ -87,10 +90,10 @@
       lead3: '複数社の優良施工店から条件を比較できるため、リフォームと光熱費対策を同時に考えたいご家庭に好評です。',
       specs: {
         fee: '完全無料',
-        area: '全国対応（一部地域除く）',
+        area: '全国対応（一部除く）',
         checkOnly: 'OK（試算のみ可）',
         anon: '無料相談OK',
-        feature: '複数社の優良施工店を一括比較・補助金案内対応',
+        feature: '複数社の優良施工店を一括比較',
         works: '太陽光パネル・蓄電池・屋根リフォーム同時相談',
         buildings: '一戸建て住宅（持ち家）'
       },
@@ -103,9 +106,10 @@
     },
     a8_eco_ene: {
       name: 'エコ×エネの相談窓口',
-      img: 'img/v6_b_svc_ecoene.jpg',
+      tableName: 'エコ×エネ',
+      img: 'img/v7_b_svc_ecoene.jpg',
       alt: 'エコ×エネの相談窓口 屋根×太陽光・蓄電池一括見積もり画面イメージ',
-      tablePoint: '屋根リフォームと合わせて太陽光・蓄電池の優良社を一括比較！補助金・光熱費の無料試算に対応。',
+      tablePoint: '太陽光・蓄電池の補助金比較',
       score: '4.3/5',
       stars: '★★★★☆',
       timeLabel: '約60秒',
@@ -116,9 +120,9 @@
       specs: {
         fee: '完全無料',
         area: '全国対応',
-        checkOnly: 'OK（相場確認のみ可）',
+        checkOnly: 'OK（相場確認可）',
         anon: '無料相談OK',
-        feature: '太陽光・蓄電池の厳選優良社を一括比較',
+        feature: '太陽光・蓄電池の厳選優良社比較',
         works: '太陽光発電・蓄電池・屋根まわり省エネ相談',
         buildings: '一戸建て住宅'
       },
@@ -143,10 +147,10 @@
   }
 
   function getImgPrefix() {
-    var link = document.querySelector('link[href*="lp-v6.css"]');
+    var link = document.querySelector('link[href*="lp-v7.css"]');
     var href = link ? (link.getAttribute('href') || '') : '';
-    if (href.indexOf('css/lp-v6.css') !== -1) {
-      return href.replace(/css\/lp-v6\.css.*$/, 'img/');
+    if (href.indexOf('css/lp-v7.css') !== -1) {
+      return href.replace(/css\/lp-v7\.css.*$/, 'img/');
     }
     return 'img/';
   }
@@ -161,6 +165,7 @@
     document.querySelectorAll('[data-slot="' + slotNum + '"][data-field]').forEach(function (el) {
       var f = el.getAttribute('data-field');
       if (f === 'name') el.textContent = profile.name;
+      else if (f === 'tableName') el.textContent = profile.tableName || profile.name;
       else if (f === 'tablePoint') el.textContent = profile.tablePoint;
       else if (f === 'score') el.textContent = profile.score;
       else if (f === 'stars') el.textContent = profile.stars;
@@ -203,12 +208,10 @@
     var ext2 = ext1 && ext1.id === 'a8_nikka_reest' ? pool.a8_gaisou_hikaku : pool.a8_nikka_reest;
     var sol1 = window.LaneBTracking.resolveOffer('solar_main') || pool.a8_ad_home;
 
-    // 案Aのサービス名同期
     document.querySelectorAll('[data-rank1-name]').forEach(function (el) {
       if (ext1 && ext1.shortName) el.textContent = ext1.shortName;
     });
 
-    // 案Bの1位・2位・3位を完全同期（重複ゼロ＆本番URL＋sid刻印）
     if (document.body.classList.contains('lp-rank-b')) {
       applySlot(1, ext1, SERVICE_PROFILES[ext1.id] || SERVICE_PROFILES.a8_nikka_reest, 'rank1');
       applySlot(2, ext2, SERVICE_PROFILES[ext2.id] || SERVICE_PROFILES.a8_gaisou_hikaku, 'rank2');
