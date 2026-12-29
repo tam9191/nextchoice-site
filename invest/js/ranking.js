@@ -1,289 +1,261 @@
 /**
- * マンション投資ちゃん LP-1（検索PPC向け・ランキング比較型）インタラクション制御
- * - 3タブ切替比較表（総合比較／入居率・実績／対象・サポート）
- * - 30秒 相談対象＆相性2社チェック（第一候補1社＋比較用1社・節税断定なし）
- * - バリアントA〜G完全連動（未承認フォールバック時も社名・強み・URLを完全統一）
- * - FV比較表通過後のみ追従CTA表示
+ * マンション投資ちゃん LP-A（株NAVI 徹底TTP版）インタラクション制御
+ * - バリアントA〜G完全連動（王冠TOP3・比較表・詳細カード・下部3タブ・追従バー）
+ * - 仮URL（ASP未承認）ではCVタグを誤発火させず OutboundInfoClick に分離
  */
 (function () {
-  const TAB_DATA = {
+  const META = {
     jpreturns: {
-      overall: { main: "超都心駅近×専属", sub: "23区・仲介料0円" },
-      track: { main: "入居率 99.98%", sub: "2026年3月末（公表）" },
-      support: { main: "年収500〜700万目安", sub: "管理〜売却を一貫対応" }
+      img: "img/v3_banner_jpreturns.jpg",
+      red: "年収500万円以上の方必見！",
+      desc: "超都心・駅近の厳選物件で入居率99.98%※を実現！WEB面談2万円・対面最大5万円相当※",
+      costMark: "◎", costVal: "10万円〜", costSub: "仲介料0円",
+      occMark: "◎", occVal: "99.98%※", occSub: "26年3月末",
+      featMark: "◎", featVal: "最大5万円※", featSub: "管理〜売却一貫",
+      micro: "入居率99.98%※・仲介手数料0円",
+      points: [
+        "年収500万円以上の会社員・公務員・医師・士業の方",
+        "初回無料面談でデジタルギフト最大50,000円相当※",
+        "東京23区の超都心×駅近で入居率99.98%※の高水準"
+      ],
+      btnText: "JPリターンズの公式サイトへ ▶"
     },
     renosy: {
-      overall: { main: "AIアプリ管理", sub: "収支・書類を自動管理" },
-      track: { main: "入居率 99.6%", sub: "2025年10月（中古）" },
-      support: { main: "年収500万円〜目安", sub: "オンライン・主要都市" }
+      img: "img/v3_banner_renosy.jpg",
+      red: "AI選定×専用アプリで手間いらず！",
+      desc: "頭金10万円〜始められ、毎月の収支確認や確定申告書類もスマホアプリで一括管理できる！",
+      costMark: "◎", costVal: "10万円〜", costSub: "月1万円台〜",
+      occMark: "◎", occVal: "99.6%※", occSub: "25年10月末",
+      featMark: "◎", featVal: "アプリ管理", featSub: "上場グループ",
+      micro: "AI選定×専用アプリでほったらかし管理",
+      points: [
+        "スマホアプリで手軽に月次収支・確定申告書類を管理",
+        "AIのデータ査定で都市部の築浅中古マンションを厳選",
+        "オンライン相談で自宅から手軽にシミュレーション比較"
+      ],
+      btnText: "RENOSYの公式ページへ ▶"
     },
     glm: {
-      overall: { main: "プライム上場×新築", sub: "東京23区・省エネ新築" },
-      track: { main: "14期連続 98%超", sub: "公式IR（年間平均）" },
-      support: { main: "年収500万円〜目安", sub: "開発〜賃貸管理一貫" }
-    },
-    figic: {
-      overall: { main: "FP中立分析×1R相談", sub: "購入ありきでない収支検証" },
-      track: { main: "FPオンライン面談", sub: "データドリブン投資判断" },
-      support: { main: "年収500万円〜目安", sub: "中立シミュレーション確認" }
-    },
-    wealthcoach: {
-      overall: { main: "複数社の条件を一括比較", sub: "金利・物件条件を横並び確認" },
-      track: { main: "提携複数社を比較", sub: "1社即決を避けたい方向け" },
-      support: { main: "年収500万円〜目安", sub: "完全無料・オンライン相談" }
-    },
-    jpreturnsDoc: {
-      overall: { main: "まずスマホで無料資料", sub: "都心駅近の収支事例を確認" },
-      track: { main: "入居率 99.98%", sub: "2026年3月末時点（公式公表）" },
-      support: { main: "年収500万円〜目安", sub: "自宅でじっくり読んで比較" }
-    },
-    landnet: {
-      overall: { main: "東証上場×直接仕入", sub: "高年収層向けの中古物件データ" },
-      track: { main: "入居率 98%超", sub: "公式公表実績" },
-      support: { main: "年収800万円超目安", sub: "25〜54歳・上場企業・公務員等" }
+      img: "img/v3_banner_glm.jpg",
+      red: "東証プライム上場グループが自社開発！",
+      desc: "東京23区の省エネ新築ブランド「アルテシモ」を開発から賃貸管理まで一貫サポート！",
+      costMark: "○", costVal: "提携ローン", costSub: "新築1R",
+      occMark: "○", occVal: "98%超※", occSub: "14期連続",
+      featMark: "◎", featVal: "上場企業", featSub: "開発〜管理一貫",
+      micro: "東証プライム上場×東京23区新築",
+      points: [
+        "東証プライム上場グループの安心感で長期運用",
+        "東京23区の自社開発新築マンションを比較できる",
+        "中古2社と新築の利回り・価格差を並べて検討可能"
+      ],
+      btnText: "GLMの公式ページへ ▶"
     }
   };
 
-  function getOrderedTop3() {
-    const trk = window.AssetNaviTracking;
+  function getOrderedKeys() {
     const base = ["jpreturns", "renosy", "glm"];
+    const trk = window.AssetNaviTracking;
     if (!trk) return base;
     const primaryKey = trk.getVariantPrimaryKey();
     if (!primaryKey) return base;
     const resolved = trk.getResolvedAffiliate(primaryKey, "primary");
     const realKey = (resolved && resolved.key) || "jpreturns";
     const list = [realKey];
-    base.forEach((k) => {
-      if (list.indexOf(k) === -1 && list.length < 3) list.push(k);
-    });
+    base.forEach((k) => { if (list.indexOf(k) === -1 && list.length < 3) list.push(k); });
     return list;
   }
 
-  let currentTab = "overall";
+  function bindSafeClick(el) {
+    el.addEventListener("click", function () {
+      if (!window.AssetNaviTracking) return;
+      const k = el.getAttribute("data-affiliate");
+      const affObj = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates && window.SITE_CONFIG.affiliates[k]) || {};
+      window.AssetNaviTracking.emitEvent(affObj.isPlaceholderUrl ? "OutboundInfoClick" : "AffiliateClick", {
+        abVariant: window.AssetNaviTracking.getActiveVariant() || "default",
+        affiliate: k,
+        placement: el.getAttribute("data-placement") || "ranking"
+      });
+    });
+  }
 
-  function renderCompareTable(tabKey) {
-    currentTab = tabKey || "overall";
-    const tbody = document.getElementById("invest-compare-tbody");
+  function getImgPrefix() {
+    // /invest/a/ 配下から呼ばれても画像パスが壊れないよう既存<img>から接頭辞を取得
+    const sample = document.querySelector("#hero-section img");
+    if (!sample) return "";
+    const src = sample.getAttribute("src") || "";
+    const m = src.match(/^((?:\.\.\/)+)/);
+    return m ? m[1] : "";
+  }
+
+  function renderQuickTop3() {
+    const wrap = document.getElementById("quick-top3-list");
+    const affMap = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates) || {};
+    const trk = window.AssetNaviTracking;
+    if (!wrap) return;
+    const prefix = getImgPrefix();
+    const keys = getOrderedKeys();
+
+    wrap.innerHTML = keys.map((key, idx) => {
+      const aff = affMap[key] || { name: key, shortName: key };
+      const m = META[key] || META.jpreturns;
+      const rank = idx + 1;
+      const placement = idx === 0 ? "hero" : `quick_${key}`;
+      const isPlaceholder = Boolean(aff.isPlaceholderUrl);
+      const href = isPlaceholder
+        ? `#card-${key}`
+        : (trk ? trk.buildTrackedAffiliateUrl(key, placement) : (aff.url || "#"));
+      const linkAttrs = isPlaceholder
+        ? `href="${href}"`
+        : `href="${href}" data-affiliate="${key}" data-placement="${placement}" target="_blank" rel="noopener noreferrer nofollow sponsored"`;
+      return `
+        <a class="quick-item${rank === 1 ? " is-rank1" : ""}" ${linkAttrs}>
+          <div class="quick-thumb"><img src="${prefix}${m.img}" alt="${aff.shortName || aff.name}" width="224" height="104"></div>
+          <div class="quick-info">
+            <div class="quick-head">
+              <span class="crown crown-${rank}">👑${rank}</span>
+              <span class="quick-name">${aff.shortName || aff.name}</span>
+            </div>
+            <div class="quick-red">${m.red}</div>
+            <div class="quick-desc">${m.desc}</div>
+          </div>
+          <span class="quick-arrow">▶</span>
+        </a>
+      `;
+    }).join("");
+    wrap.querySelectorAll("a[data-affiliate]").forEach(bindSafeClick);
+  }
+
+  function renderCompareTable() {
+    const tbody = document.getElementById("cmp-table-body");
     const affMap = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates) || {};
     const trk = window.AssetNaviTracking;
     if (!tbody) return;
+    const prefix = getImgPrefix();
+    const keys = getOrderedKeys();
 
-    const top3 = getOrderedTop3();
-    tbody.innerHTML = top3.map((key, idx) => {
-      const aff = affMap[key];
-      if (!aff) return "";
-      const isFeatured = idx === 0;
-      const cell = (TAB_DATA[key] && TAB_DATA[key][currentTab]) || { main: aff.compareStrength || "オンライン相談", sub: aff.compareIncome || "年収500万円〜" };
-      const href = trk ? trk.buildTrackedAffiliateUrl(key, isFeatured ? "hero" : `table_${key}`) : (aff.url || "#");
-      const badgeHtml = isFeatured
-        ? `<span class="fv-badge is-pr">PR・注目</span>`
-        : `<span class="fv-badge is-sub">比較候補${idx + 1}</span>`;
-      const btnCls = isFeatured ? "tbl-btn tbl-btn-primary" : "tbl-btn tbl-btn-outline";
-      const btnLabel = isFeatured ? "無料相談を<br>確認する" : "詳細・条件<br>を見る";
-      const placement = isFeatured ? "hero" : `table_${key}`;
+    tbody.innerHTML = keys.map((key, idx) => {
+      const aff = affMap[key] || { name: key, shortName: key };
+      const m = META[key] || META.jpreturns;
+      const rank = idx + 1;
+      const placement = `table_${key}`;
+      const href = trk ? trk.buildTrackedAffiliateUrl(key, placement) : (aff.url || "#");
       return `
-        <tr class="fv-row${isFeatured ? " is-featured" : ""}">
-          <td>
-            ${badgeHtml}
-            <strong class="fv-co-name">${aff.shortName || aff.name}</strong>
+        <tr class="${rank === 1 ? "is-rank1" : ""}">
+          <td class="cmp-co-col">
+            <span class="crown crown-${rank}">${rank}</span>
+            <a href="${href}" data-affiliate="${key}" data-placement="${placement}" target="_blank" rel="noopener noreferrer nofollow sponsored">
+              <img class="cmp-thumb" src="${prefix}${m.img}" alt="${aff.shortName}" width="192" height="88">
+              <span class="cmp-co-link">${aff.shortName || aff.name}</span>
+            </a>
           </td>
           <td>
-            <span class="fv-metric-main">${cell.main}</span>
-            <span class="fv-metric-sub">${cell.sub}</span>
+            <span class="${m.costMark === "◎" ? "mark-double" : "mark-single"}">${m.costMark}</span>
+            <span class="cmp-val">${m.costVal}</span>
+            <span class="cmp-sub">${m.costSub}</span>
           </td>
           <td>
-            <a class="${btnCls}" href="${href}" data-affiliate="${key}" data-placement="${placement}" target="_blank" rel="noopener noreferrer nofollow sponsored">${btnLabel}</a>
+            <span class="${m.occMark === "◎" ? "mark-double" : "mark-single"}">${m.occMark}</span>
+            <span class="cmp-val">${m.occVal}</span>
+            <span class="cmp-sub">${m.occSub}</span>
+          </td>
+          <td>
+            <span class="${m.featMark === "◎" ? "mark-double" : "mark-single"}">${m.featMark}</span>
+            <span class="cmp-val">${m.featVal}</span>
+            <span class="cmp-sub">${m.featSub}</span>
           </td>
         </tr>
       `;
     }).join("");
-
-    // タブ状態反映
-    document.querySelectorAll(".compare-tab").forEach((btn) => {
-      const active = btn.getAttribute("data-tab") === currentTab;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-    });
-
-    // クリック計測バインド（仮URLはCV発火させずOutboundInfoClickに分離）
-    tbody.querySelectorAll("a[data-affiliate]").forEach((a) => {
-      a.addEventListener("click", function () {
-        if (window.AssetNaviTracking) {
-          const k = a.getAttribute("data-affiliate");
-          const affObj = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates && window.SITE_CONFIG.affiliates[k]) || {};
-          window.AssetNaviTracking.emitEvent(affObj.isPlaceholderUrl ? "OutboundInfoClick" : "AffiliateClick", {
-            abVariant: window.AssetNaviTracking.getActiveVariant() || "default",
-            affiliate: k,
-            placement: a.getAttribute("data-placement")
-          });
-        }
-      });
-    });
+    tbody.querySelectorAll("a[data-affiliate]").forEach(bindSafeClick);
   }
 
-  function syncFeaturedCardAndSticky() {
-    const trk = window.AssetNaviTracking;
-    const affMap = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates) || {};
-    const top3 = getOrderedTop3();
-    const firstKey = top3[0];
-    const aff = affMap[firstKey];
-
-    // 詳細カードの並びと見た目（注目枠だけ塗りCTA、他は枠線CTA）を完全統一
-    const ranking = document.getElementById("ranking");
-    if (ranking) {
-      const cards = [...ranking.querySelectorAll(".offer-box")];
-      cards.forEach((card, idx) => {
-        const isFirst = idx === 0;
-        card.classList.toggle("is-featured-card", isFirst);
-        const roleEl = card.querySelector(".offer-role");
-        if (roleEl) roleEl.textContent = isFirst ? "PR・最注目（収支比較の第一候補）" : `あわせて比較したい候補 ${idx + 1}`;
-        const cta = card.querySelector(".offer-cta a.cta-btn");
-        if (cta) {
-          cta.classList.toggle("cta-btn-green", isFirst);
-          cta.classList.toggle("cta-btn-outline", !isFirst);
-          cta.classList.toggle("cta-btn-shimmer", isFirst);
-        }
-      });
-    }
-
-    // 追従バー同期
-    if (aff && trk) {
-      const stickyLabel = document.getElementById("floating-cta-label");
-      const stickyBtn = document.getElementById("floating-cta-btn");
-      if (stickyLabel) {
-        stickyLabel.innerHTML = `<strong>PR・注目｜${aff.shortName || aff.name}</strong>${aff.compareStrength || "都心マンション投資"}・無料収支相談`;
-      }
-      if (stickyBtn) {
-        stickyBtn.setAttribute("data-affiliate", firstKey);
-        stickyBtn.setAttribute("href", trk.buildTrackedAffiliateUrl(firstKey, "sticky"));
-        stickyBtn.textContent = "無料相談を見る ▶";
-      }
-    }
-  }
-
-  // 30秒 相談対象＆相性2社チェック（節税断定なし・第一候補1社＋比較用1社）
-  const simState = { income: null, job: null, goal: null };
-
-  function updateSim() {
-    const answered = [simState.income, simState.job, simState.goal].filter(Boolean).length;
-    const fill = document.getElementById("sim-progress-fill");
-    const txt = document.getElementById("sim-progress-text");
-    if (fill) fill.style.width = `${Math.round((answered / 3) * 100)}%`;
-    if (txt) txt.textContent = answered < 3 ? `あと${3 - answered}問（約30秒・入力不要）` : "目安を表示しました";
-
-    if (answered < 3) return;
-    const box = document.getElementById("sim-result");
-    if (!box) return;
-
+  function renderFolderPanel(key) {
+    const panel = document.getElementById("folder-panel");
     const affMap = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates) || {};
     const trk = window.AssetNaviTracking;
-    const eligible = simState.income !== "under_500" && simState.job !== "self_other";
+    if (!panel) return;
+    const prefix = getImgPrefix();
+    const aff = affMap[key] || affMap.jpreturns;
+    const m = META[key] || META.jpreturns;
+    const placement = `folder_${key}`;
+    const href = trk ? trk.buildTrackedAffiliateUrl(key, placement) : (aff.url || "#");
 
-    if (trk) {
-      trk.emitEvent("DiagnosisComplete", {
-        income: simState.income,
-        job: simState.job,
-        goal: simState.goal,
-        eligible
-      });
-    }
-
-    if (!eligible) {
-      box.innerHTML = `
-        <div class="sim-warn-card">
-          <h3 class="sim-res-title">事前確認：主要会社の無料面談基準に当てはまらない可能性があります</h3>
-          <p class="sim-res-text">都心マンション投資の提携ローン相談は、原則として<strong>「昨年の個人年収500万円以上・勤続2年以上目安の会社員・公務員・医師・士業など」</strong>が対象目安です。条件に満たない場合は、まず下の「向いている人／やめたほうがいい人」と悪化シナリオをご確認ください。</p>
-          <a href="#fit-section" class="cta-btn cta-btn-outline">向いている人・リスク基準を確認する</a>
-        </div>
-      `;
-      box.hidden = false;
-      return;
-    }
-
-    const top3 = getOrderedTop3();
-    const firstKey = top3[0];
-    const secondKey = simState.goal === "newbuild" ? "glm" : (firstKey === "jpreturns" ? "renosy" : "jpreturns");
-    const firstAff = affMap[firstKey];
-    const secondAff = affMap[secondKey];
-
-    const pairLabel = secondKey === "glm" ? "中古中心の1社と新築開発の1社" : "超都心駅近型とAI管理型の2社";
-    const incomeDesc = simState.income === "1000_plus"
-      ? `年収1,000万円以上の高年収帯は、${pairLabel}を並べて提携金融機関の金利・管理条件を見比べやすい相談対象です。`
-      : simState.income === "700_999"
-        ? `年収700万〜999万円帯は、${pairLabel}を並べて金利・管理費・出口条件を比べやすい相談対象です。`
-        : "年収500万〜699万円帯は、都心区分1戸の堅実な収支と悪化時（複合時月約3万円・空室時月約9万円超）の耐性を確認するのが第一歩です。";
-
-    const firstUrl = trk ? trk.buildTrackedAffiliateUrl(firstKey, "sim_primary") : firstAff.url;
-    const secondUrl = trk ? trk.buildTrackedAffiliateUrl(secondKey, `sim_sub_${secondKey}`) : secondAff.url;
-
-    box.innerHTML = `
-      <span class="sim-res-badge">相談対象の目安：オンライン面談OK</span>
-      <h3 class="sim-res-title">まずは「第一候補1社＋比較用1社」で収支表を並べるのがおすすめです</h3>
-      <p class="sim-res-text">${incomeDesc} その場で即決せず、金利・家賃10%下落時の手出し・売却出口の3点を比較してください。</p>
-      <div class="sim-pick-box sim-pick-primary">
-        <div class="sim-pick-label">第一候補（PR・注目）</div>
-        <div class="sim-pick-name">${firstAff.name}</div>
-        <div class="sim-pick-desc">${firstAff.catchCopy}</div>
-        <a class="cta-btn cta-btn-green" href="${firstUrl}" data-affiliate="${firstKey}" data-placement="sim_primary" target="_blank" rel="noopener noreferrer nofollow sponsored">${firstAff.shortName}で無料収支相談する ▶</a>
+    panel.innerHTML = `
+      <div class="folder-co-name">${aff.name}</div>
+      <div class="offer-banner">
+        <a href="${href}" data-affiliate="${key}" data-placement="${placement}" target="_blank" rel="noopener noreferrer nofollow sponsored">
+          <img src="${prefix}${m.img}" alt="${aff.name}" width="780" height="360">
+        </a>
       </div>
-      <div class="sim-pick-box sim-pick-secondary">
-        <div class="sim-pick-label">あわせて比べる比較用1社</div>
-        <div class="sim-pick-name">${secondAff.name}</div>
-        <div class="sim-pick-desc">${secondAff.catchCopy}</div>
-        <a class="cta-btn cta-btn-outline" href="${secondUrl}" data-affiliate="${secondKey}" data-placement="sim_sub_${secondKey}" target="_blank" rel="noopener noreferrer nofollow sponsored">${secondAff.shortName}の条件も比較する</a>
+      <div class="rec-box" style="margin-top:20px;margin-bottom:16px;">
+        <span class="rec-badge">こんな方におすすめ！</span>
+        <ul class="rec-list">
+          ${m.points.map((p) => `<li>${p}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="cta-wrap">
+        <span class="cta-micro-pill">${m.micro}</span>
+        <a class="cta-btn-orange" href="${href}" data-affiliate="${key}" data-placement="${placement}" target="_blank" rel="noopener noreferrer nofollow sponsored">${m.btnText}</a>
       </div>
     `;
-    box.hidden = false;
-    box.querySelectorAll("a[data-affiliate]").forEach((a) => {
-      a.addEventListener("click", function () {
-        if (window.AssetNaviTracking) {
-          const k = a.getAttribute("data-affiliate");
-          const affObj = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates && window.SITE_CONFIG.affiliates[k]) || {};
-          window.AssetNaviTracking.emitEvent(affObj.isPlaceholderUrl ? "OutboundInfoClick" : "AffiliateClick", {
-            abVariant: window.AssetNaviTracking.getActiveVariant() || "default",
-            affiliate: k,
-            placement: a.getAttribute("data-placement")
-          });
-        }
-      });
+    panel.querySelectorAll("a[data-affiliate]").forEach(bindSafeClick);
+
+    document.querySelectorAll(".folder-tab").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-ftab") === key);
     });
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  function bindFloatingVisibility() {
-    const bar = document.getElementById("floating-cta");
-    const fvCompare = document.getElementById("fv-compare-wrap");
-    if (!bar || !fvCompare) return;
-    function onScroll() {
-      const rect = fvCompare.getBoundingClientRect();
-      // FV比較表を通過した後のみ表示（Claude監査指摘準拠）
-      bar.classList.toggle("is-visible", rect.bottom < 0);
+  function syncCardsAndSticky() {
+    const keys = getOrderedKeys();
+    const firstKey = keys[0];
+    const affMap = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates) || {};
+    const trk = window.AssetNaviTracking;
+    const m = META[firstKey] || META.jpreturns;
+    const aff = affMap[firstKey] || affMap.jpreturns;
+
+    const ranking = document.getElementById("ranking");
+    if (ranking) {
+      [...ranking.querySelectorAll(".offer-box")].forEach((card, idx) => {
+        card.classList.toggle("is-featured-card", idx === 0);
+        const cr = card.querySelector(".offer-co-title .crown");
+        if (cr) {
+          cr.className = `crown crown-${idx + 1}`;
+          cr.textContent = String(idx + 1);
+        }
+      });
     }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+
+    const micro = document.getElementById("float-micro");
+    const btn = document.getElementById("floating-cta-btn");
+    if (micro) micro.textContent = m.micro;
+    if (btn && trk) {
+      btn.setAttribute("data-affiliate", firstKey);
+      btn.setAttribute("href", trk.buildTrackedAffiliateUrl(firstKey, "sticky"));
+      btn.textContent = m.btnText;
+    }
+
+    // 追従バーはFV比較一覧を通過後に表示
+    const bar = document.getElementById("floating-cta");
+    const fv = document.getElementById("fv-compare-wrap");
+    if (bar && fv) {
+      const onScroll = () => {
+        bar.classList.toggle("is-visible", fv.getBoundingClientRect().bottom < 80);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    // タブ初期化
-    document.querySelectorAll(".compare-tab").forEach((btn) => {
-      btn.addEventListener("click", function () {
-        renderCompareTable(btn.getAttribute("data-tab"));
-      });
-    });
+    renderQuickTop3();
+    renderCompareTable();
+    const firstKey = getOrderedKeys()[0];
+    renderFolderPanel(firstKey);
+    syncCardsAndSticky();
 
-    // ad-tags.js の処理直後にテーブル＆カード同期
-    renderCompareTable("overall");
-    syncFeaturedCardAndSticky();
-    bindFloatingVisibility();
-
-    // 30秒チェック選択肢
-    document.querySelectorAll(".sim-opt").forEach((btn) => {
+    document.querySelectorAll(".folder-tab").forEach((btn) => {
       btn.addEventListener("click", function () {
-        const q = btn.getAttribute("data-q");
-        const val = btn.getAttribute("data-val");
-        simState[q] = val;
-        document.querySelectorAll(`.sim-opt[data-q="${q}"]`).forEach((b) => b.classList.toggle("is-selected", b === btn));
-        updateSim();
+        renderFolderPanel(btn.getAttribute("data-ftab"));
       });
     });
   });

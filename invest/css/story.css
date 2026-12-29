@@ -1,462 +1,368 @@
-/* マンション投資ちゃん LP-2（Meta/SNS広告向け・Squad beyond風 漫画ストーリー記事LP）
- * 記事メディアの読みやすさ × 本格7コマ漫画 × 赤字シナリオ直視 × 申込前30秒チェック
+/* マンション投資ちゃん LP-B（Squad beyond 漫画記事LP 徹底TTP版）
+ * 方眼紙背景・冒頭10コマ連続漫画・18px大文字・黄マーカー・丸アイコン吹き出し・口コミ・3D緑CTA・最下部のみ注記
  */
 :root {
-  --navy: #0f2544;
-  --navy-deep: #09182d;
-  --sb-blue: #1a56b8;
-  --sb-blue-soft: #eef5ff;
-  --green: #0d7a58;
-  --green-dark: #08593f;
-  --green-soft: #ebf9f3;
-  --red: #c62828;
-  --mark-yellow: #fff08a;
-  --ink: #1e293b;
-  --muted: #55657a;
-  --line: #dbe3ee;
-  --bg: #f4f6f9;
+  --sb-blue: #0047ab;
+  --sb-blue-bg: #eaf4ff;
+  --red: #e60012;
+  --yellow: #ffff00;
+  --green-top: #7ed957;
+  --green-bot: #43a01f;
+  --ink: #1a1a1a;
+  --muted: #666666;
   --white: #ffffff;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
   font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif;
-  background: var(--bg);
+  background-color: #f5f5f5;
   color: var(--ink);
-  line-height: 1.85;
+  line-height: 1.88;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: 72px;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 
-.article-shell {
+/* Squad beyond王道：方眼紙背景の記事シェル */
+.sb-shell {
   max-width: 500px;
   margin: 0 auto;
-  background: var(--white);
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.032) 1px, transparent 1px);
+  background-size: 18px 18px;
   min-height: 100vh;
-  box-shadow: 0 0 28px rgba(15, 37, 68, 0.07);
+  padding: 10px 14px 36px;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.07);
 }
 
-/* Squad beyond風 上部PRバー */
-.sb-topbar {
-  padding: 8px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #edf2f7;
-  font-size: 11.5px;
-  color: var(--muted);
-}
-.sb-brand {
-  font-weight: 800;
-  color: var(--navy);
-}
-.sb-pr-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.sb-pr {
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 1px 6px;
-  border: 1px solid #cbd5e1;
-  border-radius: 3px;
-  color: #64748b;
-}
-
-.article-body {
-  padding: 14px 16px 28px;
-}
-
-/* Squad beyond王道：左太青ライン見出しボックス */
-.sb-title-box {
-  background: var(--sb-blue-soft);
-  border-left: 5px solid var(--sb-blue);
-  padding: 13px 12px 13px 14px;
-  border-radius: 0 8px 8px 0;
+/* 最上部の控えめPRのみ（冒頭に長文注記やフィクション枠は絶対に置かない） */
+.sb-pr-top {
+  text-align: right;
+  font-size: 11px;
+  color: #999999;
   margin-bottom: 10px;
+}
+
+/* Squad beyond王道：左太青ライン＋水色ボックスの大見出し */
+.sb-title-box {
+  background: var(--sb-blue-bg);
+  border-left: 6px solid var(--sb-blue);
+  padding: 16px 14px;
+  margin-bottom: 20px;
 }
 .sb-title {
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 900;
-  line-height: 1.45;
-  color: var(--navy-deep);
-  letter-spacing: -0.02em;
+  line-height: 1.48;
+  color: #111111;
+  letter-spacing: -0.01em;
 }
-.sb-title .accent {
-  color: var(--red);
-  display: inline-block;
-}
-.sb-fiction-top {
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--muted);
-  background: #f8fafc;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 7px 10px;
-  margin-bottom: 14px;
-}
+.sb-title .red { color: var(--red); }
 
-/* 読ませる本文タイポグラフィ */
+/* 大きく読みやすい本文（18px・短文改行・黄マーカー・赤/青強調） */
 .p {
-  font-size: 16px;
-  line-height: 1.85;
-  margin-bottom: 16px;
-  color: #1e293b;
+  font-size: 18px;
+  line-height: 1.88;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+  font-weight: 500;
 }
-.p-lead {
-  font-size: 16.5px;
-  font-weight: 700;
-}
-.b { font-weight: 900; color: var(--navy-deep); }
+.p-bold { font-weight: 900; }
+.b { font-weight: 900; color: #111; }
 .red { font-weight: 900; color: var(--red); }
+.blue { font-weight: 900; color: #0050b3; }
 .hl {
   font-weight: 900;
-  background: linear-gradient(transparent 55%, var(--mark-yellow) 55%);
+  background: linear-gradient(transparent 48%, var(--yellow) 48%);
   padding: 0 2px;
 }
-
-/* セクション小見出し（記事のテンポ切り替え） */
-.sb-h2 {
-  font-size: 18.5px;
+.hl-red {
   font-weight: 900;
+  color: var(--red);
+  background: linear-gradient(transparent 48%, var(--yellow) 48%);
+  padding: 0 2px;
+}
+.big-impact {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1.3;
+  margin: 10px 0 8px;
+}
+.big-sub {
+  font-size: 20px;
+  font-weight: 900;
+  color: #111;
   line-height: 1.45;
-  color: var(--navy-deep);
-  border-bottom: 2.5px solid var(--navy);
-  padding-bottom: 6px;
-  margin: 28px 0 14px;
+  margin-bottom: 18px;
 }
 
-/* 漫画コマパネル（16:9・黒枠付き合成済み画像） */
-.manga-wrap {
-  margin: 16px -4px 18px;
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(15, 37, 68, 0.12);
-}
-.manga-wrap img { width: 100%; }
-.manga-cap {
-  font-size: 12px;
-  color: var(--muted);
-  text-align: right;
-  margin-top: 4px;
-  padding-right: 4px;
-}
-
-/* 図解画像枠 */
-.fig-wrap {
-  margin: 16px 0 6px;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(15, 37, 68, 0.08);
-}
-.fig-wrap img { width: 100%; }
-.fig-note {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.55;
-  margin-bottom: 16px;
-}
-
-/* 健司の心の声・引用ボックス */
-.memo-box {
-  background: #f8fafc;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 14px 14px;
-  margin: 16px 0 18px;
-  font-size: 15px;
-  line-height: 1.75;
-}
-.memo-box-title {
-  font-size: 13.5px;
-  font-weight: 900;
-  color: var(--navy);
-  margin-bottom: 6px;
-}
-.memo-list {
-  list-style: none;
+/* 冒頭10コマ連続漫画（途中に文章を挟まずドワッと一気に縦積み！） */
+.manga-burst {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  margin: 14px -4px 28px;
 }
-.memo-list li {
-  padding-left: 20px;
-  position: relative;
-  font-weight: 700;
-  color: #1e293b;
-}
-.memo-list li::before {
-  content: "・";
-  position: absolute;
-  left: 4px;
-  color: var(--sb-blue);
-  font-weight: 900;
+.manga-burst img {
+  width: 100%;
+  display: block;
 }
 
-/* 記事内テキストリンク（悪化シナリオ直後の自然な誘導） */
-.inline-cta-link {
-  display: inline-block;
-  color: var(--sb-blue);
-  font-weight: 900;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-size: 16px;
+/* 図解・バナー枠 */
+.fig-box {
+  margin: 18px 0 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.fig-box img { width: 100%; }
+.fig-cap {
+  font-size: 11.5px;
+  color: #777777;
+  text-align: right;
+  margin-bottom: 20px;
+  line-height: 1.5;
 }
 
-/* リッチCTAボックス（P091準拠：感情＆納得ピーク直後） */
-.cta-card {
-  background: linear-gradient(180deg, #f0fbf6 0%, #ffffff 100%);
-  border: 2px solid var(--green);
-  border-radius: 14px;
-  padding: 16px 14px;
-  margin: 22px 0;
-  box-shadow: 0 8px 22px rgba(13, 122, 88, 0.12);
-}
-.cta-card-head {
+/* キャラ丸アイコン＋吹き出し（Squad beyond s11/s15/s18完全TTP） */
+.char-talk {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 12px;
+  margin: 22px 0;
 }
-.cta-card-badge {
-  font-size: 11.5px;
-  font-weight: 900;
-  background: var(--green);
-  color: var(--white);
-  padding: 3px 10px;
-  border-radius: 999px;
+.char-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 2.5px solid #222222;
+  object-fit: cover;
+  flex-shrink: 0;
 }
-.cta-card-co {
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--navy);
-}
-.cta-card-title {
+.char-bubble {
+  position: relative;
+  flex: 1;
+  background: #f0fbfa;
+  border: 2px solid #222222;
+  border-radius: 16px;
+  padding: 13px 15px;
   font-size: 17px;
   font-weight: 900;
-  color: var(--navy-deep);
-  line-height: 1.4;
-  margin-bottom: 10px;
+  line-height: 1.55;
+  color: #111111;
 }
-.cta-card-facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-bottom: 12px;
+.char-bubble::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 20px;
+  border-width: 8px 12px 8px 0;
+  border-style: solid;
+  border-color: transparent #222222 transparent transparent;
 }
-.cta-fact {
-  background: var(--white);
-  border: 1px solid #cce6dd;
-  border-radius: 8px;
-  padding: 7px 4px;
-  text-align: center;
+.char-bubble::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 22px;
+  border-width: 6px 10px 6px 0;
+  border-style: solid;
+  border-color: transparent #f0fbfa transparent transparent;
 }
-.cta-fact span { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
-.cta-fact strong { display: block; font-size: 13px; color: var(--green-dark); font-weight: 900; margin-top: 2px; }
 
-/* 申込前30秒チェック（承認率・面談到達率の決定打） */
-.precheck-card {
-  background: #f8fafc;
-  border: 2px solid var(--navy);
-  border-radius: 14px;
+/* 青枠まとめボックス（s09完全TTP） */
+.summary-box {
+  background: #fffef0;
+  border: 3px solid #1d4ed8;
+  border-radius: 8px;
   padding: 16px 14px;
-  margin: 22px 0 18px;
+  margin: 18px 0 24px;
 }
-.precheck-kicker {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 900;
-  background: var(--navy);
-  color: var(--white);
-  padding: 3px 10px;
-  border-radius: 4px;
-  margin-bottom: 8px;
-}
-.precheck-h {
-  font-size: 17px;
-  font-weight: 900;
-  color: var(--navy-deep);
-  margin-bottom: 10px;
-}
-.precheck-steps {
+.summary-box ol {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  margin-bottom: 12px;
+  gap: 10px;
 }
-.precheck-steps li {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-size: 14px;
+.summary-box li {
+  font-size: 17.5px;
+  font-weight: 900;
   line-height: 1.55;
 }
-.precheck-steps strong {
-  display: block;
-  font-size: 13px;
-  color: var(--navy);
-  margin-bottom: 2px;
+
+/* 3点ドット区切り（s11/s22完全TTP） */
+.dots-sep {
+  text-align: center;
+  margin: 24px 0;
+  color: #cccccc;
+  font-size: 16px;
+  line-height: 1.1;
 }
 
-/* 特典アコーディオン（控えめ1回・否認対策） */
-.gift-details {
-  margin-bottom: 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: var(--white);
+/* 口コミカード（s17完全TTP：水色角丸枠＋プロフィール＋実績3列＋利用者の声） */
+.voice-card {
+  background: #ffffff;
+  border: 3.5px solid #7dd3fc;
+  border-radius: 18px;
+  padding: 16px 14px;
+  margin: 18px 0;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.12);
 }
-.gift-details summary {
-  padding: 10px 12px;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--navy);
-  cursor: pointer;
-  list-style: none;
+.voice-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
 }
-.gift-details summary::-webkit-details-marker { display: none; }
-.gift-details summary::before { content: "▶ "; font-size: 10px; }
-.gift-details[open] summary::before { content: "▼ "; }
-.gift-body {
-  padding: 0 12px 12px;
-  font-size: 12.5px;
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-/* CTAボタン（48px以上厳守・最下部1箇所のみシマー） */
-.sb-btn {
+.voice-avatar-svg {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+  border: 2.5px solid #38bdf8;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  min-height: 54px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 15.5px;
+  font-size: 34px;
+  flex-shrink: 0;
+}
+.voice-meta { flex: 1; }
+.voice-name {
+  font-size: 20px;
   font-weight: 900;
-  line-height: 1.35;
+  color: #0369a1;
+  margin-bottom: 6px;
+}
+.voice-name span { font-size: 15px; color: #334155; }
+.voice-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
   text-align: center;
-  color: var(--white);
-  background: linear-gradient(180deg, #139b70 0%, #0a6e4f 100%);
-  box-shadow: 0 6px 16px rgba(10, 110, 79, 0.30);
+}
+.vs {
+  background: #f0f9ff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #bae6fd;
+}
+.vs-l {
+  background: #0284c7;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 2px;
+}
+.vs-v {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0f172a;
+  padding: 4px 2px;
+}
+.voice-bar {
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.voice-text {
+  font-size: 16px;
+  line-height: 1.78;
+  color: #1e293b;
+}
+
+/* 3連赤矢印（s26完全TTP） */
+.red-arrows {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin: 18px 0 14px;
+  color: #e60012;
+  font-size: 46px;
+  line-height: 1;
+  animation: bounceArr 1.4s infinite;
+}
+@keyframes bounceArr {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+/* Squad beyond王道：立体グロス緑CTAボタン（s24/s26完全TTP） */
+.sb-cta-wrap { margin: 22px 0 26px; }
+.sb-green-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #92e162 0%, #58b828 52%, #449e19 100%);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2.5px #449e19, 0 7px 0 #2e700f, 0 12px 22px rgba(46, 112, 15, 0.35);
+  color: #ffffff;
+  text-align: center;
   position: relative;
   overflow: hidden;
-  transition: transform 0.15s var(--ease-out);
+  transition: transform 0.15s;
 }
-.sb-btn:active { transform: scale(0.98); }
-.sb-btn-outline {
-  background: var(--white);
-  color: var(--navy);
-  border: 2px solid var(--navy);
-  box-shadow: none;
-  min-height: 48px;
-  font-size: 14.5px;
-}
-.sb-btn-shimmer::after {
+.sb-green-btn:active { transform: translateY(3px); }
+.sb-green-btn::after {
   content: "";
   position: absolute;
   top: 0;
   left: -100%;
-  width: 60%;
+  width: 55%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
-  animation: sbShimmer 3.2s infinite;
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,0.42), transparent);
+  animation: sbShimmer 2.8s infinite;
 }
 @keyframes sbShimmer {
   0% { left: -100%; }
   45% { left: 140%; }
   100% { left: 140%; }
 }
-
-.cta-micro {
-  text-align: center;
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-top: 7px;
-}
-
-/* ランキングLPへの回遊リンク */
-.rank-link-box {
-  margin-top: 22px;
-  padding: 14px;
-  border-radius: 12px;
-  background: #f1f5f9;
-  border: 1.5px solid #cbd5e1;
-  text-align: center;
-}
-.rank-link-box p {
+.sb-btn-micro {
   font-size: 13.5px;
-  font-weight: 800;
-  color: var(--navy);
-  margin-bottom: 10px;
+  font-weight: 900;
+  color: #fffde0;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+.sb-btn-main {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
 }
 
-/* フッター */
+/* フッター（フィクション注記・免責はここ最下部のみにすっきり配置） */
 .sb-footer {
-  background: #0f172a;
-  color: #94a3b8;
-  padding: 20px 16px 26px;
-  font-size: 11.5px;
-  line-height: 1.65;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #d4d4d4;
+  font-size: 12px;
+  color: #666666;
+  line-height: 1.7;
 }
 .sb-footer-links {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-.sb-footer-links a { color: #cbd5e1; text-decoration: underline; }
-
-/* スリム追従CTA（悪化シナリオ通過後に表示） */
-.sb-sticky {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 90;
-  background: rgba(9, 24, 45, 0.96);
-  backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(255,255,255,0.14);
-  padding: 8px 12px;
-  transform: translateY(110%);
-  transition: transform 0.28s var(--ease-out);
-}
-.sb-sticky.is-visible { transform: translateY(0); }
-.sb-sticky-inner {
-  max-width: 484px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.sb-sticky-text {
-  flex: 1;
-  color: var(--white);
-  font-size: 11.5px;
-  font-weight: 800;
-  line-height: 1.35;
-}
-.sb-sticky-text strong { color: #ffd43b; display: block; font-size: 12.5px; }
-.sb-sticky-btn {
-  flex-shrink: 0;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #16a377 0%, #0b7453 100%);
-  color: var(--white);
+  text-align: center;
+  margin-bottom: 14px;
   font-size: 13px;
-  font-weight: 900;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+}
+.sb-footer-links a {
+  display: inline-block;
+  color: #0284c7;
+  text-decoration: underline;
+  margin: 3px 8px;
 }

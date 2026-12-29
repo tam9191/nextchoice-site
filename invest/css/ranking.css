@@ -1,28 +1,20 @@
-/* マンション投資ちゃん LP-1（検索PPC向け・ランキング比較型）
- * 390×660px FV完結設計・株NAVI×インターグ融合・Claude監査全準拠
- */
+/* マンション投資ちゃん LP-A（株NAVI 徹底TTP・検索PPC向けランキング比較型） */
 :root {
-  --navy: #0f2544;
-  --navy-deep: #09182d;
-  --blue: #1a56b8;
-  --blue-soft: #eef5ff;
-  --green: #0d7a58;
-  --green-dark: #08593f;
-  --green-soft: #ebf9f3;
-  --gold: #c98a12;
-  --gold-soft: #fff8e7;
-  --ink: #162436;
-  --muted: #51637a;
-  --line: #d8e2ee;
-  --bg: #f3f6fa;
+  --navy: #0c3b8e;
+  --green: #1e912f;
+  --green-dark: #156e22;
+  --green-soft: #f0faee;
+  --orange: #ff7b00;
+  --orange-dark: #e05a00;
+  --red: #d91c1c;
+  --blue-link: #1271c4;
+  --yellow-bg: #fffde6;
+  --yellow-hl: #fff100;
+  --ink: #222222;
+  --muted: #555555;
+  --line: #d9e2dc;
+  --bg: #f4f6f4;
   --white: #ffffff;
-  --danger: #c62828;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 2px 8px rgba(15, 37, 68, 0.06);
-  --shadow-md: 0 8px 24px rgba(15, 37, 68, 0.10);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,9 +23,9 @@ body {
   font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif;
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.65;
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: 76px;
+  padding-bottom: 84px;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -43,813 +35,764 @@ a { color: inherit; text-decoration: none; }
   margin: 0 auto;
   background: var(--white);
   min-height: 100vh;
-  box-shadow: 0 0 32px rgba(15, 37, 68, 0.08);
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.08);
 }
 
-/* 1. ヘッダー（44px厳守） */
+/* 1. 株NAVI準拠：上部ネイビーバー＋白ヘッダー */
+.top-micro-bar {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+  line-height: 1.3;
+}
 .site-header {
-  height: 44px;
-  background: var(--navy-deep);
-  color: var(--white);
+  background: var(--white);
+  padding: 9px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
+  border-bottom: 1px solid #e2e8e4;
 }
-.site-header-brand {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.site-header-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.verified-date {
-  font-size: 11px;
-  color: #cbd5e1;
-  font-weight: 600;
-}
-.pr-tag {
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 4px;
-  border: 1px solid rgba(255,255,255,0.45);
-  color: #e2e8f0;
+.brand-wrap { display: flex; flex-direction: column; }
+.brand-sub { font-size: 10.5px; color: var(--muted); font-weight: 700; line-height: 1.2; }
+.brand-main {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
-
-/* 2. FVバナー（138px以下で390×660に比較表3行まで全収まり） */
-.fv-banner {
-  position: relative;
-  height: 136px;
-  background: linear-gradient(90deg, #f8fbff 0%, #eef5ff 58%, #dcebff 100%);
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-}
-.fv-bg-img {
-  position: absolute;
-  right: -8px;
-  bottom: 0;
-  height: 100%;
-  width: auto;
-  max-width: none;
-  object-fit: cover;
-  pointer-events: none;
-}
-.fv-copy {
-  position: relative;
-  z-index: 2;
-  width: 72%;
-  height: 100%;
-  padding: 10px 0 10px 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 78%, rgba(255,255,255,0) 100%);
-}
-.fv-kicker {
-  display: inline-block;
-  align-self: flex-start;
+.brand-main span { color: var(--green); }
+.pr-pill {
   font-size: 11px;
-  font-weight: 800;
-  color: var(--white);
-  background: var(--navy);
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-bottom: 5px;
-}
-.fv-title {
-  font-size: 17.5px;
-  font-weight: 900;
-  line-height: 1.28;
-  color: var(--navy-deep);
-  letter-spacing: -0.025em;
-}
-.fv-title em {
-  font-style: normal;
-  color: var(--danger);
-  background: linear-gradient(transparent 68%, #ffe58f 68%);
-}
-.fv-note {
-  margin-top: 5px;
-  font-size: 10.5px;
-  color: var(--muted);
-  line-height: 1.3;
-  font-weight: 600;
-}
-
-/* 3. FV直下 3タブ切替比較表（株NAVI×インターグ融合・44pxタブ＋3行） */
-.fv-compare-wrap {
-  background: var(--white);
-  padding: 10px 12px 14px;
-  border-bottom: 8px solid var(--bg);
-}
-.compare-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-bottom: 8px;
-  position: relative;
-}
-.compare-tab {
-  height: 40px;
-  border: 1.5px solid var(--line);
-  background: #f8fafc;
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 800;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out);
-}
-.compare-tab.is-active {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--white);
-  box-shadow: 0 3px 10px rgba(15, 37, 68, 0.18);
-}
-.compare-tab:active { transform: scale(0.98); }
-
-.fv-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0 6px;
-}
-.fv-table thead th {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--muted);
-  text-align: left;
-  padding: 2px 6px;
-}
-.fv-table thead th:last-child { text-align: center; }
-
-.fv-row {
-  background: var(--white);
-  transition: transform 0.2s var(--ease-out);
-}
-.fv-row td {
-  padding: 10px 7px;
-  vertical-align: middle;
-  border-top: 1.5px solid var(--line);
-  border-bottom: 1.5px solid var(--line);
-}
-.fv-row td:first-child {
-  border-left: 1.5px solid var(--line);
-  border-radius: 10px 0 0 10px;
-  width: 34%;
-}
-.fv-row td:nth-child(2) { width: 36%; }
-.fv-row td:last-child {
-  border-right: 1.5px solid var(--line);
-  border-radius: 0 10px 10px 0;
-  width: 30%;
-  text-align: center;
-}
-.fv-row.is-featured td {
-  background: var(--green-soft);
-  border-color: #7cc9ae;
-}
-.fv-badge {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 900;
-  padding: 1px 6px;
-  border-radius: 4px;
-  margin-bottom: 3px;
-}
-.fv-badge.is-pr { background: var(--green); color: var(--white); }
-.fv-badge.is-sub { background: #e2e8f0; color: #334155; }
-.fv-co-name {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 900;
-  line-height: 1.25;
-  color: var(--navy-deep);
-}
-.fv-metric-main {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 900;
-  color: var(--navy);
-  line-height: 1.3;
-}
-.fv-row.is-featured .fv-metric-main { color: var(--green-dark); }
-.fv-metric-sub {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.3;
-  margin-top: 2px;
-}
-
-.tbl-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 44px;
-  padding: 6px 6px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 900;
-  line-height: 1.2;
-  text-align: center;
-  transition: transform 0.15s var(--ease-out), box-shadow 0.2s var(--ease-out);
-}
-.tbl-btn:active { transform: scale(0.97); }
-.tbl-btn-primary {
-  background: linear-gradient(180deg, #12946b 0%, #0b6e4f 100%);
-  color: var(--white);
-  box-shadow: 0 4px 10px rgba(11, 110, 79, 0.28);
-}
-.tbl-btn-outline {
-  background: var(--white);
-  color: var(--navy);
-  border: 1.5px solid var(--navy);
-}
-
-.fv-micro-guide {
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11.5px;
-  color: var(--muted);
-}
-.fv-jump-link {
-  color: var(--blue);
-  font-weight: 800;
-  text-decoration: underline;
-}
-
-/* 共通セクション */
-.sec {
-  padding: 24px 14px;
-  border-bottom: 8px solid var(--bg);
-}
-.sec-eyebrow {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--navy);
-  background: var(--blue-soft);
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-.sec-title {
-  font-size: 20px;
-  font-weight: 900;
-  line-height: 1.35;
-  color: var(--navy-deep);
-  margin-bottom: 10px;
-}
-.sec-lead {
-  font-size: 14.5px;
-  color: #334155;
-  margin-bottom: 16px;
-  line-height: 1.7;
-}
-.fig-wrap {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 6px;
-}
-.fig-wrap img { width: 100%; }
-.fig-note {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.55;
-  margin-bottom: 16px;
-}
-
-.highlight-box {
-  background: var(--gold-soft);
-  border-left: 4px solid var(--gold);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 12px 14px;
-  font-size: 14px;
+  color: #555;
+  border: 1px solid #888;
+  border-radius: 5px;
+  padding: 3px 9px;
   font-weight: 700;
-  color: #3d2c08;
-  line-height: 1.6;
 }
-
-/* 4. 30秒 相談対象＆相性チェック */
-.sim-card {
-  background: linear-gradient(180deg, #f6f9ff 0%, #ffffff 100%);
-  border: 2px solid #c9dcf5;
-  border-radius: var(--radius-lg);
-  padding: 18px 14px;
-}
-.sim-progress-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--navy);
-}
-.sim-track {
-  height: 7px;
-  background: #dce7f5;
-  border-radius: 999px;
-  overflow: hidden;
-  margin-bottom: 16px;
-}
-.sim-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--blue), var(--green));
-  border-radius: 999px;
-  transition: width 0.35s var(--ease-out);
-}
-.sim-q { margin-bottom: 16px; }
-.sim-q-label {
-  font-size: 14px;
-  font-weight: 900;
-  color: var(--navy-deep);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.sim-q-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--white);
+.breadcrumb {
+  padding: 7px 12px;
   font-size: 12px;
+  color: var(--muted);
+  background: #fafafa;
+  border-bottom: 1px solid #ececec;
 }
-.sim-opts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.sim-opt {
-  min-height: 46px;
-  padding: 8px 10px;
-  border: 1.5px solid #cbd5e1;
-  background: var(--white);
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--ink);
-  cursor: pointer;
-  text-align: center;
-  transition: all 0.18s var(--ease-out);
-}
-.sim-opt.is-selected {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--white);
-  box-shadow: 0 4px 12px rgba(15, 37, 68, 0.22);
-}
+.breadcrumb a { color: var(--blue-link); text-decoration: underline; }
 
-.sim-result {
-  margin-top: 16px;
-  background: var(--white);
-  border: 2px solid var(--green);
-  border-radius: var(--radius-md);
-  padding: 16px 14px;
-  animation: fadeUp 0.35s var(--ease-out);
-}
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.sim-res-badge {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 900;
+/* 2. ポップFVヒーロー＋緑帯 */
+.fv-hero img { width: 100%; }
+.green-band {
   background: var(--green);
   color: var(--white);
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-.sim-res-title {
-  font-size: 16.5px;
+  text-align: center;
+  padding: 12px 10px;
   font-weight: 900;
-  color: var(--navy-deep);
-  margin-bottom: 8px;
   line-height: 1.4;
 }
-.sim-res-text {
-  font-size: 14px;
-  color: #334155;
-  margin-bottom: 14px;
-  line-height: 1.65;
-}
-.sim-pick-label {
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-.sim-pick-box {
-  border-radius: 10px;
-  padding: 12px;
-  margin-bottom: 10px;
-}
-.sim-pick-primary { background: var(--green-soft); border: 1.5px solid #7cc9ae; }
-.sim-pick-secondary { background: #f8fafc; border: 1.5px solid var(--line); }
-.sim-pick-name { font-size: 15px; font-weight: 900; color: var(--navy-deep); margin-bottom: 4px; }
-.sim-pick-desc { font-size: 13px; color: #334155; margin-bottom: 10px; line-height: 1.55; }
-.sim-warn-card {
-  border: 2px solid #f59e0b;
-  background: #fffbeb;
-  border-radius: var(--radius-md);
-  padding: 14px;
-}
+.green-band-sub { font-size: 14px; display: block; margin-bottom: 2px; }
+.green-band-main { font-size: 17px; display: block; }
 
-/* 5. 詳細比較カード（株NAVI型3列スペック＋申込前チェック＋塗り/枠線分離） */
-.offer-box {
-  border: 2px solid var(--line);
-  border-radius: var(--radius-lg);
+/* 3. FV直下 王冠つきTOP3クイック一覧（株NAVI完全TTP） */
+.quick-top3 { background: var(--white); }
+.quick-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 12px;
+  border-bottom: 1px solid #e2e8e4;
+  transition: background 0.15s;
+}
+.quick-item.is-rank1 { background: var(--yellow-bg); }
+.quick-item:active { background: #f2f7f2; }
+.quick-thumb {
+  width: 112px;
+  flex-shrink: 0;
+  border-radius: 6px;
   overflow: hidden;
-  background: var(--white);
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid #d7e0da;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
-.offer-box.is-featured-card {
-  border-color: var(--green);
-  box-shadow: var(--shadow-md);
-}
-.offer-head {
-  padding: 11px 14px;
-  background: #f1f5f9;
+.quick-info { flex: 1; min-width: 0; }
+.quick-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
+  gap: 6px;
+  margin-bottom: 4px;
 }
-.offer-box.is-featured-card .offer-head {
-  background: linear-gradient(90deg, var(--green) 0%, var(--green-dark) 100%);
-  color: var(--white);
-  border-bottom: none;
-}
-.offer-role {
-  font-size: 12.5px;
-  font-weight: 900;
-}
-.offer-tag-pill {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.2);
-}
-.offer-box:not(.is-featured-card) .offer-tag-pill {
-  background: var(--white);
-  color: var(--navy);
-  border: 1px solid var(--line);
-}
-
-.offer-body { padding: 16px 14px; }
-.offer-co-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.offer-mark {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  display: flex;
+.crown {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 34px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
   color: var(--white);
-  font-size: 15px;
+  font-size: 13px;
+  font-weight: 900;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.crown-1 { background: linear-gradient(180deg, #f3c13a, #c79112); }
+.crown-2 { background: linear-gradient(180deg, #b8c2cc, #7d8994); }
+.crown-3 { background: linear-gradient(180deg, #d69358, #9e5d27); }
+.quick-name {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--blue-link);
+  text-decoration: underline;
+  line-height: 1.25;
+}
+.quick-red {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.quick-desc {
+  font-size: 13.5px;
+  color: #333;
+  line-height: 1.48;
+  font-weight: 600;
+}
+.quick-arrow {
+  color: var(--orange);
+  font-size: 18px;
   font-weight: 900;
   flex-shrink: 0;
 }
-.offer-co-name { font-size: 15.5px; font-weight: 900; color: var(--navy-deep); line-height: 1.3; letter-spacing: -0.01em; }
-.offer-co-sub { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
-.offer-catch {
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--navy);
-  background: #f8fafc;
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin-bottom: 14px;
-  line-height: 1.5;
-}
-.offer-box.is-featured-card .offer-catch {
-  background: var(--green-soft);
+
+/* 4. 株NAVI式 3社徹底比較テーブル */
+.sec { padding: 24px 12px; border-bottom: 8px solid var(--bg); }
+.sec-kicker {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
   color: var(--green-dark);
+  margin-bottom: 2px;
+}
+.sec-title-center {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--orange-dark);
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+.cmp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border: 1.5px solid #c9d8cd;
+  text-align: center;
+}
+.cmp-table thead th {
+  background: #67b92c;
+  color: var(--white);
+  font-size: 13.5px;
+  font-weight: 900;
+  padding: 10px 6px;
+  border: 1px solid #5aa723;
+}
+.cmp-table tbody td {
+  padding: 12px 6px;
+  border: 1px solid #d5e0d8;
+  vertical-align: middle;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.cmp-table tbody tr.is-rank1 { background: #fffef0; }
+.cmp-co-col { width: 32%; }
+.cmp-thumb { border-radius: 4px; margin: 4px auto 5px; width: 96px; }
+.cmp-co-link {
+  display: block;
+  color: var(--blue-link);
+  text-decoration: underline;
+  font-size: 13.5px;
+  font-weight: 900;
+}
+.mark-double {
+  display: block;
+  font-size: 32px;
+  font-weight: 900;
+  color: #e60012;
+  line-height: 1.05;
+  margin-bottom: 3px;
+}
+.mark-single {
+  display: block;
+  font-size: 30px;
+  font-weight: 900;
+  color: #f38800;
+  line-height: 1.05;
+  margin-bottom: 3px;
+}
+.cmp-val { display: block; font-size: 13px; font-weight: 900; color: #222; }
+.cmp-sub { display: block; font-size: 11px; color: #666; font-weight: 600; margin-top: 2px; }
+.table-notes {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: #666;
+  line-height: 1.55;
 }
 
-/* 株NAVI式 3列スペックカード */
+/* 5. 詳細ランキングカード（株NAVI完全TTP） */
+#ranking { display: flex; flex-direction: column; gap: 26px; }
+.offer-box {
+  background: var(--white);
+  border: 2px solid #cbe0ce;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+.offer-box.is-featured-card {
+  border: 2.5px solid var(--green);
+  background: #fffff7;
+}
+.offer-green-head {
+  background: var(--green);
+  color: var(--white);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.offer-co-title {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.offer-type-pill {
+  background: #f0f9ff;
+  color: #0c4a6e;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.offer-inner { padding: 16px 12px 20px; }
+.offer-red-catch {
+  font-size: 17.5px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1.45;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.offer-banner {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* 3列ビッグ◎○スペックカード */
 .spec-3col {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin-bottom: 14px;
 }
-.spec-cell {
-  border: 1.5px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 6px;
+.spec-card {
+  background: #f6f8f6;
+  border: 1px solid #dfe6e0;
+  border-radius: 8px;
+  padding: 8px 6px 10px;
   text-align: center;
-  background: #fcfdff;
 }
-.spec-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
-.spec-val { font-size: 15px; font-weight: 900; color: var(--navy-deep); line-height: 1.25; margin-bottom: 4px; }
-.spec-val.is-em { color: var(--green-dark); }
-.spec-date { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-
-.offer-points {
-  list-style: none;
-  margin-bottom: 14px;
+.spec-head {
+  font-size: 13px;
+  font-weight: 900;
+  color: #222;
+  margin-bottom: 6px;
+}
+.spec-white {
+  background: var(--white);
+  border-radius: 6px;
+  padding: 10px 4px;
+  min-height: 92px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
 }
-.offer-points li {
-  font-size: 14px;
-  line-height: 1.55;
-  padding-left: 22px;
+.spec-text { font-size: 13px; font-weight: 800; color: #222; line-height: 1.3; }
+.spec-mini { font-size: 10.5px; color: #666; margin-top: 2px; }
+
+/* その他特徴ボックス */
+.other-feat {
+  background: var(--green-soft);
+  border: 1.5px solid #cde8c8;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 18px;
+}
+.other-feat-title {
+  text-align: center;
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #1c3d1e;
+  margin-bottom: 8px;
+}
+.other-feat-table {
+  width: 100%;
+  background: var(--white);
+  border-radius: 8px;
+  border-collapse: collapse;
+  overflow: hidden;
+}
+.other-feat-table th {
+  width: 44%;
+  text-align: right;
+  padding: 8px 10px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #222;
+}
+.other-feat-table td {
+  padding: 8px 10px;
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--green-dark);
+}
+
+/* こんな方におすすめ（オレンジ枠＋イラスト） */
+.rec-box {
   position: relative;
-  color: #1e293b;
+  border: 2.5px solid var(--orange);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 24px 12px 14px;
+  margin-top: 18px;
+  margin-bottom: 22px;
 }
-.offer-points li::before {
-  content: "✓";
+.rec-badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  border: 2.5px solid var(--orange);
+  color: var(--orange-dark);
+  font-size: 15px;
+  font-weight: 900;
+  padding: 3px 20px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.rec-flex { display: flex; align-items: center; gap: 10px; }
+.rec-avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 2px solid #ffd59e;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.rec-list { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.rec-list li {
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.42;
+  padding-left: 24px;
+  position: relative;
+}
+.rec-list li::before {
+  content: "★";
   position: absolute;
   left: 0;
   top: 0;
-  color: var(--green);
+  color: #ff9900;
+  font-size: 17px;
+}
+.rec-list li strong { color: var(--red); }
+
+/* おすすめポイント（緑枠＋赤チェック） */
+.point-box {
+  position: relative;
+  border: 2.5px solid var(--green);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 26px 14px 16px;
+  margin-top: 18px;
+  margin-bottom: 20px;
+}
+.point-badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green);
+  color: var(--white);
+  font-size: 16px;
   font-weight: 900;
+  padding: 4px 26px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
-
-.offer-meta-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 14px;
-  font-size: 13px;
-}
-.offer-meta-table th, .offer-meta-table td {
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  text-align: left;
-  line-height: 1.45;
-}
-.offer-meta-table th {
-  width: 34%;
-  background: #f8fafc;
-  color: var(--muted);
-  font-weight: 800;
-}
-
-/* 申込前30秒チェック（手順予告ボックス） */
-.precheck-box {
-  background: #f8fafc;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 12px;
-  margin-bottom: 14px;
-}
-.precheck-title {
-  font-size: 13px;
+.point-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.point-list li {
+  font-size: 16px;
   font-weight: 900;
-  color: var(--navy);
-  margin-bottom: 6px;
+  line-height: 1.5;
+  padding-left: 28px;
+  position: relative;
+  color: #222;
 }
-.precheck-list {
-  list-style: none;
-  font-size: 12.5px;
-  color: #334155;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.precheck-list strong { color: var(--navy-deep); }
-
-/* 特典アコーディオン（表面を※で汚さない） */
-.cond-details {
-  margin-bottom: 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #ffffff;
-}
-.cond-details summary {
-  padding: 9px 12px;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--navy);
-  cursor: pointer;
-  list-style: none;
-}
-.cond-details summary::-webkit-details-marker { display: none; }
-.cond-details summary::before { content: "▶ "; font-size: 10px; }
-.cond-details[open] summary::before { content: "▼ "; }
-.cond-body {
-  padding: 0 12px 10px;
+.point-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #e60012;
+  color: #fff;
   font-size: 12px;
-  color: var(--muted);
-  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.point-list li span { color: var(--red); }
+
+/* 評判・口コミセクション（株NAVI s07 完全TTP） */
+.review-sec {
+  margin-top: 20px;
+  margin-bottom: 18px;
+}
+.review-heading {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: #222;
+  margin-bottom: 12px;
+}
+.review-heading span {
+  background: linear-gradient(transparent 62%, var(--yellow-hl) 62%);
+  padding: 0 4px;
+}
+.review-card {
+  background: #ffffff;
+  border: 1.5px solid #dce5de;
+  border-radius: 12px;
+  padding: 16px 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.review-title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 900;
+  color: #222;
+  margin-bottom: 10px;
+}
+.review-total {
+  background: #f5f7f5;
+  border-radius: 999px;
+  padding: 6px 14px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+.review-total .stars { color: #ff9900; font-size: 18px; letter-spacing: 2px; margin: 0 4px; }
+.review-total .score { color: var(--orange-dark); font-size: 18px; }
+.review-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e6ece8;
+}
+.review-user { text-align: center; width: 78px; flex-shrink: 0; }
+.review-user img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  margin: 0 auto 4px;
+  object-fit: cover;
+}
+.review-user span { font-size: 11.5px; color: #555; font-weight: 700; display: block; line-height: 1.25; }
+.review-subscores { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; font-weight: 800; }
+.review-subscores .st { color: #ff9900; margin: 0 4px; }
+.review-body { font-size: 15px; color: #333; line-height: 1.72; }
+.review-more { margin-top: 10px; }
+.review-more summary {
+  list-style: none;
+  text-align: center;
+  border: 1.5px solid #b8c4bc;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #333;
+  cursor: pointer;
+  background: #fafafa;
+}
+.review-more summary::-webkit-details-marker { display: none; }
+.review-more-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #d5dfd8;
+  font-size: 14.5px;
+  color: #333;
+  line-height: 1.7;
+}
+.review-cap {
+  text-align: right;
+  font-size: 11px;
+  color: #777;
+  margin-top: 6px;
 }
 
-/* CTAボタン（48px以上厳守・注目枠のみ塗り・他は枠線） */
-.cta-btn {
+/* ビッグ立体オレンジCTAボタン（株NAVI完全TTP） */
+.cta-wrap { margin-top: 14px; text-align: center; }
+.cta-micro-pill {
+  display: inline-block;
+  background: var(--white);
+  border: 2px solid var(--orange);
+  color: var(--orange-dark);
+  font-size: 13px;
+  font-weight: 900;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: -10px;
+  position: relative;
+  z-index: 2;
+  max-width: 96%;
+  line-height: 1.35;
+}
+.cta-btn-orange {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 52px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 15px;
+  min-height: 62px;
+  padding: 16px 14px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff991a 0%, #f06d00 100%);
+  color: var(--white);
+  font-size: 18px;
   font-weight: 900;
-  text-align: center;
-  line-height: 1.3;
-  transition: transform 0.15s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  letter-spacing: 0.01em;
+  box-shadow: 0 5px 0 #b84a00, 0 8px 18px rgba(240, 109, 0, 0.35);
   position: relative;
   overflow: hidden;
+  transition: transform 0.15s;
 }
-.cta-btn:active { transform: scale(0.98); }
-.cta-btn-green {
-  background: linear-gradient(180deg, #139b70 0%, #0a6e4f 100%);
-  color: var(--white);
-  box-shadow: 0 6px 16px rgba(10, 110, 79, 0.30);
-}
-.cta-btn-outline {
-  background: var(--white);
-  color: var(--navy);
-  border: 2px solid var(--navy);
-}
+.cta-btn-orange:active { transform: translateY(2px); }
 .cta-btn-shimmer::after {
   content: "";
   position: absolute;
   top: 0;
   left: -100%;
-  width: 60%;
+  width: 55%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
-  animation: shimmer 3.2s infinite;
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,0.42), transparent);
+  animation: shimmer 3s infinite;
 }
 @keyframes shimmer {
   0% { left: -100%; }
   45% { left: 140%; }
   100% { left: 140%; }
 }
-
-/* チェックリスト・FAQ */
-.check-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.check-card {
-  background: #f8fafc;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  padding: 14px;
-}
-.check-card h3 {
-  font-size: 15px;
-  font-weight: 900;
-  color: var(--navy-deep);
-  margin-bottom: 4px;
-}
-.check-card p { font-size: 14px; color: #334155; line-height: 1.6; }
-
-.faq-list { display: flex; flex-direction: column; gap: 10px; }
-.faq-item {
-  border: 1.5px solid var(--line);
-  border-radius: 10px;
-  background: var(--white);
-  overflow: hidden;
-}
-.faq-item summary {
-  padding: 13px 14px;
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--navy-deep);
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: "＋"; color: var(--blue); font-weight: 900; flex-shrink: 0; }
-.faq-item[open] summary::after { content: "−"; }
-.faq-ans {
-  padding: 0 14px 14px;
-  font-size: 14px;
-  color: #334155;
-  line-height: 1.65;
-  border-top: 1px solid #eef2f6;
-  padding-top: 10px;
-}
-
-/* 漫画記事LPへの誘導カード */
-.story-bridge {
-  background: linear-gradient(135deg, #0f2544 0%, #1b3f72 100%);
-  color: var(--white);
-  border-radius: var(--radius-md);
-  padding: 18px 16px;
-}
-.story-bridge-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  background: #ffd43b;
-  color: #0f2544;
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-bottom: 8px;
-}
-.story-bridge h3 { font-size: 16.5px; font-weight: 900; line-height: 1.4; margin-bottom: 8px; }
-.story-bridge p { font-size: 13.5px; color: #dbe7f5; margin-bottom: 12px; line-height: 1.55; }
-.story-bridge-btn {
+.cta-btn-sub {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 12px 16px;
-  text-align: center;
-  background: var(--white);
-  color: var(--navy-deep);
-  font-size: 14.5px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff991a 0%, #f06d00 100%);
+  color: var(--white);
+  font-size: 16.5px;
   font-weight: 900;
-  border-radius: 10px;
+  box-shadow: 0 4px 0 #b84a00;
 }
 
-/* フッター */
+/* 6. 選び方ガイド（株NAVI s16完全TTP） */
+.guide-h {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--orange-dark);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.guide-h span { color: var(--green-dark); display: block; font-size: 15px; }
+.guide-img { border-radius: 10px; margin-bottom: 14px; border: 1px solid #e2e8e4; }
+.guide-p { font-size: 16.5px; line-height: 1.8; color: #222; margin-bottom: 14px; }
+.hl-red {
+  font-weight: 900;
+  color: var(--red);
+  background: linear-gradient(transparent 55%, var(--yellow-hl) 55%);
+  padding: 0 2px;
+}
+
+/* 7. 株NAVI下部 3タブ切替まとめカード */
+.folder-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 0 2px;
+}
+.folder-tab {
+  border: none;
+  background: #8cc485;
+  color: var(--white);
+  font-size: 13.5px;
+  font-weight: 900;
+  padding: 12px 6px;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.folder-tab.is-active { background: var(--green); }
+.folder-panel {
+  border: 2.5px solid var(--green);
+  border-radius: 0 0 12px 12px;
+  background: var(--yellow-bg);
+  padding: 18px 14px;
+}
+.folder-co-name {
+  text-align: center;
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--blue-link);
+  text-decoration: underline;
+  margin-bottom: 12px;
+}
+
+/* 8. 漫画記事LPへの誘導 */
+.manga-bridge {
+  background: #eaf4ff;
+  border: 2.5px solid #1271c4;
+  border-radius: 12px;
+  padding: 16px 14px;
+  text-align: center;
+}
+.manga-bridge-kicker {
+  display: inline-block;
+  background: #e60012;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.manga-bridge h3 { font-size: 17.5px; font-weight: 900; color: #0c3b8e; line-height: 1.45; margin-bottom: 12px; }
+.manga-bridge-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  background: #1271c4;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #0a4982;
+}
+
+/* 9. フッター（PR・免責は最下部にすっきり集約） */
 .site-footer {
-  background: #0f172a;
-  color: #94a3b8;
-  padding: 22px 16px 28px;
+  background: #2c3539;
+  color: #cfd8dc;
+  padding: 22px 14px 32px;
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 .footer-links {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 12px;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 14px;
 }
-.footer-links a { color: #cbd5e1; text-decoration: underline; }
+.footer-links a { color: #ffffff; text-decoration: underline; font-size: 13px; }
 
-/* 画面下部固定追従CTA（FV比較表通過後に表示） */
+/* 10. 株NAVI準拠 ビッグ追従バー（当サイト申込件数NO.1＋オレンジボタン） */
 .floating-cta {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 90;
-  background: rgba(9, 24, 45, 0.96);
-  backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(255,255,255,0.14);
-  padding: 8px 12px;
-  transform: translateY(110%);
-  transition: transform 0.28s var(--ease-out);
+  z-index: 95;
+  background: rgba(20, 24, 28, 0.94);
+  padding: 7px 10px 9px;
+  border-top: 2px solid #ffd43b;
+  transform: translateY(115%);
+  transition: transform 0.25s ease-out;
 }
 .floating-cta.is-visible { transform: translateY(0); }
-.floating-cta-inner {
+.floating-inner {
   max-width: 500px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
-.floating-cta-label {
-  flex: 1;
-  color: var(--white);
-  font-size: 11.5px;
-  font-weight: 800;
-  line-height: 1.35;
-}
-.floating-cta-label strong { color: #ffd43b; font-size: 12.5px; display: block; }
-.floating-cta-btn {
+.float-no1 {
   flex-shrink: 0;
-  min-height: 46px;
-  padding: 0 14px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #16a377 0%, #0b7453 100%);
-  color: var(--white);
-  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffe45e;
   font-weight: 900;
-  display: inline-flex;
+  line-height: 1.1;
+}
+.float-no1-box {
+  border: 1.5px solid #ffe45e;
+  font-size: 11px;
+  padding: 3px 4px;
+  text-align: center;
+}
+.float-no1-num { font-size: 24px; letter-spacing: -0.03em; }
+.float-no1-num small { display: block; font-size: 10px; color: #fff; text-align: center; }
+.float-btn-wrap { flex: 1; position: relative; padding-top: 10px; }
+.float-micro {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  color: var(--orange-dark);
+  border: 1.5px solid var(--orange);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 10px;
+  white-space: nowrap;
+  z-index: 2;
+}
+.float-btn {
+  display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 10px 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff991a 0%, #ea5f00 100%);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #a84200;
 }
