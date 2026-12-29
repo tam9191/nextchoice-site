@@ -89,7 +89,7 @@ window.SITE_CONFIG = {
       targetJob: "会社員・公務員・医師・看護師・薬剤師など（勤続2年以上目安）",
       area: "東京23区・横浜・川崎の超都心・駅近エリア中心",
       occupancy: "99.98%（2026年3月末時点・J.P.RETURNS公式LP記載実績）",
-      ctaText: "JPリターンズで無料相談を見る"
+      ctaText: "JPリターンズで無料収支相談する ▶"
     },
     glm: {
       id: "glm",

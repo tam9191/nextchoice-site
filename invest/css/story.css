@@ -1,0 +1,462 @@
+/* マンション投資ちゃん LP-2（Meta/SNS広告向け・Squad beyond風 漫画ストーリー記事LP）
+ * 記事メディアの読みやすさ × 本格7コマ漫画 × 赤字シナリオ直視 × 申込前30秒チェック
+ */
+:root {
+  --navy: #0f2544;
+  --navy-deep: #09182d;
+  --sb-blue: #1a56b8;
+  --sb-blue-soft: #eef5ff;
+  --green: #0d7a58;
+  --green-dark: #08593f;
+  --green-soft: #ebf9f3;
+  --red: #c62828;
+  --mark-yellow: #fff08a;
+  --ink: #1e293b;
+  --muted: #55657a;
+  --line: #dbe3ee;
+  --bg: #f4f6f9;
+  --white: #ffffff;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 72px;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+
+.article-shell {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--white);
+  min-height: 100vh;
+  box-shadow: 0 0 28px rgba(15, 37, 68, 0.07);
+}
+
+/* Squad beyond風 上部PRバー */
+.sb-topbar {
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #edf2f7;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.sb-brand {
+  font-weight: 800;
+  color: var(--navy);
+}
+.sb-pr-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb-pr {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  color: #64748b;
+}
+
+.article-body {
+  padding: 14px 16px 28px;
+}
+
+/* Squad beyond王道：左太青ライン見出しボックス */
+.sb-title-box {
+  background: var(--sb-blue-soft);
+  border-left: 5px solid var(--sb-blue);
+  padding: 13px 12px 13px 14px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 10px;
+}
+.sb-title {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy-deep);
+  letter-spacing: -0.02em;
+}
+.sb-title .accent {
+  color: var(--red);
+  display: inline-block;
+}
+.sb-fiction-top {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin-bottom: 14px;
+}
+
+/* 読ませる本文タイポグラフィ */
+.p {
+  font-size: 16px;
+  line-height: 1.85;
+  margin-bottom: 16px;
+  color: #1e293b;
+}
+.p-lead {
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.b { font-weight: 900; color: var(--navy-deep); }
+.red { font-weight: 900; color: var(--red); }
+.hl {
+  font-weight: 900;
+  background: linear-gradient(transparent 55%, var(--mark-yellow) 55%);
+  padding: 0 2px;
+}
+
+/* セクション小見出し（記事のテンポ切り替え） */
+.sb-h2 {
+  font-size: 18.5px;
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy-deep);
+  border-bottom: 2.5px solid var(--navy);
+  padding-bottom: 6px;
+  margin: 28px 0 14px;
+}
+
+/* 漫画コマパネル（16:9・黒枠付き合成済み画像） */
+.manga-wrap {
+  margin: 16px -4px 18px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 37, 68, 0.12);
+}
+.manga-wrap img { width: 100%; }
+.manga-cap {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  margin-top: 4px;
+  padding-right: 4px;
+}
+
+/* 図解画像枠 */
+.fig-wrap {
+  margin: 16px 0 6px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 37, 68, 0.08);
+}
+.fig-wrap img { width: 100%; }
+.fig-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+/* 健司の心の声・引用ボックス */
+.memo-box {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px 14px;
+  margin: 16px 0 18px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.memo-box-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.memo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.memo-list li {
+  padding-left: 20px;
+  position: relative;
+  font-weight: 700;
+  color: #1e293b;
+}
+.memo-list li::before {
+  content: "・";
+  position: absolute;
+  left: 4px;
+  color: var(--sb-blue);
+  font-weight: 900;
+}
+
+/* 記事内テキストリンク（悪化シナリオ直後の自然な誘導） */
+.inline-cta-link {
+  display: inline-block;
+  color: var(--sb-blue);
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 16px;
+}
+
+/* リッチCTAボックス（P091準拠：感情＆納得ピーク直後） */
+.cta-card {
+  background: linear-gradient(180deg, #f0fbf6 0%, #ffffff 100%);
+  border: 2px solid var(--green);
+  border-radius: 14px;
+  padding: 16px 14px;
+  margin: 22px 0;
+  box-shadow: 0 8px 22px rgba(13, 122, 88, 0.12);
+}
+.cta-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cta-card-badge {
+  font-size: 11.5px;
+  font-weight: 900;
+  background: var(--green);
+  color: var(--white);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.cta-card-co {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--navy);
+}
+.cta-card-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--navy-deep);
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.cta-card-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.cta-fact {
+  background: var(--white);
+  border: 1px solid #cce6dd;
+  border-radius: 8px;
+  padding: 7px 4px;
+  text-align: center;
+}
+.cta-fact span { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.cta-fact strong { display: block; font-size: 13px; color: var(--green-dark); font-weight: 900; margin-top: 2px; }
+
+/* 申込前30秒チェック（承認率・面談到達率の決定打） */
+.precheck-card {
+  background: #f8fafc;
+  border: 2px solid var(--navy);
+  border-radius: 14px;
+  padding: 16px 14px;
+  margin: 22px 0 18px;
+}
+.precheck-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 900;
+  background: var(--navy);
+  color: var(--white);
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.precheck-h {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--navy-deep);
+  margin-bottom: 10px;
+}
+.precheck-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.precheck-steps li {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.precheck-steps strong {
+  display: block;
+  font-size: 13px;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+/* 特典アコーディオン（控えめ1回・否認対策） */
+.gift-details {
+  margin-bottom: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: var(--white);
+}
+.gift-details summary {
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+}
+.gift-details summary::-webkit-details-marker { display: none; }
+.gift-details summary::before { content: "▶ "; font-size: 10px; }
+.gift-details[open] summary::before { content: "▼ "; }
+.gift-body {
+  padding: 0 12px 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* CTAボタン（48px以上厳守・最下部1箇所のみシマー） */
+.sb-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--white);
+  background: linear-gradient(180deg, #139b70 0%, #0a6e4f 100%);
+  box-shadow: 0 6px 16px rgba(10, 110, 79, 0.30);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s var(--ease-out);
+}
+.sb-btn:active { transform: scale(0.98); }
+.sb-btn-outline {
+  background: var(--white);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  box-shadow: none;
+  min-height: 48px;
+  font-size: 14.5px;
+}
+.sb-btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  animation: sbShimmer 3.2s infinite;
+}
+@keyframes sbShimmer {
+  0% { left: -100%; }
+  45% { left: 140%; }
+  100% { left: 140%; }
+}
+
+.cta-micro {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+/* ランキングLPへの回遊リンク */
+.rank-link-box {
+  margin-top: 22px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  text-align: center;
+}
+.rank-link-box p {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+/* フッター */
+.sb-footer {
+  background: #0f172a;
+  color: #94a3b8;
+  padding: 20px 16px 26px;
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+.sb-footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.sb-footer-links a { color: #cbd5e1; text-decoration: underline; }
+
+/* スリム追従CTA（悪化シナリオ通過後に表示） */
+.sb-sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: rgba(9, 24, 45, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255,255,255,0.14);
+  padding: 8px 12px;
+  transform: translateY(110%);
+  transition: transform 0.28s var(--ease-out);
+}
+.sb-sticky.is-visible { transform: translateY(0); }
+.sb-sticky-inner {
+  max-width: 484px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sb-sticky-text {
+  flex: 1;
+  color: var(--white);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.sb-sticky-text strong { color: #ffd43b; display: block; font-size: 12.5px; }
+.sb-sticky-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #16a377 0%, #0b7453 100%);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

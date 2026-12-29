@@ -316,8 +316,8 @@
       card.innerHTML = `
         <div class="rank-brand-card" style="border-color:${color};">
           <div class="rbc-head" style="background:linear-gradient(90deg,${color},${dark});">
-            <span class="rbc-rank-label">総合おすすめ第1位</span>
-            <span class="rbc-stars">★★★★★ ${aff.rating || "4.7"}</span>
+            <span class="rbc-rank-label">PR・注目候補</span>
+            <span class="rbc-stars">${aff.comparePill || "条件比較"}</span>
           </div>
           <div class="rbc-body">
             <div class="rbc-brand-row">
@@ -345,14 +345,14 @@
 
     // 並び替え後の実際の順序に合わせて各カードの順位ラベルと比較カード（1位〜3位）を100%同期
     const updatedBoxes = [...ranking.querySelectorAll(".offer-box")];
-    const rankLabels = ["★ 総合おすすめ第1位", "併用おすすめ 第2位", "比較検討 第3位", "あわせて比較 第4位"];
+    const rankLabels = ["PR・最注目", "あわせて比較 2", "あわせて比較 3", "あわせて比較 4"];
     const orderedKeys = [];
     updatedBoxes.forEach((box, idx) => {
       const cardKey = box.getAttribute("data-offer-card") || (box.querySelector("a[data-affiliate]") && box.querySelector("a[data-affiliate]").getAttribute("data-affiliate"));
       if (cardKey) orderedKeys.push(cardKey);
       const labelEl = box.querySelector(".rbc-rank-label");
       if (labelEl) {
-        labelEl.textContent = rankLabels[idx] || `おすすめ第${idx + 1}位`;
+        labelEl.textContent = rankLabels[idx] || `比較候補 ${idx + 1}`;
       }
       const ctaBtn = box.querySelector("a.cta-btn");
       if (ctaBtn) {
@@ -368,7 +368,7 @@
   function propagateVariantToInternalLinks() {
     const vKey = getActiveVariant();
     const params = getStoredParams();
-    document.querySelectorAll('a[href*="chat.html"]').forEach((a) => {
+    document.querySelectorAll('a[href*="chat.html"], a[href*="story.html"]').forEach((a) => {
       try {
         const u = new URL(a.getAttribute("href"), window.location.href);
         if (vKey) u.searchParams.set("v", vKey);
@@ -399,7 +399,9 @@
       if (!anchor.dataset.boundTracking) {
         anchor.dataset.boundTracking = "1";
         anchor.addEventListener("click", function () {
-          emitEvent("AffiliateClick", {
+          // 仮URL（ASP未承認の参考比較リンク）ではCVタグを発火させず、成果対象リンクのみAffiliateClick計測
+          const isPlaceholder = Boolean(resolved.aff && resolved.aff.isPlaceholderUrl);
+          emitEvent(isPlaceholder ? "OutboundInfoClick" : "AffiliateClick", {
             abVariant: getActiveVariant() || "default",
             affiliate: resolved.key,
             placement: placement,
