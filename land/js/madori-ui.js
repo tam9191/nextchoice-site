@@ -10,7 +10,7 @@
   var OFFER_COPY = {
     kufuIetate: {
       serviceName: 'くふうイエタテカウンター',
-      micro: '＼くふうイエタテ｜登録不要・3ステップで無料相談／',
+      micro: '＼ 完全無料・登録不要3ステップ ／',
       btn: '間取り・予算を無料相談',
       stickyArea: '愛知・静岡・岐阜・三重・大阪・群馬・栃木・埼玉・千葉・山梨対応',
       stickyBtn: 'エリアを選んで無料相談へ',
@@ -22,7 +22,7 @@
       savingsTop: 'くふうイエタテカウンター実績',
       savingsMain: '当初予算より平均<span>460万円</span>抑えた家づくり※',
       savingsNote: '※2021年9月〜2023年8月実績。事前ヒアリング時の建物予算金額より建物本体価格が下回った方の平均差額。満足度は2022/8〜2023/9利用者アンケート、提携社数は2024年8月時点。',
-      giftText: '🎁 事前WEB予約＆初回相談でAmazonギフト券5,000円分※4',
+      giftText: '🎁 事前WEB予約＆初回相談でAmazonギフト券5,000円分※',
       steps: [
         { num: 'STEP 1', title: 'お近くの店舗・相談方法を選ぶ', desc: 'ショッピングモール内など29店舗から通いやすい場所を選択。' },
         { num: 'STEP 2', title: 'ご都合のよい日時を選ぶ', desc: '土日祝もOK。家事や仕事の合間に30秒で空き枠をチェック。' },
@@ -128,12 +128,18 @@
 
     var laurelRoot = document.querySelector('[data-laurel-row]');
     if (laurelRoot && data.laurels) {
+      var laurelSvg = '<svg class="laurel-svg-bg" viewBox="0 0 120 116" fill="none" aria-hidden="true">' +
+        '<path d="M53 14l4-7 3 5 3-5 4 7H53z" fill="#6b4e3c"/>' +
+        '<path d="M20 92C8 78 6 52 14 34c4-9 10-15 17-19" stroke="#9e826c" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>' +
+        '<path d="M100 92c12-14 14-40 6-58-4-9-10-15-17-19" stroke="#9e826c" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5"/>' +
+        '</svg>';
       laurelRoot.innerHTML = data.laurels.map(function (l) {
-        return '<div class="laurel-card">' +
-          '<span class="laurel-crown">' + l.crown + '</span>' +
-          '<span class="laurel-num">' + l.num + '<small>' + l.unit + '</small></span>' +
-          '<span class="laurel-sub">' + l.sub + '</span>' +
-          '</div>';
+        return '<div class="laurel-badge">' + laurelSvg +
+          '<div class="laurel-inner">' +
+          '<span class="laurel-top">' + l.crown + '</span>' +
+          '<span class="laurel-val">' + l.num + '<small>' + l.unit + '</small></span>' +
+          '<span class="laurel-ribbon">' + l.sub + '</span>' +
+          '</div></div>';
       }).join('');
     }
 
