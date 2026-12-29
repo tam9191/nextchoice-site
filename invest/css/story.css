@@ -219,17 +219,28 @@ a { color: inherit; text-decoration: none; }
   gap: 12px;
   margin-bottom: 12px;
 }
-.voice-avatar-svg {
+.voice-badge-avatar {
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
-  border: 2.5px solid #38bdf8;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border: 3px solid #bae6fd;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 34px;
+  font-size: 20px;
+  font-weight: 900;
   flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+}
+.voice-badge-avatar.is-t {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  border-color: #99f6e4;
+}
+.voice-badge-avatar.is-c {
+  background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  border-color: #c7d2fe;
 }
 .voice-meta { flex: 1; }
 .voice-name {
@@ -259,10 +270,11 @@ a { color: inherit; text-decoration: none; }
   padding: 2px 2px;
 }
 .vs-v {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 900;
   color: #0f172a;
-  padding: 4px 2px;
+  padding: 5px 2px;
+  white-space: nowrap;
 }
 .voice-bar {
   background: #0284c7;
