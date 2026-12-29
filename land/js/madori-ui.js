@@ -1,0 +1,318 @@
+/**
+ * 図面ちゃん A案・B案 共通インタラクション＆案件完全連動UIスクリプト
+ * - 3D間取りカルーセル・事例カルーセルのスワイプ＋矢印＋ドット同期
+ * - バリアント（a〜g）に応じたオファー実績・CTA文言・対応エリアバー・都道府県遷移先の完全連動
+ * - B案（漫画LP）の4軸選択モーダル（1回のみ表示・閉じる記憶）制御
+ */
+(function () {
+  'use strict';
+
+  var OFFER_COPY = {
+    kufuIetate: {
+      serviceName: 'くふうイエタテカウンター',
+      micro: '＼くふうイエタテ｜登録不要・3ステップで無料相談／',
+      btn: '間取り・予算を無料相談',
+      stickyArea: '愛知・静岡・岐阜・三重・大阪・群馬・栃木・埼玉・千葉・山梨対応',
+      stickyBtn: 'エリアを選んで無料相談へ',
+      laurels: [
+        { crown: '相談・紹介', num: '0', unit: '円', sub: '何度でも完全無料' },
+        { crown: 'ユーザー満足度', num: '94.5', unit: '%', sub: '専属アドバイザー' },
+        { crown: '提携住宅会社', num: '330', unit: '社+', sub: '大手〜地元工務店' }
+      ],
+      savingsTop: 'くふうイエタテカウンター実績',
+      savingsMain: '当初予算より平均<span>460万円</span>抑えた家づくり※',
+      savingsNote: '※2021年9月〜2023年8月実績。事前ヒアリング時の建物予算金額より建物本体価格が下回った方の平均差額。満足度は2022/8〜2023/9利用者アンケート、提携社数は2024年8月時点。',
+      giftText: '🎁 今なら事前予約＆初回相談でAmazonギフト券5,000円分（※下記条件あり）',
+      steps: [
+        { num: 'STEP 1', title: 'お近くの店舗・相談方法を選ぶ', desc: 'ショッピングモール内など29店舗から通いやすい場所を選択。' },
+        { num: 'STEP 2', title: 'ご都合のよい日時を選ぶ', desc: '土日祝もOK。家事や仕事の合間に30秒で空き枠をチェック。' },
+        { num: 'STEP 3', title: 'お名前など3項目を入力して完了', desc: '会員登録不要。当日は予算整理・間取りの相談・優良工務店比較がすべて0円。' }
+      ],
+      isRegional10: true
+    },
+    townlifeHouse: {
+      serviceName: 'タウンライフ家づくり',
+      micro: '＼タウンライフ家づくり｜スマホ3分で複数社一括比較／',
+      btn: '無料で間取りプランをもらう',
+      stickyArea: '全国47都道府県対応｜大手ハウスメーカー〜優良工務店1,100社以上',
+      stickyBtn: '3分で間取りプランをもらう',
+      laurels: [
+        { crown: 'サイト運用歴', num: '14', unit: '年', sub: 'タウンライフ実績' },
+        { crown: '累計利用者数', num: '67', unit: '万人', sub: 'シリーズ累計' },
+        { crown: '提携住宅会社', num: '1,100', unit: '社+', sub: '全国エリア対応' }
+      ],
+      savingsTop: '複数社の間取り・資金計画を一括比較',
+      savingsMain: '同じ条件でも総額に<span>数百万円</span>の差が出ることも',
+      savingsNote: '※金額差・プラン内容は希望条件や建築エリアにより異なります。',
+      giftText: '🏠 自宅にいながら「オリジナル間取り図・資金計画書・土地提案」の3点セットが0円',
+      steps: [
+        { num: 'STEP 1', title: '希望の階数・間取り目安を選ぶ', desc: '平屋・2階建てや3LDK・4LDKなど、理想の暮らしをタップ。' },
+        { num: 'STEP 2', title: '建築予定エリアと予算を入力', desc: '土地が未定・建築時期が1年以上先でもそのまま依頼できます。' },
+        { num: 'STEP 3', title: '気になる住宅会社を選んで完了', desc: '自分で選んだ会社からだけ、間取りプランと資金計画書が無料で届きます。' }
+      ],
+      isRegional10: false
+    },
+    lifullSumai: {
+      serviceName: 'LIFULL HOME\'S 住まいの窓口',
+      micro: '＼LIFULL HOME\'S 住まいの窓口｜何度でも完全無料／',
+      btn: '無料で住まい相談を予約',
+      stickyArea: '全国オンライン・店舗対応｜中立アドバイザーが予算＆会社選びをサポート',
+      stickyBtn: '住まいの窓口で無料相談',
+      laurels: [
+        { crown: '相談料・紹介料', num: '0', unit: '円', sub: '何度でも完全無料' },
+        { crown: 'ご利用満足度', num: '99.1', unit: '%', sub: '中立サポート実績' },
+        { crown: '相談方法', num: '全国', unit: '対応', sub: '店舗・オンライン' }
+      ],
+      savingsTop: 'LIFULL HOME\'S 住まいの窓口',
+      savingsMain: '予算整理から<span>優良工務店・大手比較</span>まで0円',
+      savingsNote: '※営業は一切なし。条件に合う会社のみご紹介し、お断り代行も無料です。',
+      giftText: '✨ 注文住宅・規格住宅・建売の違いから中立プロが無料で整理します',
+      steps: [
+        { num: 'STEP 1', title: 'オンラインまたは近くの店舗を選ぶ', desc: '自宅からビデオ通話でも、最寄り店舗でもお好きな方を選択。' },
+        { num: 'STEP 2', title: '希望の日時を選ぶ', desc: '土日・平日いつでもOK。事前準備は一切不要です。' },
+        { num: 'STEP 3', title: '簡単入力で予約完了', desc: '予算・間取り・住宅会社選びまで中立プロが無料で伴走します。' }
+      ],
+      isRegional10: false
+    },
+    home4uHouse: {
+      serviceName: 'HOME4U 家づくりのとびら',
+      micro: '＼NTTデータグループ運営｜オンライン無料相談＆プラン比較／',
+      btn: '無料でプラン作成を依頼',
+      stickyArea: '全国47都道府県対応｜NTTデータグループ運営で個人情報も安心',
+      stickyBtn: 'HOME4Uで無料プラン比較',
+      laurels: [
+        { crown: '運営母体', num: 'NTT', unit: '系', sub: 'NTTデータ・ウィズ' },
+        { crown: '相談・依頼', num: '0', unit: '円', sub: '完全オンラインOK' },
+        { crown: '同時比較', num: '最大5', unit: '社', sub: '厳選優良メーカー' }
+      ],
+      savingsTop: 'NTTデータグループ運営の安心比較',
+      savingsMain: '専門アドバイザー相談＋<span>複数社プラン比較</span>が0円',
+      savingsNote: '※ハウスメーカー出身の専門アドバイザーが中立目線でサポートします。',
+      giftText: '🎁 オンライン完結＆お断り代行つきで忙しい共働き世帯にも人気',
+      steps: [
+        { num: 'STEP 1', title: '希望の条件・予算をスマホ入力', desc: '約1〜3分で完了。土地探しからの相談もOK。' },
+        { num: 'STEP 2', title: '中立アドバイザーが要望を整理', desc: '予算内で叶うハウスメーカー・工務店を厳選提案。' },
+        { num: 'STEP 3', title: '複数社の間取り・見積もりを比較', desc: '日程調整やお断り代行もお任せできて安心です。' }
+      ],
+      isRegional10: false
+    }
+  };
+
+  function getResolvedHouseOfferKey() {
+    if (window.LaneCTracking && typeof window.LaneCTracking.saveTrackingParams === 'function') {
+      var params = window.LaneCTracking.saveTrackingParams();
+      var res = window.LaneCTracking.resolveAffiliateItem('townlifeHouse', params, 'top_cta');
+      if (res && res.key && OFFER_COPY[res.key]) return res.key;
+    }
+    // デフォルト（バリアント未指定の親ページでも、即時承認済みのくふうイエタテを優先）
+    return 'kufuIetate';
+  }
+
+  function applyOfferCopy() {
+    var key = getResolvedHouseOfferKey();
+    var data = OFFER_COPY[key] || OFFER_COPY.kufuIetate;
+    var activeV = '';
+    if (window.LaneCTracking) {
+      var params = window.LaneCTracking.saveTrackingParams();
+      activeV = window.LaneCTracking.getActiveVariant(params) || (key === 'kufuIetate' ? 'a' : '');
+    }
+
+    document.querySelectorAll('[data-offer-micro]').forEach(function (el) { el.textContent = data.micro; });
+    document.querySelectorAll('[data-offer-btn]').forEach(function (el) { el.textContent = data.btn; });
+    document.querySelectorAll('[data-sticky-area]').forEach(function (el) { el.textContent = data.stickyArea; });
+    document.querySelectorAll('[data-sticky-btn]').forEach(function (el) { el.textContent = data.stickyBtn; });
+    document.querySelectorAll('[data-savings-top]').forEach(function (el) { el.textContent = data.savingsTop; });
+    document.querySelectorAll('[data-savings-main]').forEach(function (el) { el.innerHTML = data.savingsMain; });
+    document.querySelectorAll('[data-savings-note]').forEach(function (el) { el.textContent = data.savingsNote; });
+    document.querySelectorAll('[data-gift-text]').forEach(function (el) { el.textContent = data.giftText; });
+
+    var laurelRoot = document.querySelector('[data-laurel-row]');
+    if (laurelRoot && data.laurels) {
+      laurelRoot.innerHTML = data.laurels.map(function (l) {
+        return '<div class="laurel-card">' +
+          '<span class="laurel-crown">' + l.crown + '</span>' +
+          '<span class="laurel-num">' + l.num + '<small>' + l.unit + '</small></span>' +
+          '<span class="laurel-sub">' + l.sub + '</span>' +
+          '</div>';
+      }).join('');
+    }
+
+    var stepRoot = document.querySelector('[data-steps-list]');
+    if (stepRoot && data.steps) {
+      stepRoot.innerHTML = data.steps.map(function (s) {
+        return '<li><span class="step-num">' + s.num + '</span>' +
+          '<div class="step-txt"><strong>' + s.title + '</strong><span>' + s.desc + '</span></div></li>';
+      }).join('');
+    }
+
+    // 親ページのデフォルトリンクも即時承認済みくふうイエタテ（または選択バリアント）に確実連動
+    // /land/madori/a/ 等では build_variant_paths.mjs が href を ../../madori-check.html へ自動書き換えするため元のパス部分を保持する
+    document.querySelectorAll('a[data-bridge-pref]').forEach(function (a) {
+      var pref = a.getAttribute('data-bridge-pref');
+      var isOther = a.getAttribute('data-bridge-other') === '1';
+      var origHref = (a.getAttribute('href') || './madori-check.html').split('?')[0];
+      var qs = new URLSearchParams();
+      qs.set('pref', pref);
+      if (activeV) qs.set('v', activeV);
+      if (isOther && data.isRegional10) {
+        qs.set('route', 'townlifeHouse');
+      } else {
+        qs.set('route', key);
+      }
+      a.setAttribute('href', origHref + '?' + qs.toString());
+    });
+  }
+
+  function initCarousels() {
+    document.querySelectorAll('[data-carousel]').forEach(function (wrap) {
+      var track = wrap.querySelector('.carousel-track');
+      var cards = wrap.querySelectorAll('.carousel-track > *');
+      var dotsWrap = wrap.querySelector('.c-dots');
+      var prevBtn = wrap.querySelector('[data-c-prev]');
+      var nextBtn = wrap.querySelector('[data-c-next]');
+      if (!track || !cards.length) return;
+
+      var idx = 0;
+      if (dotsWrap) {
+        dotsWrap.innerHTML = '';
+        for (var i = 0; i < cards.length; i++) {
+          var d = document.createElement('span');
+          d.className = 'c-dot' + (i === 0 ? ' is-active' : '');
+          dotsWrap.appendChild(d);
+        }
+      }
+      var dots = dotsWrap ? dotsWrap.querySelectorAll('.c-dot') : [];
+
+      function updateDots(newIdx) {
+        idx = Math.max(0, Math.min(cards.length - 1, newIdx));
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('is-active', i === idx);
+        });
+      }
+
+      function scrollToIndex(targetIdx) {
+        var clamped = Math.max(0, Math.min(cards.length - 1, targetIdx));
+        var card = cards[clamped];
+        if (!card) return;
+        track.scrollTo({ left: card.offsetLeft - 12, behavior: 'smooth' });
+        updateDots(clamped);
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', function () { scrollToIndex(idx - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { scrollToIndex(idx + 1); });
+
+      var timer = null;
+      track.addEventListener('scroll', function () {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          var center = track.scrollLeft + track.clientWidth / 2;
+          var best = 0;
+          var bestDist = Infinity;
+          cards.forEach(function (c, i) {
+            var cMid = c.offsetLeft + c.offsetWidth / 2;
+            var dist = Math.abs(cMid - center);
+            if (dist < bestDist) { bestDist = dist; best = i; }
+          });
+          updateDots(best);
+        }, 60);
+      }, { passive: true });
+    });
+  }
+
+  var pickedAxis = '';
+  var jumpedToArea = false;
+
+  function syncAxisToBridgeLinks(axisLabel) {
+    pickedAxis = axisLabel || '';
+    document.querySelectorAll('a[data-bridge-pref]').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var parts = href.split('?');
+      var qs = new URLSearchParams(parts[1] || '');
+      if (pickedAxis) qs.set('axis', pickedAxis);
+      a.setAttribute('href', parts[0] + '?' + qs.toString());
+    });
+  }
+
+  function initStickyHideOnArea() {
+    var sticky = document.getElementById('stickyCtaBar');
+    var area = document.getElementById('area-select');
+    if (!sticky || !area || typeof IntersectionObserver === 'undefined') return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (ent) {
+        sticky.style.display = ent.isIntersecting ? 'none' : '';
+      });
+    }, { threshold: 0.12 });
+    io.observe(area);
+  }
+
+  function initAxisModal() {
+    var modal = document.getElementById('axisChoiceModal');
+    if (!modal) return;
+    var STORAGE_KEY = 'zumen_b_axis_modal_closed_v1';
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY) === '1') return;
+    } catch (e) {}
+
+    document.querySelectorAll('[data-jump-area="1"]').forEach(function (el) {
+      el.addEventListener('click', function () { jumpedToArea = true; });
+    });
+
+    var shown = false;
+    function showModal() {
+      if (shown || jumpedToArea) return;
+      var area = document.getElementById('area-select');
+      if (area) {
+        var r = area.getBoundingClientRect();
+        if (r.top < window.innerHeight) return;
+      }
+      shown = true;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+    }
+
+    modal.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+      btn.addEventListener('click', closeModal);
+    });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    modal.querySelectorAll('[data-axis-pick]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var label = card.getAttribute('data-axis-pick') || '';
+        syncAxisToBridgeLinks(label);
+        var note = document.getElementById('selectedAxisBanner');
+        if (note && label) {
+          note.textContent = '選択中：「' + label + '」でエリア別の無料相談へ進めます';
+          note.hidden = false;
+        }
+        closeModal();
+        jumpedToArea = true;
+        var areaSec = document.getElementById('area-select');
+        if (areaSec) areaSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // 漫画読了中盤（25%〜55%かつエリア選択が画面外）のときだけ1回表示（申込直前を絶対に塞がない）
+    window.addEventListener('scroll', function onScroll() {
+      if (shown || jumpedToArea) return;
+      var scrollH = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = scrollH > 600 ? (window.scrollY / scrollH) : 0;
+      if (ratio >= 0.25 && ratio <= 0.58) {
+        showModal();
+        window.removeEventListener('scroll', onScroll);
+      }
+    }, { passive: true });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyOfferCopy();
+    initCarousels();
+    initStickyHideOnArea();
+    initAxisModal();
+  });
+})();

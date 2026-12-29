@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>図面ちゃん｜エリア限定・無料間取り＆予算チェック</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23df6a26'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-weight='bold' fill='%23ffffff'%3E図%3C/text%3E%3C/svg%3E">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: linear-gradient(180deg, #f3ede2 0%, #e5dac9 100%);
+      color: #3a2b22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+    }
+    .bridge-wrap {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 18px 42px rgba(58, 43, 34, 0.16);
+      overflow: hidden;
+      border: 2px solid #e7d9c7;
+    }
+    .bridge-top {
+      background: #2f855a;
+      color: #fff;
+      text-align: center;
+      padding: 14px 16px;
+    }
+    .bridge-limited {
+      display: inline-block;
+      background: #ffe86e;
+      color: #5e3800;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .bridge-pref-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.4;
+    }
+    .bridge-pref-title span {
+      color: #ffe86e;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .bridge-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 8px 8px 0;
+      background: #faf7f2;
+    }
+    .bridge-photos img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .bridge-body {
+      padding: 18px 18px 22px;
+      text-align: center;
+    }
+    .q-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #faf7f2;
+      border: 1.5px solid #e6ddd0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+    .q-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #df6a26;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(223, 106, 38, 0.28);
+    }
+    .q-text {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .q-text small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7c6b60;
+      margin-top: 4px;
+    }
+    .ans-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: none;
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: transform 0.12s ease;
+    }
+    .ans-btn:active { transform: translateY(2px); }
+    .ans-yes {
+      background: linear-gradient(180deg, #329463 0%, #22734a 100%);
+      box-shadow: 0 5px 0 #175234;
+    }
+    .ans-no {
+      background: linear-gradient(180deg, #ee7c35 0%, #d85d19 100%);
+      box-shadow: 0 5px 0 #a3430c;
+      margin-bottom: 6px;
+    }
+    .bridge-foot {
+      font-size: 11.5px;
+      color: #7c6b60;
+      margin-top: 12px;
+      line-height: 1.55;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: #6b584c;
+    }
+  </style>
+</head>
+<body>
+  <main class="bridge-wrap">
+    <div class="bridge-top">
+      <div class="bridge-limited">お住まいのエリア｜無料相談チェック</div>
+      <h1 class="bridge-pref-title" id="bridgeTitle"><span>ご指定エリア</span>で理想の家を建てたい方へ</h1>
+    </div>
+
+    <div class="bridge-photos">
+      <img src="./img/madori_v2/a_09_case_laundry.jpg" alt="家事ラク動線イメージ">
+      <img src="./img/madori_v2/a_10_case_living.jpg" alt="明るいLDKイメージ">
+      <img src="./img/madori_v2/a_11_case_hiraya.jpg" alt="モダン平屋イメージ">
+    </div>
+
+    <div class="bridge-body">
+      <div id="axisBadge" style="display:none;background:#fff4e5;border:1.5px solid #ef8a3c;color:#9e3d06;font-size:12.5px;font-weight:900;padding:6px 10px;border-radius:10px;margin-bottom:12px;"></div>
+      <div class="q-row">
+        <div class="q-avatar">図</div>
+        <p class="q-text" id="bridgeQuestion">
+          展示場へ行く前に、予算と間取りを無料で相談してみませんか？
+          <small id="bridgeSubNote">※登録不要・完全無料・お断り代行あり</small>
+        </p>
+      </div>
+
+      <a class="ans-btn ans-yes" id="btnYes" href="https://px.a8.net/svt/ejp?a8mat=4BJ2A1+B9G9AA+5NVG+5YRHE">
+        はい、無料で相談予約へ進む ›
+      </a>
+
+      <div class="bridge-foot" id="bridgeFoot">
+        【PR】くふうイエタテカウンター公式ページへ移動します。<br>
+        相談料・紹介料・お断り代行はすべて0円です。
+      </div>
+    </div>
+  </main>
+
+  <a class="back-link" id="backLink" href="./madori.html">← 前のページに戻る</a>
+
+  <script src="./config/affiliates.js?v=20261230a"></script>
+  <script src="./js/tracking.js?v=20261230a"></script>
+  <script>
+    (function () {
+      var PREF_MAP = {
+        aichi: { name: '愛知県', stores: '愛知県内9店舗（名古屋・岡崎・豊田・知立・一宮・瀬戸・春日井・小牧・豊橋）' },
+        shizuoka: { name: '静岡県', stores: '静岡県内8店舗（静岡・浜松・清水・富士・磐田・三島周辺）' },
+        gifu: { name: '岐阜県', stores: '岐阜県内2店舗（岐阜・大垣）' },
+        mie: { name: '三重県', stores: '三重県内店舗（四日市）' },
+        gunma: { name: '群馬県', stores: '群馬県内3店舗（前橋・高崎・伊勢崎）' },
+        tochigi: { name: '栃木県', stores: '栃木県内店舗（宇都宮）' },
+        saitama: { name: '埼玉県', stores: '埼玉県内店舗（熊谷ほか）' },
+        chiba: { name: '千葉県', stores: '千葉県内店舗（柏ほか）' },
+        yamanashi: { name: '山梨県', stores: '山梨県内店舗（甲斐ほか）' },
+        osaka: { name: '大阪府', stores: '大阪府内2店舗（八尾・松原）' },
+        hokkaido: { name: '北海道', stores: '全国対応・オンライン完結' },
+        tohoku: { name: '東北エリア', stores: '全国対応・オンライン完結' },
+        kanto: { name: '関東エリア', stores: '全国対応・オンライン完結' },
+        hokuriku: { name: '北陸・信越エリア', stores: '全国対応・オンライン完結' },
+        chubu: { name: '中部エリア', stores: '全国対応・オンライン完結' },
+        kinki: { name: '近畿エリア', stores: '全国対応・オンライン完結' },
+        chugoku: { name: '中国エリア', stores: '全国対応・オンライン完結' },
+        shikoku: { name: '四国エリア', stores: '全国対応・オンライン完結' },
+        kyushu: { name: '九州・沖縄エリア', stores: '全国対応・オンライン完結' },
+        other: { name: 'ご希望エリア', stores: '全国47都道府県対応' }
+      };
+
+      var qs = new URLSearchParams(window.location.search);
+      var prefKey = (qs.get('pref') || 'other').toLowerCase();
+      var routeKey = qs.get('route') || '';
+      var axisVal = qs.get('axis') || '';
+      var pref = PREF_MAP[prefKey] || PREF_MAP.other;
+
+      if (axisVal) {
+        var ab = document.getElementById('axisBadge');
+        if (ab) {
+          ab.textContent = 'ご希望の重視ポイント：' + axisVal;
+          ab.style.display = 'block';
+        }
+      }
+
+      var backLink = document.getElementById('backLink');
+      if (backLink && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
+        backLink.setAttribute('href', document.referrer);
+      }
+
+      var REGIONAL_10 = ['aichi', 'shizuoka', 'gifu', 'mie', 'gunma', 'tochigi', 'saitama', 'chiba', 'yamanashi', 'osaka'];
+      var isInRegional10 = REGIONAL_10.indexOf(prefKey) !== -1;
+
+      var affKey = routeKey || (isInRegional10 ? 'kufuIetate' : 'townlifeHouse');
+      if (affKey === 'kufuIetate' && !isInRegional10) {
+        affKey = 'townlifeHouse';
+      }
+
+      document.getElementById('bridgeTitle').innerHTML = '<span>' + pref.name + '</span>で理想の家を建てたい方へ';
+
+      var qEl = document.getElementById('bridgeQuestion');
+      var footEl = document.getElementById('bridgeFoot');
+      var btnYes = document.getElementById('btnYes');
+      var isOutOfAreaFallback = false;
+
+      if (affKey === 'kufuIetate') {
+        qEl.innerHTML = pref.name + 'で展示場へ行く前に、予算と間取りを無料で相談してみませんか？<small>対応：' + pref.stores + ' ／ 登録不要・3ステップ予約</small>';
+        btnYes.textContent = 'はい、3ステップ無料予約へ進む ›';
+        footEl.innerHTML = '【PR】くふうイエタテカウンター公式ページへ移動します。<br>相談料・紹介料・お断り代行はすべて0円です。事前WEB予約＆初回対面相談等の公式所定条件を満たすとAmazonギフト券5,000円特典あり（詳細は遷移先をご確認ください）。';
+      } else if (affKey === 'lifullSumai') {
+        qEl.innerHTML = pref.name + 'で展示場へ行く前に、住まいの窓口で予算整理と住宅会社比較を無料で試してみませんか？<small>※全国オンライン・店舗対応 ／ 何度でも完全無料</small>';
+        btnYes.textContent = 'はい、無料で相談予約へ進む ›';
+        footEl.innerHTML = '【PR】LIFULL HOME\'S 住まいの窓口 公式ページへ移動します。';
+      } else if (affKey === 'home4uHouse') {
+        qEl.innerHTML = pref.name + 'で自宅にいながら、NTTデータグループ運営の無料相談＆複数社プラン比較を試してみませんか？<small>※全国対応・オンライン完結・完全無料</small>';
+        btnYes.textContent = 'はい、無料でプラン比較へ進む ›';
+        footEl.innerHTML = '【PR】HOME4U 家づくりのとびら 公式ページへ移動します。';
+      } else {
+        isOutOfAreaFallback = !isInRegional10;
+        qEl.innerHTML = pref.name + 'で展示場へ行く前に、スマホ3分で複数社の間取り図・資金計画書を無料比較してみませんか？<small>※全国47都道府県対応・完全無料・自宅で完結</small>';
+        btnYes.textContent = 'はい、3分で間取り請求へ進む ›';
+        footEl.innerHTML = '【PR】タウンライフ家づくり公式ページへ移動します。<br>自分で選んだ住宅会社からのみ無料でプランが届きます。';
+      }
+
+      var slot = isOutOfAreaFallback ? 'sub_bridge_yes' : 'bridge_yes';
+      if (btnYes) {
+        if (window.LaneCTracking) {
+          var params = window.LaneCTracking.saveTrackingParams();
+          var url = window.LaneCTracking.buildAffiliateUrl(affKey, slot, params, btnYes.getAttribute('href'));
+          btnYes.setAttribute('href', url);
+        }
+        btnYes.addEventListener('click', function () {
+          try {
+            if (typeof window.fbq === 'function') window.fbq('trackCustom', 'AffiliateClick', { aff_key: affKey, slot: slot, pref: prefKey });
+            if (typeof window.gtag === 'function') window.gtag('event', 'affiliate_click', { aff_key: affKey, slot: slot, pref: prefKey });
+          } catch (e) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

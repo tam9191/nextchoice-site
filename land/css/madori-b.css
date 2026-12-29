@@ -1,0 +1,535 @@
+/* ==========================================================================
+   図面ちゃん 案B（16画面商業級縦読み漫画 × 2026最新金利・控除突破 × 地域地図型）専用CSS
+   手本TTP：ローコストStyle こまちの賢い家づくり（44件・法人100件超）× 知識ゼロからの家づくり（45件）
+   ========================================================================== */
+
+:root {
+  --bg-outer: #ebe4d9;
+  --bg-page: #ffffff;
+  --bg-soft: #fcf8f2;
+  --ink-main: #2d221c;
+  --ink-sub: #5f4e44;
+  --ink-muted: #88776c;
+  --orange-hi: #f26c1d;
+  --orange-dark: #c94e08;
+  --gold-hi: #fff099;
+  --green-ok: #268452;
+  --green-soft: #e9f7ef;
+  --line-soft: #e8dfd4;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.zumen-b {
+  margin: 0;
+  padding: 0 0 88px;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  color: var(--ink-main);
+  background: var(--bg-outer);
+  line-height: 1.72;
+  font-size: 17px;
+}
+
+.manga-shell {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg-page);
+  box-shadow: 0 0 36px rgba(40, 28, 20, 0.14);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+/* 極薄PRバー（こまち準拠：漫画1コマ目を即視界に入れるため最小高さ） */
+.pr-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px;
+  background: #faf6ee;
+  border-bottom: 1px solid #eadfd0;
+  font-size: 11.5px;
+  color: var(--ink-sub);
+  font-weight: 700;
+}
+.pr-strip a {
+  text-decoration: none;
+  font-weight: 800;
+  color: var(--ink-main);
+}
+
+/* 冒頭スリム帯バナー */
+.hero-banner-wrap {
+  background: #faf6ee;
+  border-bottom: 2px solid #e6d7c4;
+}
+.hero-banner-wrap img {
+  width: 100%;
+}
+
+/* 漫画ストリップ（余白極小・全幅没入縦読み） */
+.manga-strip {
+  background: #ffffff;
+  padding: 6px 6px 0;
+}
+.manga-page {
+  width: 100%;
+  margin: 0 auto 10px;
+  border-radius: 4px;
+  display: block;
+}
+.manga-mid-cta {
+  padding: 12px 14px 18px;
+  text-align: center;
+  background: linear-gradient(180deg, #fffaf2 0%, #ffffff 100%);
+}
+.manga-note {
+  margin: 0;
+  padding: 8px 14px 14px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  background: #fcfaf6;
+  border-top: 1px solid #efe7dc;
+  border-bottom: 1px solid #efe7dc;
+}
+
+/* 立体オレンジCTA（こまち終盤ボタン完全TTP） */
+.b-cta-micro {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--orange-dark);
+  margin-bottom: 8px;
+}
+.b-cta-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff9933 0%, #eb6012 100%);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 0 #b34204, 0 12px 24px rgba(235, 96, 18, 0.32);
+  border: 2.5px solid #fff5db;
+  overflow: hidden;
+  transition: transform 0.14s ease;
+}
+.b-cta-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #b34204;
+}
+.b-cta-sub {
+  font-size: 12.5px;
+  font-weight: 900;
+  background: #fff3b0;
+  color: #8f3400;
+  padding: 2px 12px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+.b-cta-main {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+/* 終盤エディトリアル納得ゾーン */
+.closing-sec {
+  padding: 24px 16px;
+  background: #ffffff;
+}
+.closing-sec-cream {
+  padding: 24px 16px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.hl-y {
+  background: linear-gradient(transparent 55%, var(--gold-hi) 55%);
+  padding: 0 3px;
+}
+.voice-card {
+  background: #fff;
+  border: 1.5px solid #e7d9c6;
+  border-radius: 16px;
+  padding: 14px 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(45, 34, 28, 0.06);
+}
+.voice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.voice-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--orange-dark);
+  margin: 0;
+}
+.voice-who {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: #f5efe6;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.voice-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-main);
+}
+
+/* 最後の二者択一（こまち・知識ゼロ共通の鉄板クロージング） */
+.last-choice {
+  background: #fff8ee;
+  border: 2px solid #f0c28c;
+  border-radius: 18px;
+  padding: 18px 16px;
+  margin-bottom: 18px;
+}
+.last-choice-badge {
+  display: inline-block;
+  background: #df6a26;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.last-choice p {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.68;
+}
+.last-choice p:last-child { margin-bottom: 0; }
+
+/* 選択済み軸フィードバック帯 */
+.axis-selected-banner {
+  background: var(--green-soft);
+  border: 1.5px solid var(--green-ok);
+  color: #165934;
+  font-size: 13.5px;
+  font-weight: 900;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+/* エリアタップ＆日本地図9地域カード（こまち＋マイホームズ完全融合） */
+.map-box {
+  background: #fff;
+  border: 2.5px solid var(--orange-hi);
+  border-radius: 20px;
+  padding: 18px 14px;
+  box-shadow: 0 8px 24px rgba(45, 34, 28, 0.08);
+}
+.map-title {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 900;
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+.map-sub {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-sub);
+  margin: 0 0 14px;
+  font-weight: 700;
+}
+.region-label {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--ink-main);
+  padding-left: 8px;
+  border-left: 4px solid var(--orange-hi);
+  margin: 12px 0 8px;
+}
+.pref-grid-b {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.pref-btn-b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ff8b30 0%, #e15c10 100%);
+  color: #fff;
+  text-decoration: none;
+  font-size: 15.5px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #a84005;
+}
+.pref-btn-b small { font-size: 11px; opacity: 0.92; }
+
+.japan-9-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-top: 8px;
+}
+.jp-chip {
+  display: block;
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: 10px;
+  background: #f2f8f4;
+  border: 1.5px solid #359460;
+  color: #195e37;
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+/* 3ステップ＆特典 */
+.steps-b {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.steps-b li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+.step-num {
+  background: var(--green-ok);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.step-txt strong { display: block; font-size: 15px; margin-bottom: 2px; }
+.step-txt span { display: block; font-size: 13px; color: var(--ink-sub); line-height: 1.5; }
+.gift-b {
+  margin-top: 12px;
+  background: #fff8e1;
+  border: 2px dashed #e69d1e;
+  border-radius: 12px;
+  padding: 11px 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: #8c4b00;
+}
+
+/* 4軸選択ポップアップモーダル（知識ゼロからの家づくり45件稼働のキラー仕掛け完全TTP） */
+.axis-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 14, 10, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 200;
+}
+.axis-modal-backdrop.is-open {
+  display: flex;
+}
+.axis-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36);
+}
+.axis-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgba(35, 25, 20, 0.72);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  z-index: 5;
+  line-height: 1;
+}
+.axis-modal-hero {
+  position: relative;
+  padding: 16px 14px 12px;
+  background: linear-gradient(135deg, #fff6eb 0%, #ffe6cc 100%);
+  border-bottom: 1px solid #f0d7be;
+}
+.axis-pill {
+  display: inline-block;
+  background: #ef6716;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.axis-modal-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: var(--ink-main);
+}
+.axis-modal-title span { color: #e1550b; }
+.axis-modal-sub {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-sub);
+}
+.axis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+.axis-item {
+  border: 1.5px solid #ebd9c6;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+  padding: 0;
+  transition: transform 0.12s ease;
+}
+.axis-item:active { transform: scale(0.97); }
+.axis-item-tag {
+  background: #ef6716;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 4px 6px;
+}
+.axis-item img {
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+}
+.axis-item-val {
+  padding: 6px 4px 7px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #c74704;
+}
+.axis-modal-cta {
+  padding: 0 12px 14px;
+}
+.axis-modal-btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff8b30 0%, #e15c10 100%);
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #a84005;
+}
+
+/* FAQ・フッター・追従バー */
+.faq-b details {
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin-bottom: 9px;
+}
+.faq-b summary {
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-b details p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-sub);
+  line-height: 1.65;
+}
+.lp-footer-b {
+  padding: 20px 16px 28px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: #faf6ee;
+  border-top: 1px solid var(--line-soft);
+}
+.lp-footer-b a { color: var(--ink-sub); margin: 0 8px; }
+
+.sticky-cta-b {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1.5px solid #e5d8c8;
+  box-shadow: 0 -6px 20px rgba(45, 34, 28, 0.14);
+  padding: 7px 14px calc(9px + env(safe-area-inset-bottom));
+  z-index: 90;
+}
+.sticky-area-b {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--orange-dark);
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-btn-b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff8b30 0%, #e15c10 100%);
+  color: #fff;
+  text-decoration: none;
+  font-size: 16.5px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #a84005;
+}
