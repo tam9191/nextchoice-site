@@ -214,7 +214,7 @@
 
     // 案A：スマホ入力画面プレビューを、現在の飛び先案件（ニッカホーム Re:est / 外装工事ヒカーク）の実画面へ自動連動
     var phoneMap = {
-      a8_nikka_reest: { file: 'v9_a_phone_nikka.jpg', alt: 'スマホで最短60秒！ニッカホーム Re:estのかんたん入力画面' },
+      a8_nikka_reest: { file: 'v10_a_phone_nikka.jpg', alt: 'スマホで最短60秒！ニッカホーム Re:estのかんたん入力画面' },
       a8_gaisou_hikaku: { file: 'v9_a_phone_hikaku.jpg', alt: 'スマホで最短60秒！外装工事ヒカークのかんたん入力画面' }
     };
     var imgPrefix = getImgPrefix();
