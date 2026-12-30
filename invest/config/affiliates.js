@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
     return {
       metaPixelId: isProd ? "1214341731118434" : "",
       googleAdsId: isProd ? "AW-18661302554" : "",
-      googleAdsConversionLabel: isProd ? "LyKICL-YydYdEJrCs8JF" : "",
+      googleAdsConversionLabel: isProd ? "xlLlCM-FotgdEJrCs8JF" : "",
       yahooAdsId: "",
       yahooConversionLabel: "",
       lineTagId: "",

@@ -19,7 +19,7 @@ window.LANE_B_CONFIG = {
     return {
       metaPixelId: isProd ? '1214341731118434' : '',
       googleAdsId: isProd ? 'AW-18661302554' : '',
-      googleConvLabel: isProd ? 'LyKICL-YydYdEJrCs8JF' : '',
+      googleConvLabel: isProd ? 'MtcmCK2kndgdEJrCs8JF' : '',
       yahooAccountId: '',    // 例: '1000XXXXXX'
       lineTagId: ''          // 例: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
     };
