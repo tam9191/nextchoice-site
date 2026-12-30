@@ -105,6 +105,11 @@
     return affiliateKey;
   }
 
+  function isApprovedAffiliate(aff) {
+    if (!aff || aff.isPlaceholderUrl || aff.isApprovedAffiliate === false || !aff.url) return false;
+    return /(px\.a8\.net|t\.afi-b\.com|valuecommerce\.com|townlife-aff\.com|rentracks\.jp|felmat\.net)/i.test(String(aff.url));
+  }
+
   function getResolvedAffiliate(affiliateKey, placement) {
     const affMap = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates) || {};
     const effectiveKey = resolveAffiliateKey(affiliateKey, placement);
@@ -226,28 +231,38 @@
   }
 
   function emitEvent(eventName, payload) {
-    const eventId = generateEventId(eventName.toLowerCase());
+    let safeEventName = eventName;
+    if (safeEventName === "AffiliateClick") {
+      const affMap = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates) || {};
+      const affKey = payload && payload.affiliate;
+      const affObj = affKey ? affMap[affKey] : null;
+      if ((payload && payload.isPlaceholder) || (affObj && !isApprovedAffiliate(affObj))) {
+        // プレースホルダー・未承認公式直URLでは AffiliateClick および媒体CVタグを絶対に発火させない
+        safeEventName = "ReferenceCompareClick";
+      }
+    }
+    const eventId = generateEventId(safeEventName.toLowerCase());
     const data = Object.assign({ eventId: eventId, timestamp: Date.now() }, payload || {});
     window.__ASSET_NAVI_EVENTS__ = window.__ASSET_NAVI_EVENTS__ || [];
-    window.__ASSET_NAVI_EVENTS__.push({ eventName, data });
+    window.__ASSET_NAVI_EVENTS__.push({ eventName: safeEventName, data });
 
     if (typeof window.fbq === "function") {
-      if (eventName === "PageView") {
+      if (safeEventName === "PageView") {
         window.fbq("track", "PageView", {}, { eventID: eventId });
       } else {
-        window.fbq("trackCustom", eventName, data, { eventID: eventId });
+        window.fbq("trackCustom", safeEventName, data, { eventID: eventId });
       }
     }
     if (typeof window.gtag === "function") {
-      window.gtag("event", eventName, data);
-      if (eventName === "AffiliateClick" && cfg.googleAdsId && cfg.googleAdsConversionLabel) {
+      window.gtag("event", safeEventName, data);
+      if (safeEventName === "AffiliateClick" && cfg.googleAdsId && cfg.googleAdsConversionLabel) {
         window.gtag("event", "conversion", {
           send_to: `${cfg.googleAdsId}/${cfg.googleAdsConversionLabel}`,
           transaction_id: eventId
         });
       }
     }
-    if (typeof window.ytag === "function" && eventName === "AffiliateClick" && cfg.yahooAdsId) {
+    if (typeof window.ytag === "function" && safeEventName === "AffiliateClick" && cfg.yahooAdsId) {
       window.ytag({
         type: "yss_conversion",
         config: {
@@ -256,8 +271,8 @@
         }
       });
     }
-    if (typeof window._lt === "function" && cfg.lineTagId && eventName === "AffiliateClick") {
-      window._lt("send", "cv", { type: eventName }, [cfg.lineTagId]);
+    if (typeof window._lt === "function" && cfg.lineTagId && safeEventName === "AffiliateClick") {
+      window._lt("send", "cv", { type: safeEventName }, [cfg.lineTagId]);
     }
     return eventId;
   }
@@ -343,24 +358,30 @@
       ranking.insertBefore(card, firstBox);
     }
 
-    // 並び替え後の実際の順序に合わせて各カードの順位ラベルと比較カード（1位〜3位）を100%同期
+    // 並び替え後の実際の順序に合わせて各カードの王冠順位・1位強調枠・光沢ボタンを100%同期（2位落ちカードの1位表示残存バグ解消）
     const updatedBoxes = [...ranking.querySelectorAll(".offer-box")];
     const rankLabels = ["PR・最注目", "あわせて比較 2", "あわせて比較 3", "あわせて比較 4"];
     const orderedKeys = [];
     updatedBoxes.forEach((box, idx) => {
       const cardKey = box.getAttribute("data-offer-card") || (box.querySelector("a[data-affiliate]") && box.querySelector("a[data-affiliate]").getAttribute("data-affiliate"));
       if (cardKey) orderedKeys.push(cardKey);
+      box.classList.toggle("is-featured-card", idx === 0);
+      const cr = box.querySelector(".offer-co-title .crown");
+      if (cr) {
+        cr.className = `crown crown-${Math.min(idx + 1, 3)}`;
+        cr.textContent = String(idx + 1);
+      }
       const labelEl = box.querySelector(".rbc-rank-label");
       if (labelEl) {
         labelEl.textContent = rankLabels[idx] || `比較候補 ${idx + 1}`;
       }
-      const ctaBtn = box.querySelector("a.cta-btn");
-      if (ctaBtn) {
-        if (idx === 0) {
-          ctaBtn.classList.remove("cta-btn-navy");
-          ctaBtn.classList.add("cta-btn-green");
+      box.querySelectorAll(".cta-btn-orange, .cta-btn-sub, a.cta-btn").forEach((btn) => {
+        btn.classList.toggle("cta-btn-shimmer", idx === 0);
+        if (btn.classList.contains("cta-btn")) {
+          btn.classList.toggle("cta-btn-green", idx === 0);
+          btn.classList.toggle("cta-btn-navy", idx !== 0);
         }
-      }
+      });
     });
     renderCompareSummaryCard(orderedKeys);
   }
@@ -370,8 +391,11 @@
     const params = getStoredParams();
     document.querySelectorAll('a[href*="chat.html"], a[href*="story.html"]').forEach((a) => {
       try {
-        const u = new URL(a.getAttribute("href"), window.location.href);
-        if (vKey) u.searchParams.set("v", vKey);
+        const rawHref = a.getAttribute("href") || "";
+        const isStory = rawHref.indexOf("story.html") !== -1;
+        const u = new URL(rawHref, window.location.href);
+        // story.html はJPリターンズ専任LPのため他社バリアント v は付与せず、広告計測IDのみ引き回す
+        if (vKey && !isStory) u.searchParams.set("v", vKey);
         ["fbclid", "gclid", "yclid", "ldtag_cl", "utm_source", "utm_medium", "utm_campaign"].forEach((k) => {
           if (params[k] && !u.searchParams.has(k)) u.searchParams.set(k, params[k]);
         });
@@ -387,10 +411,23 @@
       const key = anchor.getAttribute("data-affiliate");
       const placement = anchor.getAttribute("data-placement") || "article";
       const resolved = getResolvedAffiliate(key, placement);
-      const finalUrl = buildTrackedAffiliateUrl(key, placement);
-      anchor.setAttribute("href", finalUrl);
-      anchor.setAttribute("rel", "noopener noreferrer nofollow sponsored");
-      anchor.setAttribute("target", "_blank");
+      const approved = isApprovedAffiliate(resolved.aff);
+
+      if (!approved) {
+        // ASP未承認（公式直URL・報酬0円）の場合は外部流出を100%遮断し、ページ内の承認済JPリターンズ枠へ誘導
+        const fallbackAnchor = document.getElementById("card-jpreturns") ? "#card-jpreturns" : "#ranking";
+        anchor.setAttribute("href", fallbackAnchor);
+        anchor.removeAttribute("target");
+        anchor.removeAttribute("rel");
+        anchor.setAttribute("data-unapproved-blocked", "1");
+      } else {
+        const finalUrl = buildTrackedAffiliateUrl(key, placement);
+        anchor.setAttribute("href", finalUrl);
+        anchor.setAttribute("rel", "noopener noreferrer nofollow sponsored");
+        anchor.setAttribute("target", "_blank");
+        anchor.removeAttribute("data-unapproved-blocked");
+      }
+
       // 汎用スロットの場合はボタン文言も飛び先社名と100%同期
       if (resolved.aff && resolved.aff.ctaText && /^(hero|sticky|main|primary|sim_primary|chat_primary)$/i.test(placement)) {
         anchor.textContent = resolved.aff.ctaText;
@@ -399,12 +436,13 @@
       if (!anchor.dataset.boundTracking) {
         anchor.dataset.boundTracking = "1";
         anchor.addEventListener("click", function () {
-          // 仮URL（ASP未承認の参考比較リンク）ではCVタグを発火させず、成果対象リンクのみAffiliateClick計測
-          const isPlaceholder = Boolean(resolved.aff && resolved.aff.isPlaceholderUrl);
-          emitEvent(isPlaceholder ? "OutboundInfoClick" : "AffiliateClick", {
+          const curResolved = getResolvedAffiliate(anchor.getAttribute("data-affiliate"), anchor.getAttribute("data-placement") || "article");
+          const isApp = isApprovedAffiliate(curResolved.aff);
+          emitEvent(isApp ? "AffiliateClick" : "ReferenceCompareClick", {
             abVariant: getActiveVariant() || "default",
-            affiliate: resolved.key,
-            placement: placement,
+            affiliate: curResolved.key,
+            placement: anchor.getAttribute("data-placement") || placement,
+            isPlaceholder: !isApp,
             hasClickId: Boolean(getStoredParams().fbclid || getStoredParams().gclid || getStoredParams().yclid || getStoredParams().ldtag_cl)
           });
         });
@@ -422,6 +460,7 @@
     getVariantPrimaryKey,
     resolveAffiliateKey,
     getResolvedAffiliate,
+    isApprovedAffiliate,
     buildTrackedAffiliateUrl,
     emitEvent,
     decorateAffiliateLinks

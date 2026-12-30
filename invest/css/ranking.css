@@ -43,10 +43,11 @@ a { color: inherit; text-decoration: none; }
   background: var(--navy);
   color: var(--white);
   text-align: center;
-  font-size: 12px;
+  font-size: 11.2px;
   font-weight: 800;
-  padding: 6px 10px;
+  padding: 6px 8px;
   line-height: 1.3;
+  white-space: nowrap;
 }
 .site-header {
   background: var(--white);
@@ -195,27 +196,28 @@ a { color: inherit; text-decoration: none; }
 .cmp-table thead th {
   background: #67b92c;
   color: var(--white);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 900;
-  padding: 10px 6px;
+  padding: 9px 4px;
   border: 1px solid #5aa723;
+  line-height: 1.3;
 }
 .cmp-table tbody td {
-  padding: 12px 6px;
+  padding: 10px 3px;
   border: 1px solid #d5e0d8;
   vertical-align: middle;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 .cmp-table tbody tr.is-rank1 { background: #fffef0; }
-.cmp-co-col { width: 32%; }
-.cmp-thumb { border-radius: 4px; margin: 4px auto 5px; width: 96px; }
+.cmp-co-col { width: 30%; }
+.cmp-thumb { border-radius: 4px; margin: 4px auto 5px; width: 92px; }
 .cmp-co-link {
   display: block;
   color: var(--blue-link);
   text-decoration: underline;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 900;
 }
 .mark-double {
@@ -234,8 +236,8 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.05;
   margin-bottom: 3px;
 }
-.cmp-val { display: block; font-size: 13px; font-weight: 900; color: #222; }
-.cmp-sub { display: block; font-size: 11px; color: #666; font-weight: 600; margin-top: 2px; }
+.cmp-val { display: block; font-size: 11px; font-weight: 900; color: #222; white-space: nowrap; letter-spacing: -0.03em; }
+.cmp-sub { display: block; font-size: 9.8px; color: #555; font-weight: 700; margin-top: 2px; line-height: 1.28; white-space: nowrap; letter-spacing: -0.03em; }
 .table-notes {
   margin-top: 10px;
   font-size: 11.5px;
@@ -610,19 +612,133 @@ a { color: inherit; text-decoration: none; }
   45% { left: 140%; }
   100% { left: 140%; }
 }
-.cta-btn-sub {
+.offer-green-head.is-sub-head {
+  background: #475569;
+}
+.offer-box.is-reference-card {
+  border-color: #cbd5e1;
+  background: #fcfdfd;
+}
+.cmp-co-static {
+  display: block;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* 金利0.4%差＝約211.6万円差 試算図解カード */
+.rate-diff-card {
+  margin: 18px 0 20px;
+  background: #f8fafc;
+  border: 2px solid #1e40af;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.rate-diff-card img {
+  width: 100%;
+  display: block;
+}
+.rate-diff-note {
+  padding: 12px 13px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #1e293b;
+  background: #eff6ff;
+  border-top: 1px solid #bfdbfe;
+}
+.rate-diff-note strong {
+  color: var(--red);
+  font-weight: 900;
+}
+
+/* 1位CTA直下：本人確認電話応答案内＋5万円ギフト条件アコーディオン */
+.rank-call-notice {
+  margin-top: 12px;
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: #78350f;
+  text-align: left;
+}
+.rank-call-notice strong {
+  color: #b45309;
+  font-weight: 900;
+}
+.rank-gift-cond {
+  margin-top: 9px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+}
+.rank-gift-cond summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #0c3b8e;
+}
+.rank-gift-cond summary::-webkit-details-marker { display: none; }
+.rank-gift-cond summary::before {
+  content: "▶ ";
+  font-size: 11.5px;
+  color: #1271c4;
+}
+.rank-gift-cond[open] summary::before {
+  content: "▼ ";
+}
+.rank-gift-cond-body {
+  padding: 10px 14px 12px 26px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: #334155;
+}
+.rank-gift-cond-body ul {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rank-gift-cond-body strong {
+  color: var(--red);
+}
+
+/* 未承認案件（0円流出完全遮断）参考比較ステータス＆1位スクロール誘導枠 */
+.ref-only-box {
+  margin-top: 14px;
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 13px 12px;
+  text-align: center;
+}
+.ref-only-note {
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: #475569;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-align: left;
+}
+.cta-btn-scroll-top1 {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 54px;
-  padding: 12px 14px;
+  min-height: 50px;
+  padding: 11px 12px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ff991a 0%, #f06d00 100%);
-  color: var(--white);
-  font-size: 16.5px;
+  background: linear-gradient(180deg, #1e912f 0%, #156e22 100%);
+  color: #ffffff;
+  font-size: 14.5px;
   font-weight: 900;
-  box-shadow: 0 4px 0 #b84a00;
+  box-shadow: 0 3px 0 #0e4b17;
 }
 
 /* 6. 選び方ガイド（株NAVI s16完全TTP） */
