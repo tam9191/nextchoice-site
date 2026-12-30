@@ -1,6 +1,8 @@
-/* ハイキャリEX v4：立ち×座り＋素人スナップ実例（余白ゼロ・＋〇〇万円特大強調）＋比較表＆棒グラフ多面デザイン */
+/* ハイキャリEX v9：コンサル未経験（SE・PM・法人営業・企画）→上流ファーム＆ポストコンサル一貫デザイン */
 :root {
   --navy: #0b172a;
+  --teal: #0f766e;
+  --teal-dark: #0b4f4a;
   --gold: #c59b43;
   --red: #dc2626;
   --orange: #ea580c;
@@ -20,6 +22,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  word-break: auto-phrase;
+  line-break: strict;
   overflow-x: hidden;
 }
 
@@ -36,7 +40,7 @@ img {
   background: #ffffff;
   min-height: 100vh;
   box-shadow: 0 0 32px rgba(11, 23, 42, 0.08);
-  padding-bottom: 40px;
+  padding-bottom: 98px;
   overflow-x: hidden;
 }
 
@@ -45,13 +49,13 @@ img {
   justify-content: space-between;
   align-items: center;
   padding: 7px 14px;
-  font-size: 11px;
+  font-size: 11.5px;
   color: #64748b;
   border-bottom: 1px solid #f1f5f9;
   background: #ffffff;
 }
 .pr-strip a {
-  color: #0369a1;
+  color: #0f766e;
   font-weight: 800;
   text-decoration: none;
 }
@@ -76,9 +80,9 @@ img {
 .cta-img-link {
   display: block;
   width: 100%;
-  padding: 8px 6px;
+  padding: 6px 6px;
   text-decoration: none;
-  transition: transform 0.12s ease;
+  transition: transform 0.12s ease-out;
 }
 .cta-img-link img {
   width: 100% !important;
@@ -86,11 +90,11 @@ img {
   display: block;
 }
 .cta-img-link:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
 mark {
-  background: linear-gradient(transparent 42%, var(--marker) 42%);
+  background: linear-gradient(transparent 46%, var(--marker) 46%);
   color: inherit;
   font-weight: 900;
   padding: 0 2px;
@@ -100,27 +104,29 @@ mark {
   font-weight: 900;
 }
 
+/* リアル面談対話（31歳SE相談者 × 元ファーム出身アドバイザー） */
 .chat-sec {
-  padding: 18px 14px;
+  padding: 16px 14px;
   display: grid;
-  gap: 16px;
+  gap: 14px;
+  background: #ffffff;
 }
 .chat-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
 }
 .chat-row.is-right {
   flex-direction: row-reverse;
 }
 .chat-av {
-  flex: 0 0 58px;
-  width: 58px;
+  flex: 0 0 64px;
+  width: 64px;
   text-align: center;
 }
 .chat-av img {
-  width: 56px !important;
-  height: 56px !important;
+  width: 54px !important;
+  height: 54px !important;
   border-radius: 50%;
   object-fit: cover;
   object-position: top center;
@@ -128,34 +134,78 @@ mark {
   margin: 0 auto 4px;
   background: #ffffff;
 }
+.chat-row.is-right .chat-av img {
+  border-color: #0f766e;
+}
 .chat-av span {
   display: block;
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 800;
+  line-height: 1.25;
   color: #334155;
+  white-space: nowrap;
+}
+.chat-row.is-right .chat-av span {
+  color: #0b4f4a;
 }
 .chat-bubble {
   flex: 1;
-  background: #e0f2fe;
-  border-radius: 16px;
-  padding: 14px 16px;
-  font-size: 18px;
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 15px;
+  padding: 13px 15px;
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.6;
+  color: #0f172a;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+.chat-row.is-right .chat-bubble {
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+/* 3画面目 早期CTAボックス（ラフロジック事前紹介直結） */
+.early-cta-wrap {
+  padding: 10px 14px 16px;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+}
+.early-cta-box {
+  background: #ffffff;
+  border: 2.5px solid #0f766e;
+  border-radius: 14px;
+  padding: 14px 14px 16px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+.early-cta-tag {
+  display: inline-block;
+  background: #0b172a;
+  color: #fde047;
+  font-size: 12.5px;
+  font-weight: 900;
+  padding: 4px 11px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.early-cta-lead {
+  margin: 0 0 10px;
+  font-size: 15.5px;
   font-weight: 800;
   line-height: 1.55;
   color: #0f172a;
 }
-.chat-row.is-right .chat-bubble {
-  background: #ffe4e6;
+.early-cta-note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #f8fafc;
+  padding: 7px 10px;
+  border-radius: 8px;
+  line-height: 1.45;
 }
 
-.big-break {
-  text-align: center;
-  font-size: 26px;
-  font-weight: 900;
-  color: #0f172a;
-  padding: 16px 14px 6px;
-  line-height: 1.3;
-}
 .sec-banner-hd {
   text-align: center;
   padding: 16px 14px 8px;
@@ -169,7 +219,7 @@ mark {
 }
 .sec-banner-hd p {
   margin: 6px 0 0;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 800;
   color: #475569;
 }
@@ -182,7 +232,7 @@ mark {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 900;
   color: #0f172a;
 }
@@ -212,11 +262,11 @@ mark {
 }
 .swipe-track::-webkit-scrollbar { display: none; }
 .job-card {
-  flex: 0 0 92%;
+  flex: 0 0 93%;
   scroll-snap-align: center;
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(11, 23, 42, 0.14);
+  box-shadow: 0 6px 18px rgba(11, 23, 42, 0.12);
 }
 .job-card img {
   width: 100% !important;
@@ -248,16 +298,16 @@ mark {
   padding: 12px 14px 16px;
 }
 .check-box {
-  border: 3px solid #163a5f;
-  border-radius: 10px;
+  border: 3px solid #0f766e;
+  border-radius: 12px;
   overflow: hidden;
   background: #ffffff;
 }
 .check-box-hd {
-  background: #163a5f;
+  background: #0f766e;
   color: #ffffff;
   text-align: center;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 900;
   padding: 12px 10px;
 }
@@ -267,9 +317,9 @@ mark {
   padding: 8px 16px 12px;
 }
 .check-list li {
-  padding: 13px 0;
+  padding: 12px 0;
   border-bottom: 2px dotted #cbd5e1;
-  font-size: 18px;
+  font-size: 17.5px;
   font-weight: 800;
   line-height: 1.5;
   color: #0f172a;
@@ -285,7 +335,7 @@ mark {
   width: 24px;
   height: 24px;
   border-radius: 5px;
-  background: #163a5f;
+  background: #0f766e;
   color: #ffffff;
   font-size: 15px;
   font-weight: 900;
@@ -302,16 +352,18 @@ mark {
   display: block;
   width: 100%;
   text-align: center;
-  background: #ecfdf5;
-  border: 2.5px solid #059669;
-  color: #065f46;
-  font-size: 17px;
+  background: #f0fdfa;
+  border: 2.5px solid #0f766e;
+  color: #0b4f4a;
+  font-size: 15.5px;
   font-weight: 900;
   padding: 14px 10px;
   border-radius: 12px;
   text-decoration: none;
+  white-space: nowrap;
 }
 
+/* 案B：3問即診断（Q1年収 × Q2職種 × Q3希望軸） */
 .diag-area {
   padding: 14px 12px 16px;
   background: #ffffff;
@@ -320,14 +372,14 @@ mark {
   background: #ffffff;
   border: 3px solid var(--navy);
   border-radius: 16px;
-  padding: 18px 16px 20px;
+  padding: 18px 15px 20px;
   box-shadow: 0 8px 24px rgba(11, 23, 42, 0.10);
 }
 .diag-prog-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 900;
   color: var(--navy);
   margin-bottom: 8px;
@@ -342,15 +394,15 @@ mark {
 .diag-prog-fill {
   height: 100%;
   width: 33%;
-  background: linear-gradient(90deg, #ea580c, #dc2626);
+  background: linear-gradient(90deg, #0f766e, #0284c7);
   border-radius: 999px;
-  transition: width 0.25s ease;
+  transition: width 0.25s ease-out;
 }
 .diag-step { display: none; }
 .diag-step.is-active { display: block; }
 .diag-q-title {
   margin: 0 0 14px;
-  font-size: 20px;
+  font-size: 19.5px;
   font-weight: 900;
   color: #0f172a;
   line-height: 1.4;
@@ -359,8 +411,8 @@ mark {
   gap: 8px;
 }
 .diag-q-tag {
-  background: #dc2626;
-  color: #ffffff;
+  background: #0b172a;
+  color: #fde047;
   font-size: 14px;
   font-weight: 900;
   padding: 3px 10px;
@@ -380,19 +432,34 @@ mark {
   background: #ffffff;
   border: 2.5px solid #cbd5e1;
   border-radius: 12px;
-  padding: 15px 6px;
-  font-size: 16px;
+  padding: 15px 10px;
+  font-size: 16.5px;
   font-weight: 900;
   color: #0f172a;
   cursor: pointer;
   text-align: center;
   line-height: 1.35;
-  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  transition: border-color 0.15s ease-out, background 0.15s ease-out, transform 0.1s ease-out;
+}
+.diag-options.is-single .diag-opt-btn {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.diag-options.is-single .diag-opt-btn::after {
+  content: "›";
+  font-size: 21px;
+  color: #0f766e;
+  font-weight: 900;
+  margin-left: 8px;
 }
 .diag-opt-btn:hover, .diag-opt-btn:active {
-  border-color: #ea580c;
-  background: #fff7ed;
-  transform: scale(0.98);
+  border-color: #0f766e;
+  background: #f0fdfa;
+  transform: scale(0.985);
 }
 .diag-back-btn {
   margin-top: 14px;
@@ -409,45 +476,77 @@ mark {
 .diag-result-card.is-active { display: block; }
 .diag-res-lbl {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 900;
-  color: #ea580c;
+  color: #0f766e;
 }
 .diag-res-range {
   margin: 4px 0 10px;
-  font-size: 32px;
+  font-size: 31px;
   font-weight: 900;
   color: #dc2626;
-  line-height: 1.15;
+  line-height: 1.2;
+}
+.diag-result-card.is-filtered .diag-res-lbl {
+  color: #475569;
+}
+.diag-result-card.is-filtered .diag-res-range {
+  font-size: 19.5px;
+  color: #1e293b;
+  white-space: nowrap;
 }
 .diag-res-verdict {
-  margin: 0 0 12px;
-  font-size: 18px;
+  margin: 0 0 10px;
+  font-size: 17px;
   font-weight: 900;
   color: #0f172a;
-  line-height: 1.5;
+  line-height: 1.55;
+}
+.diag-res-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 6px 10px;
+  border-radius: 7px;
+  margin: 0 0 12px;
 }
 .diag-res-box {
   background: #f8fafc;
   border-left: 5px solid var(--navy);
   border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
-  font-size: 16px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+  font-size: 15.5px;
   font-weight: 800;
   line-height: 1.55;
   color: #1e293b;
 }
+.diag-res-box.is-trans {
+  background: #f0fdfa;
+  border-left-color: #0f766e;
+}
 .diag-res-box strong {
   display: block;
-  font-size: 14px;
+  font-size: 13.5px;
+  color: #0f766e;
+  margin-bottom: 3px;
+}
+.diag-res-reassure {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
   color: #475569;
-  margin-bottom: 4px;
+  text-align: center;
+  line-height: 1.45;
+}
+.diag-result-card.is-filtered .diag-res-reassure {
+  display: none;
 }
 .diag-reset-btn {
   display: block;
   width: 100%;
-  margin-top: 10px;
+  margin-top: 12px;
   background: #ffffff;
   border: 2px solid #cbd5e1;
   border-radius: 999px;
@@ -458,6 +557,56 @@ mark {
   cursor: pointer;
 }
 
+/* よくある質問（折りたたみFAQ） */
+.faq-sec {
+  padding: 14px 14px 8px;
+}
+.faq-sec h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 900;
+  color: #0f172a;
+  text-align: center;
+}
+.faq-item {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+.faq-item summary {
+  padding: 12px 14px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f172a;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "＋";
+  font-weight: 900;
+  color: #0f766e;
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after {
+  content: "−";
+}
+.faq-ans {
+  padding: 0 14px 13px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #334155;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
+}
+
 .micro-note {
   margin: 8px 14px;
   font-size: 12px;
@@ -466,8 +615,8 @@ mark {
   text-align: center;
 }
 .site-footer {
-  margin-top: 24px;
-  padding: 20px 14px 12px;
+  margin-top: 20px;
+  padding: 20px 14px 14px;
   border-top: 1px solid var(--line);
   text-align: center;
   font-size: 13px;
@@ -486,7 +635,7 @@ mark {
   font-weight: 700;
 }
 
-/* 案件完全連動おすすめ窓口カード（/a/〜/g/ でロゴ・色・対象・強み・CTAを同期） */
+/* 案件完全連動おすすめ窓口カード */
 .hc-offer-wrap {
   padding: 12px 14px 4px;
 }
@@ -500,7 +649,7 @@ mark {
 .hc-offer-bar {
   background: linear-gradient(90deg, #0f766e 0%, #0b4f4a 100%);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 900;
   padding: 9px 14px;
   line-height: 1.4;
@@ -520,7 +669,7 @@ mark {
 }
 .hc-offer-name {
   margin: 0;
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 900;
   color: #0b4f4a;
   line-height: 1.3;
@@ -576,7 +725,7 @@ mark {
 }
 .hc-offer-meta strong {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 900;
   color: #0f172a;
   line-height: 1.3;
@@ -587,8 +736,9 @@ mark {
   font-weight: 700;
   color: #334155;
   background: #f1f5f9;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border-radius: 8px;
+  line-height: 1.45;
 }
 .hc-offer-micro {
   margin: 0 0 6px;
@@ -608,6 +758,10 @@ mark {
   border-radius: 12px;
   padding: 13px 12px;
   font-weight: 900;
+  transition: transform 0.1s ease-out;
+}
+.hc-offer-btn:active {
+  transform: translateY(2px);
 }
 .hc-offer-btn .cta-main-txt {
   display: block;
@@ -618,12 +772,81 @@ mark {
   display: block;
   font-size: 12px;
   font-weight: 700;
-  opacity: 0.92;
+  opacity: 0.94;
   margin-top: 2px;
 }
 .hc-offer-card.is-compact .hc-offer-body {
-  padding: 12px;
+  padding: 13px;
 }
 .hc-offer-card.is-compact .hc-offer-name {
   font-size: 17px;
+}
+
+/* 下部固定追従バー（#stickyBar） */
+.sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  transform: translateY(110%);
+  transition: transform 0.25s ease-out;
+  pointer-events: none;
+}
+.sticky-bar.is-visible {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.sticky-bar.is-suppressed {
+  display: none !important;
+}
+.sticky-bar-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  background: rgba(11, 23, 42, 0.96);
+  border-top: 2.5px solid #d4af37;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 -6px 20px rgba(11, 23, 42, 0.25);
+}
+.sticky-info {
+  flex: 1;
+  min-width: 0;
+}
+.sticky-name {
+  display: block;
+  color: #fde047;
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-sub {
+  display: block;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-cta-btn {
+  flex-shrink: 0;
+  display: inline-block;
+  background: linear-gradient(180deg, #ea580c 0%, #c2410c 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 900;
+  text-decoration: none;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1.5px solid #fde047;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.45);
+  white-space: nowrap;
 }
