@@ -23,6 +23,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html {
   scroll-behavior: smooth;
@@ -96,8 +97,8 @@ a { color: inherit; }
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 .fv-main-copy {
-  margin: 0 0 12px;
-  font-size: 22.5px;
+  margin: 0 0 7px;
+  font-size: 21px;
   font-weight: 900;
   line-height: 1.4;
   letter-spacing: -0.02em;
@@ -105,10 +106,23 @@ a { color: inherit; }
   text-shadow: 0 2px 10px rgba(255, 255, 255, 0.96), 0 0 4px rgba(255, 255, 255, 0.96);
 }
 .fv-main-copy .fv-em {
-  font-size: 28px;
+  font-size: 24.5px;
   color: #d9381e;
   background: linear-gradient(transparent 58%, #fff066 58%, #fff066 94%, transparent 94%);
   padding: 0 3px;
+}
+.fv-sup {
+  font-size: 11px;
+  color: #59473d;
+  vertical-align: super;
+  margin-left: 1px;
+}
+.fv-sub-lead {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #3d2a1d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 .fv-scroll-cue {
   display: inline-block;
@@ -426,10 +440,10 @@ a { color: inherit; }
   margin-bottom: 6px;
 }
 .gift-ticket-main {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 900;
   color: #6b3800;
-  line-height: 1.45;
+  line-height: 1.48;
 }
 .gift-ticket-sub {
   margin-top: 4px;
@@ -524,6 +538,143 @@ a { color: inherit; }
 }
 .pref-btn-b small { font-size: 11px; opacity: 0.94; font-weight: 800; }
 
+/* 漫画読了直後のインライン具体4択カード（中盤割り込みポップアップ廃止） */
+.inline-axis-sec {
+  padding: 16px 12px 6px;
+  background: linear-gradient(180deg, #fff6ea 0%, #ffffff 100%);
+  border-top: 3px solid var(--orange-hi);
+}
+.inline-axis-card {
+  background: #ffffff;
+  border: 2px solid #ecd4ba;
+  border-radius: 18px;
+  padding: 15px 12px 14px;
+  box-shadow: 0 8px 22px rgba(45, 31, 22, 0.08);
+  text-align: center;
+}
+.inline-axis-title {
+  margin: 6px 0 5px;
+  font-size: 18.5px;
+  font-weight: 900;
+  line-height: 1.38;
+  color: var(--ink-main);
+}
+.inline-axis-title span {
+  color: #d9480f;
+  background: linear-gradient(transparent 62%, var(--gold-hi) 62%);
+  padding: 0 3px;
+}
+.inline-axis-sub {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-sub);
+}
+.inline-axis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+.inline-axis-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #e6d2bc;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fffcf8;
+  padding: 0;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 3px 0 #d5bea4;
+  transition: transform 0.12s ease-out, border-color 0.12s ease-out;
+}
+.inline-axis-btn:active { transform: translateY(2px); }
+.inline-axis-btn.is-selected {
+  border-color: var(--green-ok);
+  background: #f0fbf4;
+  box-shadow: 0 0 0 2px var(--green-ok);
+}
+.inline-axis-btn .ia-tag {
+  display: block;
+  width: 100%;
+  background: linear-gradient(90deg, #ef6716 0%, #d9480f 100%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 4px 6px;
+}
+.inline-axis-btn.is-selected .ia-tag {
+  background: var(--green-ok);
+}
+.inline-axis-btn img {
+  width: 100%;
+  height: 72px;
+  object-fit: cover;
+}
+.inline-axis-btn .ia-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 6px 7px;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: #2b1d14;
+}
+
+/* 凝縮版・3つの安心ポイント（後半スクロール離脱防止） */
+.compact-reasons-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cr-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #ffffff;
+  border: 2px solid #dfcfbc;
+  border-radius: 13px;
+  padding: 12px 13px;
+  box-shadow: 0 4px 12px rgba(45, 31, 22, 0.06);
+}
+.cr-badge {
+  flex-shrink: 0;
+  background: var(--espresso);
+  color: var(--gold-hi);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-top: 2px;
+}
+.cr-item strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 900;
+  line-height: 1.42;
+  color: var(--ink-main);
+  margin-bottom: 5px;
+}
+.cr-proof {
+  margin: 0;
+  font-size: 12.2px;
+  font-weight: 800;
+  color: #145431;
+  background: var(--green-soft);
+  border-left: 3px solid var(--green-ok);
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+.region-label.is-sub-region {
+  background: #f1ede7;
+  border-left-color: #9c8a7b;
+  color: #6b5a4d;
+  margin-top: 16px;
+}
 .japan-9-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -538,13 +689,34 @@ a { color: inherit; }
   min-height: 44px;
   padding: 8px 6px;
   border-radius: 10px;
-  background: #f0f8f3;
-  border: 1.5px solid #2b8a57;
-  color: #155934;
+  background: #f6f3ee;
+  border: 1.5px solid #c6b7a6;
+  color: #685647;
   font-size: 12.5px;
   font-weight: 900;
   line-height: 1.3;
   text-decoration: none;
+}
+.out-of-area-inline-b {
+  margin-top: 12px;
+  background: #fff8ef;
+  border: 2px solid #e3a76f;
+  border-radius: 12px;
+  padding: 12px 13px;
+  text-align: left;
+}
+.out-of-area-inline-b strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #993f0b;
+  margin-bottom: 4px;
+}
+.out-of-area-inline-b p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: #4f3a2c;
 }
 
 /* 4軸選択ポップアップモーダル */

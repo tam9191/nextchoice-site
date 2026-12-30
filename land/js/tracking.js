@@ -214,23 +214,30 @@
     }
   }
 
-  function fireAffiliateClick(affKey, slotName) {
+  function fireAffiliateClick(affKey, slotName, extraParams) {
     var cfg = window.LANE_C_CONFIG || {};
     var ids = cfg.tagIds || {};
     var eventId = generateEventId('aff');
+    var payload = Object.assign({
+      partner: affKey,
+      aff_key: affKey,
+      slot: slotName
+    }, extraParams || {});
 
     if (typeof window.fbq === 'function') {
-      window.fbq('trackCustom', 'AffiliateClick', {
-        partner: affKey,
-        slot: slotName
-      }, { eventID: eventId });
+      window.fbq('trackCustom', 'AffiliateClick', payload, { eventID: eventId });
     }
 
-    if (typeof window.gtag === 'function' && ids.googleAdsId && ids.googleAdsLabel) {
-      window.gtag('event', 'conversion', {
-        send_to: ids.googleAdsId + '/' + ids.googleAdsLabel,
-        transaction_id: eventId
-      });
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'affiliate_click', payload);
+      var gAdsId = ids.googleAdsId || 'AW-18661302554';
+      var gAdsLabel = ids.googleAdsLabel || 'LyKICL-YydYdEJrCs8JF';
+      if (gAdsId && gAdsLabel) {
+        window.gtag('event', 'conversion', {
+          send_to: gAdsId + '/' + gAdsLabel,
+          transaction_id: eventId
+        });
+      }
     }
 
     if (typeof window.ytag === 'function' && ids.yahooAdsId && ids.yahooAdsLabel) {
@@ -247,6 +254,7 @@
     if (typeof window._lt === 'function' && ids.lineTagId) {
       window._lt('send', 'cv', { type: 'AffiliateClick' }, [ids.lineTagId]);
     }
+    return eventId;
   }
 
   function wireAffiliateLinks(params) {
@@ -372,7 +380,8 @@
     saveTrackingParams: saveTrackingParams,
     getActiveVariant: getActiveVariant,
     resolveAffiliateItem: resolveAffiliateItem,
-    buildAffiliateUrl: buildAffiliateUrl
+    buildAffiliateUrl: buildAffiliateUrl,
+    fireAffiliateClick: fireAffiliateClick
   };
 
   document.addEventListener('DOMContentLoaded', function () {

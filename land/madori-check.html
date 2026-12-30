@@ -4,49 +4,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, follow">
-  <title>図面ちゃん｜エリア限定・無料間取り＆予算チェック</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23df6a26'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-weight='bold' fill='%23ffffff'%3E図%3C/text%3E%3C/svg%3E">
+  <title>図面ちゃん｜エリア限定・無料間取り＆予算相談方法の選択</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23dc7331'/%3E%3Cpath d='M12 31L32 14l20 17v19a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V31z' fill='%23fff8ef'/%3E%3Crect x='26' y='36' width='12' height='17' rx='2' fill='%23dc7331'/%3E%3C/svg%3E">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
-      background: linear-gradient(180deg, #f3ede2 0%, #e5dac9 100%);
-      color: #3a2b22;
+      background: linear-gradient(180deg, #f5efe5 0%, #e7dccb 100%);
+      color: #36271e;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px 14px;
+      padding: 16px 12px 28px;
     }
     .bridge-wrap {
       width: 100%;
       max-width: 440px;
-      background: #fff;
+      background: #ffffff;
       border-radius: 22px;
       box-shadow: 0 18px 42px rgba(58, 43, 34, 0.16);
       overflow: hidden;
-      border: 2px solid #e7d9c7;
+      border: 2px solid #e5d5c1;
     }
     .bridge-top {
-      background: #2f855a;
-      color: #fff;
+      background: linear-gradient(135deg, #27794f 0%, #1d5e3c 100%);
+      color: #ffffff;
       text-align: center;
-      padding: 14px 16px;
+      padding: 14px 16px 13px;
+      border-bottom: 3px solid #dc7331;
     }
     .bridge-limited {
       display: inline-block;
       background: #ffe86e;
-      color: #5e3800;
+      color: #543200;
       font-size: 12px;
       font-weight: 900;
       padding: 3px 12px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .bridge-pref-title {
-      font-size: 20px;
+      font-size: 19.5px;
       font-weight: 900;
       margin: 0;
       line-height: 1.4;
@@ -60,105 +62,279 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
-      padding: 8px 8px 0;
-      background: #faf7f2;
+      padding: 7px 8px 0;
+      background: #faf6ef;
     }
     .bridge-photos img {
       width: 100%;
-      height: 76px;
+      height: 70px;
       object-fit: cover;
       border-radius: 8px;
       display: block;
     }
     .bridge-body {
-      padding: 18px 18px 22px;
+      padding: 16px 16px 20px;
+    }
+    .axis-picked-pill {
+      background: #fff4e5;
+      border: 1.5px solid #ef8a3c;
+      color: #9e3d06;
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.45;
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
       text-align: center;
     }
+    .axis-picked-pill span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8c4a19;
+    }
+    .nw { white-space: nowrap; }
     .q-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      background: #faf7f2;
-      border: 1.5px solid #e6ddd0;
+      background: #faf6ef;
+      border: 1.5px solid #e6dacb;
       border-radius: 16px;
-      padding: 14px;
+      padding: 12px 13px;
       text-align: left;
-      margin-bottom: 18px;
+      margin-bottom: 13px;
     }
     .q-avatar {
-      width: 52px;
-      height: 52px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      background: #df6a26;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 900;
+      overflow: hidden;
+      border: 2.5px solid #dc7331;
+      background: #fff7ed;
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(223, 106, 38, 0.28);
+      box-shadow: 0 4px 10px rgba(220, 115, 49, 0.22);
+    }
+    .q-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .q-meta-role {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #a94f19;
+      background: #fde8d5;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
     }
     .q-text {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
-      line-height: 1.5;
+      line-height: 1.46;
       margin: 0;
+      color: #2f2017;
     }
     .q-text small {
       display: block;
       font-size: 11.5px;
-      font-weight: 600;
-      color: #7c6b60;
+      font-weight: 700;
+      color: #6f5b4d;
       margin-top: 4px;
+      line-height: 1.45;
     }
-    .ans-btn {
+
+    /* Amazonギフト券5,000円分プレゼント 視覚チケット */
+    .gift-ticket-card {
+      position: relative;
+      background: linear-gradient(135deg, #fffdf4 0%, #ffefc6 100%);
+      border: 2px solid #d99b18;
+      border-radius: 14px;
+      padding: 12px 13px 11px;
+      margin-bottom: 15px;
+      box-shadow: 0 6px 14px rgba(180, 125, 15, 0.12);
+    }
+    .gift-ticket-head {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 15px 12px;
-      border-radius: 14px;
-      border: none;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+    .gift-badge {
+      background: #c92a2a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .gift-sub-tag {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #7c4700;
+    }
+    .gift-amount-line {
+      text-align: center;
       font-size: 16.5px;
       font-weight: 900;
-      white-space: nowrap;
-      color: #fff;
+      color: #5c2e00;
+      line-height: 1.38;
+      margin: 2px 0 5px;
+    }
+    .gift-amount-line strong {
+      font-size: 21px;
+      color: #c92a2a;
+      background: linear-gradient(transparent 62%, #fff275 62%);
+      padding: 0 3px;
+    }
+    .gift-cond-note {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.48;
+      color: #6f5228;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .choice-prompt {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #594335;
+      margin: 0 0 9px;
+    }
+
+    /* 反射タップ2択ボタン（①店舗相談 ／ ②自宅オンライン相談） */
+    .ans-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      color: #ffffff;
       text-decoration: none;
       cursor: pointer;
-      margin-bottom: 12px;
-      transition: transform 0.12s ease;
+      margin-bottom: 11px;
+      text-align: center;
+      transition: transform 0.12s ease-out;
     }
     .ans-btn:active { transform: translateY(2px); }
-    .ans-yes {
-      background: linear-gradient(180deg, #329463 0%, #22734a 100%);
-      box-shadow: 0 5px 0 #175234;
+    .ans-btn-main {
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.32;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
-    .ans-no {
-      background: linear-gradient(180deg, #ee7c35 0%, #d85d19 100%);
-      box-shadow: 0 5px 0 #a3430c;
+    .ans-btn-sub {
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-top: 3px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .ans-store {
+      background: linear-gradient(180deg, #2d9661 0%, #1d7347 100%);
+      box-shadow: 0 5px 0 #134e30, 0 10px 20px rgba(29, 115, 71, 0.24);
+    }
+    .ans-online {
+      background: linear-gradient(180deg, #f07e34 0%, #d45913 100%);
+      box-shadow: 0 5px 0 #9c3d06, 0 10px 20px rgba(212, 89, 19, 0.22);
       margin-bottom: 6px;
     }
+
+    .reassure-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 8px;
+    }
+    .reassure-pills span {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1c5e3a;
+      background: #eaf7ef;
+      border: 1px solid #bfe3cc;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* 対象外エリアアクセス時の誠実案内（0円他社流出・誤CVゼロ） */
+    .out-area-box {
+      background: #fff9f2;
+      border: 2px solid #e6b98a;
+      border-radius: 14px;
+      padding: 15px 14px;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+    .out-area-box h2 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #8f3b08;
+      line-height: 1.45;
+    }
+    .out-area-box p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #4a372b;
+    }
+    .quick-10-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .quick-10-grid a {
+      display: block;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1.5px solid #dc7331;
+      color: #a94f19;
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
     .bridge-foot {
       font-size: 11.5px;
-      color: #7c6b60;
-      margin-top: 12px;
+      color: #78665a;
+      margin-top: 10px;
       line-height: 1.55;
+      text-align: center;
     }
     .back-link {
       display: inline-block;
       margin-top: 14px;
-      font-size: 12.5px;
-      color: #6b584c;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5c493d;
     }
   </style>
 </head>
 <body>
   <main class="bridge-wrap">
     <div class="bridge-top">
-      <div class="bridge-limited">お住まいのエリア｜無料相談チェック</div>
-      <h1 class="bridge-pref-title" id="bridgeTitle"><span>ご指定エリア</span>で理想の家を建てたい方へ</h1>
+      <div class="bridge-limited" id="bridgeBadge">対応10府県限定｜無料相談予約チェック</div>
+      <h1 class="bridge-pref-title" id="bridgeTitle"><span>対応エリア</span>で理想の家を建てたい方へ</h1>
     </div>
 
     <div class="bridge-photos">
@@ -168,66 +344,140 @@
     </div>
 
     <div class="bridge-body">
-      <div id="axisBadge" style="display:none;background:#fff4e5;border:1.5px solid #ef8a3c;color:#9e3d06;font-size:12.5px;font-weight:900;padding:6px 10px;border-radius:10px;margin-bottom:12px;"></div>
+      <div id="axisBadge" class="axis-picked-pill" hidden></div>
+
       <div class="q-row">
-        <div class="q-avatar">図</div>
-        <p class="q-text" id="bridgeQuestion">
-          展示場へ行く前に、予算と間取りを無料で相談してみませんか？
-          <small id="bridgeSubNote">※登録不要・完全無料・お断り代行あり</small>
-        </p>
+        <div class="q-avatar">
+          <img src="./img/madori_v2/advisor_avatar.jpg?v=20261230f" alt="中立アドバイザー" width="60" height="60">
+        </div>
+        <div>
+          <span class="q-meta-role" id="advisorRoleTag">専属アドバイザー（相談・紹介0円）</span>
+          <p class="q-text" id="bridgeQuestion">
+            ご希望の相談スタイルを選んで、間取りと予算を無料で整理してみませんか？
+            <small id="bridgeSubNote">一斉営業電話なし ／ 合わない会社のお断り代行も無料</small>
+          </p>
+        </div>
       </div>
 
-      <a class="ans-btn ans-yes" id="btnYes" href="https://px.a8.net/svt/ejp?a8mat=4BJ2A1+B9G9AA+5NVG+5YRHE">
-        はい、無料で相談予約へ進む ›
-      </a>
+      <!-- 対応エリア時の特典チケット＆2択ボタン -->
+      <div id="inAreaActionWrap">
+        <div class="gift-ticket-card" id="giftTicketCard">
+          <div class="gift-ticket-head">
+            <span class="gift-badge">WEB事前予約特典</span>
+            <span class="gift-sub-tag">くふうイエタテカウンター限定</span>
+          </div>
+          <div class="gift-amount-line">
+            Amazonギフト券 <strong>5,000円分</strong> 特典
+          </div>
+          <p class="gift-cond-note">
+            適用条件：事前WEB予約のうえ初回相談を実施し、アンケート回答等の公式ページ所定条件を満たした方が対象です（詳細は遷移先公式ページにてご確認ください）。
+          </p>
+        </div>
+
+        <p class="choice-prompt" id="choicePrompt">▼ ご都合のよい相談方法をタップしてください ▼</p>
+
+        <a class="ans-btn ans-store" id="btnStore" href="https://px.a8.net/svt/ejp?a8mat=4BJ2A1+B9G9AA+5NVG+5YRHE" rel="noopener noreferrer sponsored">
+          <span class="ans-btn-main" id="btnStoreMain">① 最寄り店舗で無料相談予約する ›</span>
+          <span class="ans-btn-sub" id="btnStoreSub">キッズスペース有・買い物ついでにOK・特典対象</span>
+        </a>
+
+        <a class="ans-btn ans-online" id="btnOnline" href="https://px.a8.net/svt/ejp?a8mat=4BJ2A1+B9G9AA+5NVG+5YRHE" rel="noopener noreferrer sponsored">
+          <span class="ans-btn-main" id="btnOnlineMain">② 自宅からオンライン相談を予約する ›</span>
+          <span class="ans-btn-sub" id="btnOnlineSub">スマホ・PCのカメラ通話で自宅から気軽に相談</span>
+        </a>
+
+        <div class="reassure-pills">
+          <span>✓ 会員登録不要30秒</span>
+          <span>✓ 相談・紹介0円</span>
+          <span>✓ お断り代行無料</span>
+        </div>
+      </div>
+
+      <!-- 万が一対象外エリアパラメータで直接開かれた場合の誠実案内（報酬0円直URLへの外部流出ゼロ） -->
+      <div id="outOfAreaBridgeBox" class="out-area-box" hidden>
+        <h2>無料カウンター相談と5,000円分特典は<br>「対応10府県」限定でご案内中です</h2>
+        <p>
+          誠に恐れ入りますが、くふうイエタテカウンターの無料個別相談（店舗・オンライン）およびAmazonギフト券5,000円分特典は、下記10府県での家づくりをご検討中の方限定となっております（順次エリア拡大予定）。
+        </p>
+        <p style="margin-bottom:6px;font-weight:900;font-size:12.5px;color:#6e3b16;">▼ 下記10府県で建築予定の方はエリアを選び直せます</p>
+        <div class="quick-10-grid">
+          <a href="?pref=aichi">愛知県（9店舗）</a>
+          <a href="?pref=shizuoka">静岡県（8店舗）</a>
+          <a href="?pref=gifu">岐阜県（2店舗）</a>
+          <a href="?pref=mie">三重県（1店舗）</a>
+          <a href="?pref=osaka">大阪府（2店舗）</a>
+          <a href="?pref=gunma">群馬県（3店舗）</a>
+          <a href="?pref=tochigi">栃木県（1店舗）</a>
+          <a href="?pref=saitama">埼玉県（1店舗）</a>
+          <a href="?pref=chiba">千葉県（1店舗）</a>
+          <a href="?pref=yamanashi">山梨県（1店舗）</a>
+        </div>
+      </div>
 
       <div class="bridge-foot" id="bridgeFoot">
         【PR】くふうイエタテカウンター公式ページへ移動します。<br>
         相談料・紹介料・お断り代行はすべて0円です。
       </div>
+      <p id="axisCalcFootnote" style="margin:8px 0 0;font-size:10px;line-height:1.5;color:#8a786b;text-align:left;" hidden>
+        ※「月々6〜7万円台目安」は借入額2,300万〜2,600万円・返済期間35年・変動金利年0.6%〜0.8%（元利均等・ボーナス払いなし）で試算した場合の返済額目安であり、実際の返済額は借入条件により異なります。
+      </p>
     </div>
   </main>
 
-  <a class="back-link" id="backLink" href="./madori.html">← 前のページに戻る</a>
+  <a class="back-link" id="backLink" href="./madori-manga.html">← 前のページに戻る</a>
 
-  <script src="./config/affiliates.js?v=20261230a"></script>
-  <script src="./js/tracking.js?v=20261230a"></script>
+  <script src="./config/affiliates.js?v=20261230f"></script>
+  <script src="./js/tracking.js?v=20261230f"></script>
   <script>
     (function () {
+      'use strict';
+
       var PREF_MAP = {
-        aichi: { name: '愛知県', stores: '愛知県内9店舗（名古屋・岡崎・豊田・知立・一宮・瀬戸・春日井・小牧・豊橋）' },
-        shizuoka: { name: '静岡県', stores: '静岡県内8店舗（静岡・浜松・清水・富士・磐田・三島周辺）' },
-        gifu: { name: '岐阜県', stores: '岐阜県内2店舗（岐阜・大垣）' },
-        mie: { name: '三重県', stores: '三重県内店舗（四日市）' },
-        gunma: { name: '群馬県', stores: '群馬県内3店舗（前橋・高崎・伊勢崎）' },
-        tochigi: { name: '栃木県', stores: '栃木県内店舗（宇都宮）' },
-        saitama: { name: '埼玉県', stores: '埼玉県内店舗（熊谷ほか）' },
-        chiba: { name: '千葉県', stores: '千葉県内店舗（柏ほか）' },
-        yamanashi: { name: '山梨県', stores: '山梨県内店舗（甲斐ほか）' },
-        osaka: { name: '大阪府', stores: '大阪府内2店舗（八尾・松原）' },
-        hokkaido: { name: '北海道', stores: '全国対応・オンライン完結' },
-        tohoku: { name: '東北エリア', stores: '全国対応・オンライン完結' },
-        kanto: { name: '関東エリア', stores: '全国対応・オンライン完結' },
-        hokuriku: { name: '北陸・信越エリア', stores: '全国対応・オンライン完結' },
-        chubu: { name: '中部エリア', stores: '全国対応・オンライン完結' },
-        kinki: { name: '近畿エリア', stores: '全国対応・オンライン完結' },
-        chugoku: { name: '中国エリア', stores: '全国対応・オンライン完結' },
-        shikoku: { name: '四国エリア', stores: '全国対応・オンライン完結' },
-        kyushu: { name: '九州・沖縄エリア', stores: '全国対応・オンライン完結' },
-        other: { name: 'ご希望エリア', stores: '全国47都道府県対応' }
+        aichi: { name: '愛知県', stores: '愛知県内9店舗（<span class="nw">名古屋</span>・<span class="nw">岡崎</span>・<span class="nw">豊田</span>・<span class="nw">知立</span>・<span class="nw">一宮</span>・<span class="nw">瀬戸</span>・<span class="nw">春日井</span>・<span class="nw">小牧</span>・<span class="nw">豊橋</span>）＋<span class="nw">オンライン</span>' },
+        shizuoka: { name: '静岡県', stores: '静岡県内8店舗（<span class="nw">静岡</span>・<span class="nw">浜松</span>・<span class="nw">清水</span>・<span class="nw">富士</span>・<span class="nw">磐田</span>・<span class="nw">三島周辺</span>）＋<span class="nw">オンライン</span>' },
+        gifu: { name: '岐阜県', stores: '岐阜県内2店舗（岐阜・大垣）＋オンライン' },
+        mie: { name: '三重県', stores: '三重県内店舗（四日市）＋オンライン' },
+        gunma: { name: '群馬県', stores: '群馬県内3店舗（前橋・高崎・伊勢崎）＋オンライン' },
+        tochigi: { name: '栃木県', stores: '栃木県内店舗（宇都宮）＋オンライン' },
+        saitama: { name: '埼玉県', stores: '埼玉県内店舗（熊谷ほか）＋オンライン' },
+        chiba: { name: '千葉県', stores: '千葉県内店舗（柏ほか）＋オンライン' },
+        yamanashi: { name: '山梨県', stores: '山梨県内店舗（甲斐ほか）＋オンライン' },
+        osaka: { name: '大阪府', stores: '大阪府内2店舗（八尾・松原）＋オンライン' },
+        default10: { name: '対応10府県', stores: '東海・関西・関東甲信の29店舗＋自宅オンライン対応' },
+        hokkaido: { name: '北海道', stores: '' },
+        tohoku: { name: '東北エリア', stores: '' },
+        kanto: { name: '東京・神奈川・茨城エリア', stores: '' },
+        hokuriku: { name: '北陸・長野エリア', stores: '' },
+        chubu: { name: '中部エリア', stores: '' },
+        kinki: { name: '近畿エリア', stores: '' },
+        chugoku: { name: '中国エリア', stores: '' },
+        shikoku: { name: '四国エリア', stores: '' },
+        kyushu: { name: '九州・沖縄エリア', stores: '' }
       };
 
+      var REGIONAL_10 = ['aichi', 'shizuoka', 'gifu', 'mie', 'gunma', 'tochigi', 'saitama', 'chiba', 'yamanashi', 'osaka'];
+      var OUT_OF_AREA_KEYS = ['hokkaido', 'tohoku', 'kanto', 'hokuriku', 'chubu', 'kinki', 'chugoku', 'shikoku', 'kyushu'];
+
       var qs = new URLSearchParams(window.location.search);
-      var prefKey = (qs.get('pref') || 'other').toLowerCase();
-      var routeKey = qs.get('route') || '';
-      var axisVal = qs.get('axis') || '';
-      var pref = PREF_MAP[prefKey] || PREF_MAP.other;
+      var rawPref = (qs.get('pref') || '').toLowerCase().trim();
+      var routeKey = (qs.get('route') || '').trim();
+      var axisVal = (qs.get('axis') || '').trim();
+      var activeV = (qs.get('v') || '').toLowerCase().trim();
+
+      var isExplicitOutOfArea = OUT_OF_AREA_KEYS.indexOf(rawPref) !== -1;
+      var isInRegional10 = REGIONAL_10.indexOf(rawPref) !== -1;
+      var prefKey = isInRegional10 ? rawPref : (isExplicitOutOfArea ? rawPref : 'default10');
+      var pref = PREF_MAP[prefKey] || PREF_MAP.default10;
 
       if (axisVal) {
         var ab = document.getElementById('axisBadge');
         if (ab) {
-          ab.textContent = 'ご希望の重視ポイント：' + axisVal;
-          ab.style.display = 'block';
+          ab.innerHTML = '<span>✓ ご希望の重視ポイント</span>' + axisVal.replace(/[<>]/g, '') + (axisVal.indexOf('6〜7万') !== -1 ? '※' : '');
+          ab.hidden = false;
+        }
+        if (axisVal.indexOf('6〜7万') !== -1) {
+          var acf = document.getElementById('axisCalcFootnote');
+          if (acf) acf.hidden = false;
         }
       }
 
@@ -236,54 +486,86 @@
         backLink.setAttribute('href', document.referrer);
       }
 
-      var REGIONAL_10 = ['aichi', 'shizuoka', 'gifu', 'mie', 'gunma', 'tochigi', 'saitama', 'chiba', 'yamanashi', 'osaka'];
-      var isInRegional10 = REGIONAL_10.indexOf(prefKey) !== -1;
-
-      var affKey = routeKey || (isInRegional10 ? 'kufuIetate' : 'townlifeHouse');
-      if (affKey === 'kufuIetate' && !isInRegional10) {
+      // 明示的に他社バリアント（v=d, v=f）が指定されたときのみ該当ルートを許可し、それ以外は100% kufuIetate に統一（0円公式直URLへの勝手なフォールバックを完全廃止）
+      var affKey = 'kufuIetate';
+      if (activeV === 'd' && routeKey === 'townlifeHouse') {
         affKey = 'townlifeHouse';
+      } else if (activeV === 'f' && routeKey === 'home4uHouse') {
+        affKey = 'home4uHouse';
       }
 
       document.getElementById('bridgeTitle').innerHTML = '<span>' + pref.name + '</span>で理想の家を建てたい方へ';
 
       var qEl = document.getElementById('bridgeQuestion');
       var footEl = document.getElementById('bridgeFoot');
-      var btnYes = document.getElementById('btnYes');
-      var isOutOfAreaFallback = false;
+      var inAreaWrap = document.getElementById('inAreaActionWrap');
+      var outAreaBox = document.getElementById('outOfAreaBridgeBox');
+      var giftCard = document.getElementById('giftTicketCard');
+      var btnStore = document.getElementById('btnStore');
+      var btnOnline = document.getElementById('btnOnline');
 
-      if (affKey === 'kufuIetate') {
-        qEl.innerHTML = pref.name + 'で展示場へ行く前に、予算と間取りを無料で相談してみませんか？<small>対応：' + pref.stores + ' ／ 登録不要・3ステップ予約</small>';
-        btnYes.textContent = 'はい、3ステップ無料予約へ進む ›';
-        footEl.innerHTML = '【PR】くふうイエタテカウンター公式ページへ移動します。<br>相談料・紹介料・お断り代行はすべて0円です。事前WEB予約＆初回対面相談等の公式所定条件を満たすとAmazonギフト券5,000円特典あり（詳細は遷移先をご確認ください）。';
-      } else if (affKey === 'lifullSumai') {
-        qEl.innerHTML = pref.name + 'で展示場へ行く前に、住まいの窓口で予算整理と住宅会社比較を無料で試してみませんか？<small>※全国オンライン・店舗対応 ／ 何度でも完全無料</small>';
-        btnYes.textContent = 'はい、無料で相談予約へ進む ›';
-        footEl.innerHTML = '【PR】LIFULL HOME\'S 住まいの窓口 公式ページへ移動します。';
-      } else if (affKey === 'home4uHouse') {
-        qEl.innerHTML = pref.name + 'で自宅にいながら、NTTデータグループ運営の無料相談＆複数社プラン比較を試してみませんか？<small>※全国対応・オンライン完結・完全無料</small>';
-        btnYes.textContent = 'はい、無料でプラン比較へ進む ›';
-        footEl.innerHTML = '【PR】HOME4U 家づくりのとびら 公式ページへ移動します。';
-      } else {
-        isOutOfAreaFallback = !isInRegional10;
-        qEl.innerHTML = pref.name + 'で展示場へ行く前に、スマホ3分で複数社の間取り図・資金計画書を無料比較してみませんか？<small>※全国47都道府県対応・完全無料・自宅で完結</small>';
-        btnYes.textContent = 'はい、3分で間取り請求へ進む ›';
-        footEl.innerHTML = '【PR】タウンライフ家づくり公式ページへ移動します。<br>自分で選んだ住宅会社からのみ無料でプランが届きます。';
+      if (affKey === 'kufuIetate' && isExplicitOutOfArea) {
+        // 対象外エリア：報酬0円のタウンライフ公式直URLへ飛ばさず、誠実な10府県限定案内を表示
+        inAreaWrap.hidden = true;
+        outAreaBox.hidden = false;
+        qEl.innerHTML = pref.name + 'をご選択いただきありがとうございます。<small>現在カウンター相談は下記10府県限定でのご案内となっております。</small>';
+        footEl.innerHTML = '※対応10府県（愛知・静岡・岐阜・三重・大阪・埼玉・千葉・群馬・栃木・山梨）での建築をご検討中の方は上記ボタンからお進みいただけます。';
+        return;
       }
 
-      var slot = isOutOfAreaFallback ? 'sub_bridge_yes' : 'bridge_yes';
-      if (btnYes) {
+      if (affKey === 'kufuIetate') {
+        qEl.innerHTML = pref.name + 'で展示場の1社目に決める前に、中立プロと予算・間取りを無料で整理してみませんか？<small>対応：' + pref.stores + '</small>';
+        footEl.innerHTML = '【PR】くふうイエタテカウンター公式ページへ移動します。<br>相談料・紹介料・お断り代行はすべて0円です。';
+      } else if (affKey === 'home4uHouse') {
+        giftCard.hidden = true;
+        qEl.innerHTML = pref.name + 'で自宅にいながら、NTTデータグループ運営の無料相談＆複数社プラン比較を試してみませんか？<small>全国対応・オンライン完結・お断り代行も無料</small>';
+        document.getElementById('btnStoreMain').textContent = '① オンライン無料相談を予約する ›';
+        document.getElementById('btnStoreSub').textContent = 'NTTデータグループ運営・自宅から相談OK';
+        btnOnline.hidden = true;
+        footEl.innerHTML = '【PR】HOME4U 家づくりのとびら 公式ページへ移動します。';
+      } else if (affKey === 'townlifeHouse') {
+        giftCard.hidden = true;
+        qEl.innerHTML = pref.name + 'で展示場へ行く前に、スマホ3分で複数社の間取り図・資金計画書を無料比較してみませんか？<small>全国47都道府県対応・完全無料・自宅で完結</small>';
+        document.getElementById('btnStoreMain').textContent = '無料でオリジナル間取りプランを請求する ›';
+        document.getElementById('btnStoreSub').textContent = '選んだ優良会社からのみ無料でプラン到着';
+        btnOnline.hidden = true;
+        footEl.innerHTML = '【PR】タウンライフ家づくり公式ページへ移動します。';
+      }
+
+      function wireFinalCta(btn, slotName, modeName) {
+        if (!btn) return;
+        btn.setAttribute('rel', 'noopener noreferrer sponsored');
         if (window.LaneCTracking) {
           var params = window.LaneCTracking.saveTrackingParams();
-          var url = window.LaneCTracking.buildAffiliateUrl(affKey, slot, params, btnYes.getAttribute('href'));
-          btnYes.setAttribute('href', url);
+          var finalUrl = window.LaneCTracking.buildAffiliateUrl(affKey, slotName, params, btn.getAttribute('href'));
+          btn.setAttribute('href', finalUrl);
         }
-        btnYes.addEventListener('click', function () {
+        btn.addEventListener('click', function () {
           try {
-            if (typeof window.fbq === 'function') window.fbq('trackCustom', 'AffiliateClick', { aff_key: affKey, slot: slot, pref: prefKey });
-            if (typeof window.gtag === 'function') window.gtag('event', 'affiliate_click', { aff_key: affKey, slot: slot, pref: prefKey });
+            if (window.LaneCTracking && typeof window.LaneCTracking.fireAffiliateClick === 'function') {
+              window.LaneCTracking.fireAffiliateClick(affKey, slotName, {
+                pref: prefKey,
+                consult_mode: modeName
+              });
+            } else {
+              var evId = 'aff_' + Date.now();
+              if (typeof window.fbq === 'function') {
+                window.fbq('trackCustom', 'AffiliateClick', { aff_key: affKey, partner: affKey, slot: slotName, pref: prefKey }, { eventID: evId });
+              }
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'affiliate_click', { aff_key: affKey, partner: affKey, slot: slotName, pref: prefKey });
+                window.gtag('event', 'conversion', {
+                  send_to: 'AW-18661302554/LyKICL-YydYdEJrCs8JF',
+                  transaction_id: evId
+                });
+              }
+            }
           } catch (e) {}
         });
       }
+
+      wireFinalCta(btnStore, 'bridge_store', 'store');
+      wireFinalCta(btnOnline, 'bridge_online', 'online');
     })();
   </script>
 </body>
