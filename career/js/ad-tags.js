@@ -3,6 +3,9 @@
  * 対応媒体：Meta Pixel / Google Ads (gtag) / Yahoo! Ads (ytag) / LINE Tag (_lt)
  * - LP内回遊では全パラメータを sessionStorage に完全保持
  * - 外部ASPリンクへは ASP 仕様を壊さない subIdParam 1本にクリックID・配置・エリアを安全に格納
+ * - 【0円直URL誤発火防止ガード】遷移先が正式なASP計測URL（px.a8.net / ck.jp.ap.valuecommerce.com 等）でない
+ *   公式直URL（プレースホルダー）の間は本番Meta AffiliateClick / Google conversion を発火させず、
+ *   本番ASPリンクを設定した瞬間から自動で本番CV計測が有効化される安全設計
  */
 (function () {
   'use strict';
@@ -22,6 +25,24 @@
     'utm_content',
     'utm_term'
   ];
+
+  // 正式なASP計測トラッキングドメイン判定用正規表現
+  var OFFICIAL_ASP_HOST_RE = /(^|\.)(px\.a8\.net|ck\.jp\.ap\.valuecommerce\.com|ad\.jp\.ap\.valuecommerce\.com|h\.accesstrade\.net|t\.afi-b\.com|track\.affiliate-b\.com|af\.moshimo\.com|www\.rentracks\.jp|track\.rentracks\.jp|c\.felmat\.net|js\.felmat\.net|ad2\.trafficgate\.net|link-ag\.net)$/i;
+
+  function isOfficialAspUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return false;
+    var trimmed = rawUrl.trim();
+    if (!trimmed) return false;
+    try {
+      var base = (typeof window !== 'undefined' && window.location && window.location.origin)
+        ? window.location.origin
+        : 'https://nextchoice.jp';
+      var u = new URL(trimmed, base);
+      return OFFICIAL_ASP_HOST_RE.test(u.hostname);
+    } catch (e) {
+      return OFFICIAL_ASP_HOST_RE.test(trimmed);
+    }
+  }
 
   function generateEventId(prefix) {
     var rand = Math.random().toString(36).slice(2, 10);
@@ -111,8 +132,7 @@
   function resolveAffId(affId, placement) {
     var cfg = window.NURSE_GUIDE_CONFIG || {};
     var vKey = getActiveVariant();
-    // ?v=a〜e または独立パス指定時、メイン導線（rank1_main・bottom_rank1・sticky_bar・job_beauty/job_checkup・guide_*_rank1）のみバリアント指定案件へ切替
-    // ※ job_company(mynavi) / job_visit(levwell) / rank2_main / rank3_main の誤上書きを防止
+    // ?v=a〜e または独立パス指定時、メイン導線のみバリアント指定案件へ切替し、2位・3位との重複を自動解消
     if (vKey && cfg.abVariants && cfg.abVariants[vKey] && cfg.abVariants[vKey].primaryAffId) {
       var targetId = resolveEffectiveAff(cfg.abVariants[vKey].primaryAffId).id;
       if (placement === 'rank2_main') {
@@ -124,7 +144,7 @@
       if (placement === 'job_company' || placement === 'job_visit') {
         return resolveEffectiveAff(affId).id;
       }
-      if (affId === 'nursesenka' || (placement && /^(rank1_main|bottom_rank1|hero|sticky_bar|exit|primary|job_beauty|job_checkup|guide_.*rank1)/i.test(placement))) {
+      if (affId === 'nursesenka' || (placement && /^(rank1_main|bottom_rank1|hero|sticky_bar|mosaic_lock|route_cta|exit|primary|job_beauty|job_checkup|guide_.*rank1)/i.test(placement))) {
         return targetId;
       }
     }
@@ -173,12 +193,7 @@
       if (vKey) u.searchParams.set('ab_v', vKey);
 
       if (cfg.passRawUtm === true) {
-        var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
-      if (forced && saved.v !== forced) {
-        saved.v = forced;
-        updated = true;
-      }
-      TRACK_KEYS.forEach(function (key) {
+        TRACK_KEYS.forEach(function (key) {
           if (key !== 'v' && params[key] && !u.searchParams.has(key)) {
             u.searchParams.set(key, params[key]);
           }
@@ -279,12 +294,13 @@
     window.__NURSE_GUIDE_EVENTS__.push({ event: 'PageView', eventId: eventId, ts: Date.now() });
   }
 
-  function fireAffiliateClick(affId, placement, extraArea) {
+  function fireAffiliateClick(affId, placement, extraArea, explicitTargetUrl) {
     var eventId = generateEventId('ac');
     var cfg = window.NURSE_GUIDE_CONFIG || {};
     var tags = cfg.tags || {};
     var aff = (cfg.affiliates && cfg.affiliates[affId]) || {};
     var saved = readSavedParams();
+    var targetUrl = explicitTargetUrl || aff.url || '';
     var payload = {
       affiliate_id: affId,
       affiliate_name: aff.name || affId,
@@ -293,6 +309,25 @@
       event_id: eventId,
       utm_source: saved.utm_source || ''
     };
+
+    // 【緊急安全ガード】遷移先URLが正式なASP計測リンクでない公式直URL（プレースホルダー）の間は
+    // 本番Meta AffiliateClick / Google conversion タグを発火させず、コンソール＆内部イベントのみ記録する。
+    // affiliates.js に本番ASPリンク（px.a8.net / ck.jp.ap.valuecommerce.com 等）を設定した瞬間から自動で本番発火する。
+    if (!isOfficialAspUrl(targetUrl)) {
+      window.__NURSE_GUIDE_EVENTS__ = window.__NURSE_GUIDE_EVENTS__ || [];
+      window.__NURSE_GUIDE_EVENTS__.push({
+        event: 'AffiliateClickGuarded',
+        guarded: true,
+        reason: 'placeholder_direct_url',
+        targetUrl: targetUrl,
+        payload: payload,
+        ts: Date.now()
+      });
+      if (typeof console !== 'undefined' && typeof console.info === 'function') {
+        console.info('[NurseGuideTracking] Guarded production CV fire (placeholder URL):', affId, placement, targetUrl);
+      }
+      return eventId;
+    }
 
     if (typeof window.fbq === 'function' && tags.metaPixelId) {
       window.fbq('trackCustom', 'AffiliateClick', payload, { eventID: eventId });
@@ -323,7 +358,7 @@
     }
 
     window.__NURSE_GUIDE_EVENTS__ = window.__NURSE_GUIDE_EVENTS__ || [];
-    window.__NURSE_GUIDE_EVENTS__.push({ event: 'AffiliateClick', payload: payload, ts: Date.now() });
+    window.__NURSE_GUIDE_EVENTS__.push({ event: 'AffiliateClick', guarded: false, payload: payload, ts: Date.now() });
     return eventId;
   }
 
@@ -380,7 +415,7 @@
     var microEl = cardEl.querySelector('.cta-micro');
     if (microEl) microEl.style.color = dark;
     var cta = cardEl.querySelector('a.cta-btn');
-    if (cta && aff.ctaText && !cta.classList.contains('gloss-cta') && !cta.classList.contains('alt-btn') && !cta.classList.contains('lime-btn')) {
+    if (cta && aff.ctaText && !cta.classList.contains('gloss-cta') && !cta.classList.contains('alt-btn') && !cta.classList.contains('lime-btn') && !cta.classList.contains('coral-cta-btn')) {
       cta.innerHTML = aff.ctaText + '<span class="cta-btn-sub">' + (aff.ctaSub || '利用無料（公式サイトへ）') + '</span>';
       cta.style.background = 'linear-gradient(180deg, ' + gradTop + ' 0%, ' + color + ' 100%)';
       cta.style.boxShadow = '0 5px 0 ' + dark + ', 0 8px 18px rgba(15, 23, 42, 0.16)';
@@ -407,20 +442,24 @@
     }
 
     // 追従バー左側のサービス名テキスト・色も飛び先案件へ完全同期
-    var stickyNameEl = document.querySelector('#stickyCtaBar .sticky-cta-text span');
+    var stickyNameEl = document.querySelector('#stickyCtaBar .sticky-cta-name');
     if (stickyNameEl && aff.name) {
-      stickyNameEl.textContent = aff.name + '（無料）';
-      if (aff.themeColor) stickyNameEl.style.color = aff.themeColor;
+      stickyNameEl.textContent = aff.name;
+    }
+    var stickySubEl = document.querySelector('#stickyCtaBar .sticky-cta-sub');
+    if (stickySubEl && aff.stickyLead) {
+      stickySubEl.textContent = aff.stickyLead;
     }
 
-    // 主力CTAボタン（rank1_main / bottom_rank1 / sticky_bar）の表示文言も完全同期
+    // 主力CTAボタン（sticky_bar 等）の表示文言も完全同期
     document.querySelectorAll('a[data-aff-id]').forEach(function (anchor) {
       var placement = anchor.getAttribute('data-placement') || '';
-      var affId = anchor.getAttribute('data-aff-id');
       if (placement === 'sticky_bar') {
         if (aff.stickyText) anchor.textContent = aff.stickyText;
-        if (aff.themeColor) anchor.style.background = aff.themeColor;
-      } else if ((placement === 'bottom_rank1' || /^guide_.*rank1/i.test(placement)) && !anchor.classList.contains('gloss-cta') && !anchor.classList.contains('lime-btn') && !anchor.classList.contains('cta-solid')) {
+        if (aff.themeColor && !anchor.classList.contains('sticky-coral-keep')) {
+          anchor.style.background = 'linear-gradient(180deg, ' + (aff.ctaGradTop || aff.themeColor) + ' 0%, ' + aff.themeColor + ' 100%)';
+        }
+      } else if ((placement === 'bottom_rank1' || /^guide_.*rank1/i.test(placement)) && !anchor.classList.contains('gloss-cta') && !anchor.classList.contains('lime-btn') && !anchor.classList.contains('coral-cta-btn') && !anchor.classList.contains('cta-solid')) {
         if (aff.ctaText) {
           var ctaGradTop = aff.ctaGradTop || aff.themeColor || '#ff7994';
           var ctaDark = aff.themeDark || aff.themeColor || '#b33650';
@@ -448,18 +487,35 @@
       var aff = affiliates[effectiveId] || affiliates[affId];
       if (!aff || !aff.url) return;
 
-      anchor.setAttribute('href', buildTrackedUrl(aff.url, affId, placement, area));
+      var trackedHref = buildTrackedUrl(aff.url, affId, placement, area);
+      var isLiveAsp = isOfficialAspUrl(aff.url);
+      anchor.setAttribute('href', trackedHref);
       anchor.setAttribute('rel', 'noopener noreferrer sponsored');
       anchor.setAttribute('target', '_blank');
+      anchor.setAttribute('data-effective-aff', effectiveId);
+      anchor.setAttribute('data-cv-guarded', isLiveAsp ? 'active' : 'placeholder');
+
+      if (anchor.getAttribute('data-track-bound') === '1') return;
+      anchor.setAttribute('data-track-bound', '1');
 
       anchor.addEventListener('click', function () {
-        anchor.setAttribute('href', buildTrackedUrl(aff.url, affId, placement, area));
-        fireAffiliateClick(effectiveId, placement, area);
+        var curAffId = anchor.getAttribute('data-aff-id') || affId;
+        var curPlace = anchor.getAttribute('data-placement') || placement;
+        var curArea = anchor.getAttribute('data-area') || area;
+        var curEffId = resolveAffId(curAffId, curPlace);
+        var curAff = affiliates[curEffId] || affiliates[curAffId] || aff;
+        var rawUrl = (curAff && curAff.url) ? curAff.url : '';
+        if (rawUrl) {
+          anchor.setAttribute('href', buildTrackedUrl(rawUrl, curAffId, curPlace, curArea));
+          anchor.setAttribute('data-cv-guarded', isOfficialAspUrl(rawUrl) ? 'active' : 'placeholder');
+        }
+        fireAffiliateClick(curEffId, curPlace, curArea, rawUrl);
       });
     });
   }
 
   window.NurseGuideTracking = {
+    isOfficialAspUrl: isOfficialAspUrl,
     captureUrlParams: captureUrlParams,
     readSavedParams: readSavedParams,
     getActiveVariant: getActiveVariant,

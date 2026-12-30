@@ -1,5 +1,8 @@
 /**
  * ひるナース｜ASP送客リンク・案件別AB連動・公式ロゴ差替・広告計測タグ設定
+ * ※本番アフィリエイトURL（px.a8.net / ck.jp.ap.valuecommerce.com 等）が開通するまでは
+ *   ad-tags.js の isOfficialAspUrl ガードにより本番Meta AffiliateClick / Google conversion の誤発火を完全遮断。
+ *   url を本番ASPリンクへ差し替えた瞬間から自動で本番CV発火が有効化されます。
  */
 window.NURSE_GUIDE_CONFIG = {
   siteName: 'ひるナース',
@@ -28,10 +31,11 @@ window.NURSE_GUIDE_CONFIG = {
       highlights: ['累計24万件超', '地域専任制', 'LINE相談OK'],
       highlightLabels: ['取り扱い累計', '強み', '連絡手段'],
       rating: '4.8',
-      desc: 'エリア専任の担当者が、地元の「日勤のみ・高給与・病院以外」の非公開枠をピックアップ。職場の人間関係や残業実態まで応募前に教えてくれます。',
+      desc: 'エリア専任の担当者が、地元の「美容皮膚科・健診・企業など夜勤なし日勤枠」を厳選提案。職場の人間関係や残業実態まで応募前に教えてくれます。',
       ctaText: 'ナース専科 転職で非公開枠を見る',
       ctaSub: '登録60秒・利用完全無料',
-      stickyText: '非公開枠を見る →',
+      stickyLead: '登録60秒・初回確認後はLINE相談OK',
+      stickyText: '非公開枠を見る ▶',
       themeColor: '#e84d6b',
       themeDark: '#b33650',
       themeSoft: '#fff4f6',
@@ -44,28 +48,33 @@ window.NURSE_GUIDE_CONFIG = {
       subIdParam: 'sid',
       asp: 'A8.net / afb / レントラックス',
       fvKicker: 'もう夜勤で肌もメンタルも削るの、終わりにしない？',
-      fvBigNumHtml: '月給<span class="num-red">40万</span><span class="num-x">×</span>年休<span class="num-red">128日</span>',
-      fvSubLine: '定時あがり・土日休みで、お金も休みもぜんぶ欲張る日勤ナースへ',
-      fvPills: ['夜勤ゼロ', '土日祝休み', '残業ほぼナシ', '美容・健診OK'],
+      fvBigNumHtml: '月給<span class="num-red">40万</span><span class="num-x">・</span>年休<span class="num-red">125日</span><span class="num-unit">超も</span>',
+      fvSubLine: '美容皮膚科・健診・長期派遣から合う日勤を選ぶ',
+      fvPills: ['夜勤ゼロ', '美容10時出勤', '土日祝固定休', '残業ほぼナシ'],
       fvPhotoCopyHtml: '「夜勤をやめて、<br><span class="serif-lg">やっと私</span>に戻れた。」<br><span class="serif-sm">定時で帰って、しっかり稼ぐ新しい日勤。</span>',
+      warningBannerImg: 'images/rank-banner-nurse.jpg',
       warningBannerCatch: '地元の日勤・非公開枠と<br>リアルな評判がわかる',
       warningBannerChecks: [
-        '☑ エリア専任で職場の内部事情に精通',
-        '☑ 月給38万〜・日勤のみの非公開枠多数',
-        '☑ LINEで気軽に相談OK・利用完全無料'
+        '☑ 地域専任で職場の裏事情に詳しい',
+        '☑ 美容・健診など日勤の非公開枠多数',
+        '☑ 初回確認後はLINE相談OK・無料'
       ],
       warningDesc: 'エリア専任の担当者が地域のクリニックや病院事情を熟知しているため、<span class="hl-y">「残業の実態や有給の取りやすさ」など求人票だけでは絶対わからない裏側</span>を応募前に確認できます。',
       warningMicro: '＼ 登録60秒・ハズレ職場を避けて日勤を探すなら ／',
+      warningReviewAvatar: 'images/line-friend.jpg',
       warningReviewWho: '6年目・Kさん',
       warningReviewHead: '電話がしつこくなく、職場の裏側まで本音で聞けた！',
-      warningReviewBody: '夜勤明けに起こされるのが嫌で最初にLINE希望と伝えたら、ずっと丁寧に合わせてくれました。希望していた日勤クリニックの有給消化率や雰囲気まで事前に知れて安心でした。',
+      warningReviewBody: '夜勤明けに起こされるのが嫌で、最初の本人確認電話のときにLINE希望と伝えたら、その後はずっと丁寧に合わせてくれました。日勤クリニックの有給消化率や雰囲気まで事前に知れて安心でした。',
       warningPoints: [
         '<span class="r-red">離職率の高い地雷職場</span>を事前に見抜ける',
-        '<span class="r-red">職場のリアルな口コミ・内部情報</span>がとにかく詳しい',
-        '<span class="r-red">月給38万〜・日勤のみ</span>の非公開枠が豊富',
-        '<span class="r-red">LINEで気軽に相談OK！</span>電話ストレスを避けやすい',
-        '<span class="r-red">東証プライム上場グループ運営</span>で登録から入職まで完全無料'
-      ]
+        '<span class="r-red">職場のリアルな評判・内部情報</span>を応募前に聞ける',
+        '<span class="r-red">美容皮膚科・健診など日勤のみ</span>の非公開枠が豊富',
+        '<span class="r-red">初回確認後はLINE相談OK！</span>電話ストレスなし',
+        '<span class="r-red">東証プライム上場グループ運営</span>で完全無料'
+      ],
+      comparePhoneCare: '◎ 確認後<br>LINE可',
+      compareDayshift: '◎ 地域専任<br>非公開枠',
+      compareStrength: '24万件超<br>裏情報◎'
     },
     levwell: {
       id: 'levwell',
@@ -73,14 +82,15 @@ window.NURSE_GUIDE_CONFIG = {
       name: 'レバウェル看護',
       subName: '旧：看護のお仕事（現場取材の内部情報）',
       operatorNote: 'レバレジーズメディカルケア株式会社運営・厚生労働大臣許可済み',
-      badge: '職場の内部情報重視｜LINE完結OK',
-      highlights: ['公開15万件超', '内部取材◎', 'LINE完結OK'],
+      badge: '職場の内部情報重視｜LINE相談OK',
+      highlights: ['公開15万件超', '内部取材◎', 'LINE相談OK'],
       highlightLabels: ['公開求人数', '強み', 'やり取り'],
       rating: '4.7',
-      desc: '現場へ直接取材して集めた「師長さんの人柄・離職率・残業」がとにかく詳しい！LINEで求人が届くからシフトの合間にサクッと見比べられます。',
+      desc: '現場へ直接取材して集めた「師長さんの人柄・離職率・残業」がとにかく詳しい！初回ヒアリング後はLINEで求人が届くからシフトの合間に見比べられます。',
       ctaText: 'レバウェル看護で内部情報を見る',
       ctaSub: 'LINE相談OK・利用完全無料',
-      stickyText: '内部情報を見る →',
+      stickyLead: '公開15万件超・職場の人間関係まで事前開示',
+      stickyText: '内部情報を見る ▶',
       themeColor: '#17a69a',
       themeDark: '#0d665e',
       themeSoft: '#effaf9',
@@ -95,26 +105,31 @@ window.NURSE_GUIDE_CONFIG = {
       fvKicker: 'もう職場の人間関係で泣くの、終わりにしない？',
       fvBigNumHtml: '月給<span class="num-red">39万</span><span class="num-x">×</span>残業<span class="num-red">ほぼ0</span>',
       fvSubLine: '入職前に離職率も師長の人柄も知ってから選ぶ、失敗ゼロの日勤転職',
-      fvPills: ['LINE完結OK', '内部取材◎', '夜勤ゼロ', '非公開枠あり'],
+      fvPills: ['LINE相談OK', '内部取材◎', '夜勤ゼロ', '非公開枠あり'],
       fvPhotoCopyHtml: '入る前に<span class="serif-lg">本音</span>を知る。<br><span class="serif-sm">人間関係で消耗しない、穏やかな日勤へ。</span>',
+      warningBannerImg: 'images/rank-banner-levwell.jpg',
       warningBannerCatch: '現場へ直接取材した<br>職場のリアルな本音がわかる',
       warningBannerChecks: [
         '☑ 師長の人柄・離職率までマイナス面も開示',
-        '☑ LINE中心でやり取り完結・電話ストレスなし',
+        '☑ 初回確認後はLINE中心で電話ストレスなし',
         '☑ 公開15万件超から日勤・病院以外を比較'
       ],
       warningDesc: 'スタッフが直接現場へ足を運んで取材しているため、<span class="hl-y">「職場の雰囲気・人間関係・残業の実態」など良い点も悪い点も隠さず</span>事前に教えてもらえます。',
       warningMicro: '＼ LINE中心で人間関係重視の職場を探すなら ／',
+      warningReviewAvatar: 'images/avatar-rina.jpg',
       warningReviewWho: '8年目・Rさん',
       warningReviewHead: 'マイナス面まで教えてくれたから納得して決められた！',
-      warningReviewBody: '良いところだけでなく残業や雰囲気のリアルまで話してくれたので職場ごとの違いがわかりやすく、LINEでマイペースに比較できたのが助かりました。',
+      warningReviewBody: '良いところだけでなく残業や雰囲気のリアルまで話してくれたので職場ごとの違いがわかりやすく、LINE中心でマイペースに比較できたのが助かりました。',
       warningPoints: [
         '<span class="r-red">現場へ直接取材したリアルな内部情報</span>を事前に教えてくれる',
         '<span class="r-red">師長の人柄・人間関係・離職率</span>のマイナス面まで率直に開示',
-        '<span class="r-red">LINE中心でやり取り完結</span>できるから電話が苦手でも安心',
+        '<span class="r-red">初回確認後はLINE中心でやり取り</span>できるから電話が苦手でも安心',
         '<span class="r-red">公開15万件超</span>の圧倒的な求人数から日勤・病院以外を比較',
         '<span class="r-red">自分のペースで情報収集だけ</span>でも気軽に使える'
-      ]
+      ],
+      comparePhoneCare: '◎ LINEで<br>比較OK',
+      compareDayshift: '◎ 15万件<br>＋非公開',
+      compareStrength: '直接取材<br>本音開示'
     },
     nursehatarako: {
       id: 'nursehatarako',
@@ -129,7 +144,8 @@ window.NURSE_GUIDE_CONFIG = {
       desc: '気になっている近所のクリニックや企業に空きがあるか代わりに聞いてくれる「逆指名」に対応。担当変更もできる専用窓口があって安心です。',
       ctaText: 'ナースではたらこで空き枠を見る',
       ctaSub: '逆指名対応・利用完全無料',
-      stickyText: '空き枠を見る →',
+      stickyLead: '東証プライム上場ディップ運営・逆指名OK',
+      stickyText: '空き枠を見る ▶',
       themeColor: '#e06b2b',
       themeDark: '#9a4313',
       themeSoft: '#fff7f0',
@@ -144,8 +160,9 @@ window.NURSE_GUIDE_CONFIG = {
       fvKicker: '近所のキレイなクリニック、実は空きがあるかも？',
       fvBigNumHtml: '月給<span class="num-red">38万</span><span class="num-x">×</span>駅チカ<span class="num-red">日勤</span>',
       fvSubLine: '表に出ていない募集枠までプロに代わりに調べてもらう逆指名転職',
-      fvPills: ['逆指名OK', '土日祝休み', '夜勤ゼロ', '上場企業運営'],
+      fvPills: ['逆指名OK', '土日祝固定休', '夜勤ゼロ', '上場企業運営'],
       fvPhotoCopyHtml: '<span class="serif-lg">働きたい場所</span>を自分で選ぶ。<br><span class="serif-sm">妥協しない日勤シフトへ。</span>',
+      warningBannerImg: 'images/rank-banner-nurse.jpg',
       warningBannerCatch: '気になる職場の空き枠を<br>代わりに調べてくれる逆指名',
       warningBannerChecks: [
         '☑ 東証プライム上場（ディップ）運営の安心感',
@@ -154,6 +171,7 @@ window.NURSE_GUIDE_CONFIG = {
       ],
       warningDesc: '「家から近いあのクリニックで働きたい」という希望に対し、<span class="hl-y">表に出ていない募集枠の有無や職場の評判までプロが代わりに確認</span>してくれる逆指名に対応しています。',
       warningMicro: '＼ 気になる職場を逆指名でじっくり調べるなら ／',
+      warningReviewAvatar: 'images/avatar-mayu.jpg',
       warningReviewWho: '7年目・Mさん',
       warningReviewHead: '気になっていた近所のクリニックの空きを見つけてくれた！',
       warningReviewBody: '求人サイトには出ていなかった駅チカの日勤クリニックを逆指名で調べてもらい、有給の取りやすさや給与交渉までお任せできて本当に良かったです。',
@@ -161,9 +179,12 @@ window.NURSE_GUIDE_CONFIG = {
         '<span class="r-red">東証プライム上場（ディップ）運営</span>の安心サポート',
         '<span class="r-red">気になるクリニックを逆指名</span>して空き状況と評判を調査代行',
         '<span class="r-red">あんしんサポート窓口</span>があり担当が合わなければすぐ変更OK',
-        '<span class="r-red">土日休み・残業なし</span>の好条件枠が豊富',
+        '<span class="r-red">健診・クリニックの日勤好条件枠</span>が豊富',
         '<span class="r-red">面接時の給与交渉</span>までお任せで年収アップも狙える'
-      ]
+      ],
+      comparePhoneCare: '○ 窓口で<br>変更OK',
+      compareDayshift: '◎ 希望先<br>逆指名可',
+      compareStrength: '上場運営<br>空き調査'
     },
     supernurse: {
       id: 'supernurse',
@@ -172,13 +193,14 @@ window.NURSE_GUIDE_CONFIG = {
       subName: '創業30年超・高時給の長期派遣＆応援ナース',
       operatorNote: '株式会社スーパーナース運営・登録実績14万人超・厚生労働大臣許可済み',
       badge: '高時給×日勤の長期派遣｜応援ナース',
-      highlights: ['登録14万人超', '高時給派遣', '創業30年超'],
+      highlights: ['登録14万人超', '長期派遣特化', '創業30年超'],
       highlightLabels: ['登録実績', '強み', '運営歴'],
       rating: '4.7',
-      desc: '正社員の委員会・残業・ドロドロ人間関係に縛られず、「日勤のみ×高時給の長期派遣」や期間限定の応援ナースで自由に稼ぐ看護師さんに大人気。',
-      ctaText: 'スーパーナースで派遣枠を見る',
-      ctaSub: '登録60秒・利用完全無料',
-      stickyText: '派遣枠を見る →',
+      desc: '正社員の委員会・残業・ドロドロ人間関係に縛られず、「週3〜5日×高時給の日勤長期派遣（2ヶ月〜）」や期間限定の応援ナースで自由に稼ぐ看護師さんに大人気。',
+      ctaText: 'スーパーナースで長期派遣枠を見る',
+      ctaSub: '週3〜5日長期派遣・応援ナース対象（無料）',
+      stickyLead: '週3〜5日長期派遣・応援ナース専用（単発除く）',
+      stickyText: '長期派遣枠を見る ▶',
       themeColor: '#2563eb',
       themeDark: '#1d4ed8',
       themeSoft: '#eff6ff',
@@ -192,28 +214,33 @@ window.NURSE_GUIDE_CONFIG = {
       asp: 'バリューコマース',
       isDispatchMode: true,
       fvKicker: '委員会も残業も、もう正社員に縛られなくていい。',
-      fvBigNumHtml: '時給<span class="num-red">2,200円</span><span class="num-x">×</span>日勤<span class="num-red">のみ</span>',
-      fvSubLine: '週4〜5日・残業ゼロ契約で、手取りも自由時間もぜんぶ確保する派遣ナースへ',
-      fvPills: ['時給2,000円超', '委員会なし', '夜勤ゼロ', '更新自由'],
-      fvPhotoCopyHtml: '「<span class="serif-lg">正社員</span>に縛られず、<br>私らしく稼ぐ。」<br><span class="serif-sm">残業ゼロ契約の新しい派遣ナース。</span>',
+      fvBigNumHtml: '時給<span class="num-red">2,400円</span><span class="num-x">×</span>残業<span class="num-red">ゼロ</span><span class="num-unit">契約</span>',
+      fvSubLine: '週3〜5日の日勤長期派遣・応援で月収35〜45万円へ',
+      fvPills: ['週3〜5日派遣', '委員会なし', '夜勤ゼロ', '更新自由'],
+      fvPhotoCopyHtml: '「<span class="serif-lg">正社員</span>に縛られず、<br>私らしく稼ぐ。」<br><span class="serif-sm">残業ゼロ契約の日勤長期派遣・応援ナース。</span>',
+      warningBannerImg: 'images/rank-banner-dispatch.jpg',
       warningBannerCatch: '正社員のしがらみゼロ！<br>高時給×日勤の長期派遣',
       warningBannerChecks: [
-        '☑ 時給2,000円超の高時給×日勤のみ長期派遣',
-        '☑ 残業なし・委員会なしを契約書で明確化',
-        '☑ 創業30年超・登録実績14万人超の老舗運営'
+        '☑ 時給2,200〜2,400円超×日勤のみ長期派遣',
+        '☑ 残業なし・委員会なしを雇用契約書で明記',
+        '☑ 週3〜5日長期派遣・応援ナース専門（創業30年超）'
       ],
-      warningDesc: '正社員特有の委員会・持ち帰り仕事・人間関係のしがらみから離れ、<span class="hl-y">「時給2,000円超×残業ゼロ契約の日勤長期派遣・応援ナース」</span>で自分のペースでしっかり稼げます。',
-      warningMicro: '＼ 委員会・残業なしで高時給×日勤を狙うなら ／',
+      warningDesc: '正社員特有の委員会・持ち帰り仕事・人間関係のしがらみから離れ、<span class="hl-y">「週3〜5日×残業ゼロ契約の日勤長期派遣・応援ナース」</span>で自分のペースでしっかり稼げます（※1日単発バイトのみ希望は対象外）。',
+      warningMicro: '＼ 委員会・残業なしで高時給×長期派遣を狙うなら ／',
+      warningReviewAvatar: 'images/avatar-mayu.jpg',
       warningReviewWho: '9年目・Yさん',
       warningReviewHead: '委員会も残業もゼロで、病棟時代と手取りほぼ同じ！',
-      warningReviewBody: '正社員の人間関係に疲れて長期派遣へ切り替えました。契約条件が書面でハッキリ決まっているのでサービス残業もなく、毎日定時で帰れるようになって心身ともに回復しました。',
+      warningReviewBody: '正社員の人間関係に疲れて週4日の日勤長期派遣へ切り替えました。契約条件が書面でハッキリ決まっているのでサービス残業もなく、毎日定時で帰れるようになって心身ともに回復しました。',
       warningPoints: [
-        '<span class="r-red">時給2,000円超の高時給×日勤のみ</span>の長期派遣・応援ナースに特化',
+        '<span class="r-red">時給2,200〜2,400円超×日勤のみ</span>の長期派遣・応援ナースに特化',
         '<span class="r-red">残業なし・委員会なし</span>の契約条件が書面でハッキリ決まる',
-        '<span class="r-red">人間関係が合わなければ更新しない選択</span>もできて気がラク',
-        '<span class="r-red">登録実績14万人超・創業30年超</span>の老舗でサポートが手厚い',
-        '<span class="r-red">週3〜4日や期間限定</span>などライフスタイルに合わせて自由に選べる'
-      ]
+        '<span class="r-red">人間関係が合わなければ契約満了で終われる</span>から気がラク',
+        '<span class="r-red">登録実績14万人超・創業30年超</span>の老舗で派遣フォローが手厚い',
+        '<span class="r-red">週3〜5日の長期派遣・応援ナース対象</span>（※1日単発のみは対象外）'
+      ],
+      comparePhoneCare: '◎ 確認後<br>Web/LINE',
+      compareDayshift: '◎ 高時給<br>長期派遣',
+      compareStrength: '残業なし<br>週3〜5日'
     },
     clears: {
       id: 'clears',
@@ -228,7 +255,8 @@ window.NURSE_GUIDE_CONFIG = {
       desc: '医療現場に詳しい専任プロが、希望の休み・給与・働き方を丁寧に整理し、ピッタリの非公開日勤枠だけを厳選提案してくれます。',
       ctaText: 'クリアス看護で非公開枠を見る',
       ctaSub: '登録60秒・利用完全無料',
-      stickyText: '非公開枠を見る →',
+      stickyLead: '専任プロが希望に合う日勤非公開枠を厳選',
+      stickyText: '非公開枠を見る ▶',
       themeColor: '#7c3aed',
       themeDark: '#5b21b6',
       themeSoft: '#f5f3ff',
@@ -242,10 +270,11 @@ window.NURSE_GUIDE_CONFIG = {
       subIdParam: 'sid',
       asp: 'A8.net',
       fvKicker: 'もう夜勤で肌もメンタルも削るの、終わりにしない？',
-      fvBigNumHtml: '月給<span class="num-red">40万</span><span class="num-x">×</span>年休<span class="num-red">128日</span>',
-      fvSubLine: '定時あがり・土日休みで、お金も休みもぜんぶ欲張る日勤ナースへ',
-      fvPills: ['夜勤ゼロ', '土日祝休み', '残業ほぼナシ', '美容・健診OK'],
+      fvBigNumHtml: '月給<span class="num-red">40万</span><span class="num-x">・</span>年休<span class="num-red">125日</span><span class="num-unit">超も</span>',
+      fvSubLine: '美容皮膚科・健診・長期派遣から合う日勤を選ぶ',
+      fvPills: ['夜勤ゼロ', '美容10時出勤', '土日祝固定休', '残業ほぼナシ'],
       fvPhotoCopyHtml: '「夜勤をやめて、<br><span class="serif-lg">やっと私</span>に戻れた。」<br><span class="serif-sm">定時で帰って、しっかり稼ぐ新しい日勤。</span>',
+      warningBannerImg: 'images/rank-banner-nurse.jpg',
       warningBannerCatch: '希望条件に合う日勤枠だけ<br>専任プロが厳選提案',
       warningBannerChecks: [
         '☑ 外れ求人の大量送付なし・厳選紹介',
@@ -254,6 +283,7 @@ window.NURSE_GUIDE_CONFIG = {
       ],
       warningDesc: '医療業界に詳しい専任プロが希望条件を丁寧に整理し、<span class="hl-y">ミスマッチな求人を押し付けずに日勤・高待遇の非公開枠だけを厳選提案</span>してくれます。',
       warningMicro: '＼ 希望に合う非公開日勤枠だけ厳選して見るなら ／',
+      warningReviewAvatar: 'images/avatar-friend-miho.jpg',
       warningReviewWho: '5年目・Sさん',
       warningReviewHead: '急かされずに納得いく条件まで粘り強く交渉してくれた！',
       warningReviewBody: '自分のペースで比較したかったので、的外れな求人が大量に届かず本当に合うクリニックだけ厳選して紹介してくれたのがありがたかったです。',
@@ -263,7 +293,10 @@ window.NURSE_GUIDE_CONFIG = {
         '<span class="r-red">日勤のみ・高給与の非公開求人</span>を丁寧に紹介',
         '<span class="r-red">無理に転職を急かされない</span>から情報収集だけでも安心',
         '<span class="r-red">登録から入職まで完全無料</span>'
-      ]
+      ],
+      comparePhoneCare: '◎ 無理な<br>催促なし',
+      compareDayshift: '◎ 厳選の<br>非公開枠',
+      compareStrength: '条件交渉<br>個別代行'
     },
     mynavi: {
       id: 'mynavi',
@@ -284,29 +317,35 @@ window.NURSE_GUIDE_CONFIG = {
       desc: '美容クリニック・一般企業・健診センターなど病院以外の選択肢を広く見たいならここ！初めての転職でも丁寧に寄り添ってくれます。',
       ctaText: 'マイナビ看護師で非公開枠を見る',
       ctaSub: '利用完全無料・病院以外の求人を確認',
-      stickyText: '非公開枠を見る →',
+      stickyLead: '大手マイナビ運営・美容や企業看護師が豊富',
+      stickyText: '非公開枠を見る ▶',
       url: 'https://kango.mynavi.jp/',
       officialLogoUrl: '',
       subIdParam: 'pbid',
       asp: 'A8.net / afb / アクセストレード',
+      warningBannerImg: 'images/rank-banner-levwell.jpg',
       warningBannerCatch: '美容・企業・健診など<br>病院以外の人気枠が豊富',
       warningBannerChecks: [
         '☑ 美容クリニック・企業看護師・健診が充実',
         '☑ 大手マイナビ運営で面接対策・添削も手厚い',
         '☑ 現場訪問で集めたリアルな職場情報を提供'
       ],
-      warningDesc: '病院病棟だけでなく、<span class="hl-y">美容クリニック・一般企業・健診センター・保育園など日勤中心の病院以外の選択肢</span>まで幅広く比較できる大手サービスです。',
+      warningDesc: '病院病棟だけでなく、<span class="hl-y">美容クリニック・一般企業・健診センター・治験CRCなど日勤中心の病院以外の選択肢</span>まで幅広く比較できる大手サービスです。',
       warningMicro: '＼ 美容・企業・健診など病院以外の日勤を探すなら ／',
+      warningReviewAvatar: 'images/avatar-friend-miho.jpg',
       warningReviewWho: '6年目・Aさん',
       warningReviewHead: '病院以外の選択肢まで丁寧に比較できて視野が広がった！',
-      warningReviewBody: '健診センターと美容クリニックで迷っていましたが、それぞれの残業実態や向いている人の特徴まで詳しく教えてもらえて納得して転職できました。',
+      warningReviewBody: '健診センターと美容クリニックで迷っていましたが、それぞれの残業実態や休みの違いまで詳しく教えてもらえて納得して転職できました。',
       warningPoints: [
         '<span class="r-red">美容クリニック・一般企業・健診</span>など病院以外の求人が豊富',
         '<span class="r-red">大手マイナビ運営</span>で面接対策・書類添削のサポートが手厚い',
         '<span class="r-red">全国の拠点から現場へ直接訪問</span>してリアルな環境を調査',
-        '<span class="r-red">日勤のみ・土日祝休み</span>の人気非公開枠が多数',
+        '<span class="r-red">土日祝固定休みの健診・企業枠</span>も多数取り扱い',
         '<span class="r-red">利用完全無料</span>で初めての転職でも安心'
-      ]
+      ],
+      comparePhoneCare: '○ 時間に<br>丁寧配慮',
+      compareDayshift: '◎ 美容・<br>企業豊富',
+      compareStrength: '病院外の<br>求人に◎'
     }
   },
 
