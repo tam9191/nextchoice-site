@@ -1,4 +1,4 @@
-/* リフォームちゃん v7（老眼対応・全体文字拡大版：案A=#8/#1純粋漫画LP、案B=#2外壁塗装123完全コピー） */
+/* リフォームちゃん v11（外壁塗装×太陽光：相見積もり漫画LP・ニッカ直営専用LP・2大ルート比較LP） */
 *, *::before, *::after { box-sizing: border-box; }
 html, body {
   margin: 0;
@@ -13,7 +13,7 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: #0066cc; }
 
 /* =========================================================
-   案A：純粋漫画LP（#8 補助金ナビ × #1 節約マスター情報局 完全TTP・大きめ文字）
+   案A：純粋漫画LP（相見積もり版 index.html ＆ ニッカ直営版 reest.html）
    ========================================================= */
 body.lp-manga-a {
   background: #f5f5f5;
@@ -52,22 +52,41 @@ body.lp-manga-a {
   background: #ffffff;
 }
 .a-footnote {
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.6;
   color: #4b5563;
-  padding: 10px 14px 12px;
+  padding: 12px 14px 14px;
   margin: 0;
-  background: #ffffff;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
 }
+
+/* 中盤CTAボックス（漫画読了直後の4画面目離脱防止） */
+.a-mid-cta-box {
+  margin: 14px 12px 6px;
+  padding: 18px 14px 16px;
+  background: linear-gradient(180deg, #fffdf2 0%, #fff7ed 100%);
+  border: 2.5px solid #fdba74;
+  border-radius: 14px;
+  text-align: center;
+}
+.a-mid-cta-lead {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  font-weight: 900;
+  color: #b91c1c;
+  line-height: 1.45;
+}
+
 .a-text-block {
-  padding: 24px 16px;
+  padding: 22px 16px;
   text-align: center;
   background: #ffffff;
 }
 .a-text-block p {
   margin: 0 0 12px;
-  font-size: 21px;
-  line-height: 1.78;
+  font-size: 19.5px;
+  line-height: 1.74;
   font-weight: 900;
   color: #111827;
 }
@@ -88,7 +107,7 @@ body.lp-manga-a {
   font-weight: 900;
 }
 .a-media-box {
-  padding: 0 10px 6px;
+  padding: 0 10px 8px;
   background: #ffffff;
 }
 .a-media-box img {
@@ -97,47 +116,60 @@ body.lp-manga-a {
   border-radius: 6px;
 }
 .a-cta-area {
-  padding: 16px 14px 26px;
+  padding: 14px 14px 24px;
   text-align: center;
   background: #ffffff;
 }
 .a-cta-btn {
   display: block;
   width: 100%;
-  background: linear-gradient(180deg, #7ad11e 0%, #52ae0e 55%, #418e09 100%);
+  background: linear-gradient(180deg, #ea7a1c 0%, #c25709 100%);
   color: #ffffff !important;
   text-decoration: none;
-  font-size: 22px;
+  font-size: 17.8px;
   font-weight: 900;
-  line-height: 1.38;
-  padding: 20px 14px;
-  border-radius: 10px;
-  box-shadow: 0 5px 0 #2d6605, 0 8px 18px rgba(65, 142, 9, 0.30);
+  line-height: 1.42;
+  padding: 17px 8px;
+  border-radius: 12px;
+  box-shadow: 0 5px 0 #8c3d05, 0 8px 18px rgba(194, 87, 9, 0.28);
   transition: transform 0.12s ease;
+}
+.a-cta-btn.is-nikka {
+  background: linear-gradient(180deg, #24b457 0%, #15803d 100%);
+  box-shadow: 0 5px 0 #0f5c2b, 0 8px 18px rgba(21, 128, 61, 0.28);
 }
 .a-cta-btn:active {
   transform: translateY(2px);
 }
 .a-cta-sub {
-  margin: 12px 0 0;
-  font-size: 14px;
+  margin: 10px 0 0;
+  font-size: 12.2px;
   color: #374151;
   font-weight: 800;
+  line-height: 1.5;
 }
+
+/* 47都道府県リンク表 */
 .a-pref-wrap {
-  padding: 12px 10px 28px;
+  padding: 12px 10px 22px;
   background: #ffffff;
 }
 .a-pref-title {
   text-align: center;
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 900;
   color: #111827;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 .a-pref-title span {
   background: linear-gradient(transparent 58%, #fff066 58%);
   padding: 0 4px;
+}
+.a-pref-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: #4b5563;
+  line-height: 1.55;
 }
 .a-pref-table {
   width: 100%;
@@ -150,7 +182,7 @@ body.lp-manga-a {
   background: #4882b4;
   color: #ffffff;
   font-weight: 900;
-  font-size: 15px;
+  font-size: 14.5px;
   text-align: center;
   padding: 10px 4px;
   border: 1px solid #cbd5e1;
@@ -171,11 +203,80 @@ body.lp-manga-a {
   color: #111827;
   text-decoration: underline;
   font-weight: 800;
+  font-size: 15px;
+}
+
+/* 確定率100% AD-HOME 足場共用クロスセル特別枠 */
+.a-solar-cross {
+  margin: 6px 12px 24px;
+  padding: 18px 14px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2.5px solid #f59e0b;
+  border-radius: 14px;
+}
+.a-solar-badge {
+  display: inline-block;
+  background: #b45309;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.a-solar-title {
+  margin: 0 0 10px;
+  font-size: 18.5px;
+  font-weight: 900;
+  color: #78350f;
+  line-height: 1.45;
+}
+.a-solar-title span {
+  color: #dc2626;
+}
+.a-solar-desc {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: #1f2937;
+  font-weight: 600;
+}
+.a-solar-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(180deg, #059669 0%, #047857 100%);
+  color: #ffffff !important;
+  text-decoration: none;
+  text-align: center;
+  font-size: 17.5px;
+  font-weight: 900;
+  line-height: 1.4;
+  padding: 15px 12px;
+  border-radius: 10px;
+  box-shadow: 0 4px 0 #064e3b;
+}
+.a-solar-route-switch {
+  margin: 0 12px 22px;
+  padding: 14px;
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+.a-solar-route-switch a {
+  display: inline-block;
+  margin-top: 6px;
+  color: #1d4ed8;
+  font-weight: 900;
   font-size: 15.5px;
 }
 
 /* =========================================================
-   案B：検索比較ランキングLP（#2 外壁塗装123.com 完全TTP・老眼対応大きめ文字）
+   案B：検索向け 2大見積もりルート比較＋太陽光特別枠（hikaku.html）
    ========================================================= */
 body.lp-rank-b {
   background: #f3f4f6;
@@ -194,16 +295,27 @@ body.lp-rank-b {
 .b-inner {
   padding: 12px 10px 28px;
 }
+.b-lead-intro {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px 13px;
+  margin: 4px 0 16px;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: #1f2937;
+  font-weight: 600;
+}
 .b-sec-bar {
-  background: #7793b4;
+  background: #1e3a8a;
   color: #ffffff;
-  font-size: 18.5px;
+  font-size: 18px;
   font-weight: 900;
-  line-height: 1.4;
+  line-height: 1.42;
   padding: 13px 14px;
   position: relative;
-  margin: 14px 0 22px;
-  border-radius: 2px;
+  margin: 14px 0 20px;
+  border-radius: 4px;
 }
 .b-sec-bar::after {
   content: "";
@@ -214,118 +326,148 @@ body.lp-rank-b {
   height: 0;
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
-  border-top: 10px solid #7793b4;
+  border-top: 10px solid #1e3a8a;
 }
 
-/* 3社比較表（老眼対応：文字13.5〜15px・見にくい長文を簡潔化） */
+/* 比較表（ヒカ／ーク途中改行割れ完全防止＋立体公式ボタン） */
 .rank-table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  margin: 0 0 28px;
-  font-size: 14px;
+  margin: 0 0 26px;
+  font-size: 13.5px;
   background: #ffffff;
 }
 .rank-table th,
 .rank-table td {
   border: 1px solid #cbd5e1;
-  padding: 10px 4px;
+  padding: 9px 4px;
   text-align: center;
   vertical-align: middle;
-  word-break: break-word;
 }
 .rank-table th {
-  width: 20%;
-  background: #f3f4f6;
+  width: 17%;
+  background: #f1f5f9;
   color: #1f2937;
-  font-weight: 800;
-  font-size: 13.5px;
+  font-weight: 900;
+  font-size: 12.5px;
   line-height: 1.35;
 }
 .rank-table td {
-  width: 26.6%;
+  width: 27.66%;
   background: #ffffff;
   color: #111827;
-  line-height: 1.45;
-  font-size: 13.5px;
+  line-height: 1.42;
+  font-size: 13px;
 }
-.tbl-wreath {
-  width: 64px;
-  height: 46px;
-  margin: 0 auto;
-  display: block;
+.tbl-route-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 900;
+  line-height: 1.25;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #0284c7;
+}
+.tbl-route-pill.is-direct {
+  background: #ea580c;
+}
+.tbl-route-pill.is-solar {
+  background: #b45309;
 }
 .tbl-thumb {
   width: 100%;
   height: auto;
   border: 1px solid #d1d5db;
-  border-radius: 3px;
+  border-radius: 4px;
   margin: 0 auto 6px;
 }
 .tbl-svc-link {
   color: #0055bb;
   font-weight: 900;
-  font-size: 13.5px;
+  font-size: 13px;
   text-decoration: underline;
-  display: inline-block;
-  line-height: 1.35;
+  display: block;
+  line-height: 1.32;
+  word-break: keep-all;
+  overflow-wrap: normal;
 }
 .tbl-pt {
   text-align: center !important;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 800;
-  line-height: 1.45;
-  padding: 10px 5px !important;
-}
-.tbl-stars {
-  color: #f5b301;
-  font-size: 15px;
-  letter-spacing: 0.5px;
-  display: block;
-}
-.tbl-score {
-  font-size: 15px;
-  font-weight: 900;
-  color: #111827;
+  line-height: 1.42;
+  padding: 9px 4px !important;
 }
 .mark-ring {
-  width: 34px;
-  height: 34px;
-  margin: 0 auto 4px;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 3px;
   display: block;
 }
 .tbl-subval {
-  font-size: 14.5px;
+  display: block;
+  font-size: 13px;
   font-weight: 900;
   color: #111827;
+  line-height: 1.3;
+}
+.tbl-mini-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 8px 3px;
+  border-radius: 6px;
+  box-shadow: 0 3px 0 #14532d;
+}
+.tbl-mini-btn:active {
+  transform: translateY(1px);
 }
 
-/* 1位〜3位 個別詳細ブロック（#2完全準拠・大きめ文字） */
+/* ルート別詳細カード */
 .rank-card {
-  padding: 10px 0 30px;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 14px 12px 28px;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
   margin-bottom: 26px;
+  background: #ffffff;
 }
-.rank-card.is-flash {
-  outline: 3px solid #22c55e;
-  outline-offset: 6px;
+.rank-card.is-solar-card {
+  background: #fffdf7;
+  border-color: #f59e0b;
+}
+.route-kicker {
+  display: inline-block;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 900;
+  padding: 5px 12px;
   border-radius: 6px;
+  margin-bottom: 8px;
+}
+.route-kicker.is-direct {
+  background: #ea580c;
+}
+.route-kicker.is-solar {
+  background: #b45309;
 }
 .rank-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 8px;
-}
-.rank-head-wreath {
-  width: 66px;
-  height: 48px;
-  flex-shrink: 0;
 }
 .rank-head-title {
   margin: 0;
-  font-size: 23px;
-  line-height: 1.3;
+  font-size: 22px;
+  line-height: 1.32;
   font-weight: 900;
 }
 .rank-head-title a {
@@ -333,68 +475,71 @@ body.lp-rank-b {
   text-decoration: underline;
 }
 .rank-rating-line {
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 900;
   color: #1f2937;
   margin: 0 0 12px;
 }
 .rank-rating-line .stars {
   color: #f5b301;
-  font-size: 19px;
+  font-size: 18px;
   margin-left: 4px;
 }
 .rank-preview-img {
   width: 100%;
   height: auto;
   border: 1px solid #cbd5e1;
+  border-radius: 6px;
   margin-bottom: 16px;
 }
 .rank-copy p {
-  margin: 0 0 14px;
-  font-size: 17.5px;
-  line-height: 1.82;
+  margin: 0 0 13px;
+  font-size: 17px;
+  line-height: 1.78;
   color: #111827;
   font-weight: 500;
 }
 .spec-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 16px 0 24px;
-  font-size: 15.5px;
+  margin: 16px 0 22px;
+  font-size: 15px;
 }
 .spec-table th {
   width: 36%;
   background: #f3f4f6;
   color: #1f2937;
   font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
   text-align: left;
-  padding: 11px 8px;
+  padding: 10px 7px;
   border: 1px solid #cbd5e1;
   vertical-align: top;
   line-height: 1.45;
 }
 .spec-table th::before {
   content: "● ";
-  color: #84cc16;
+  color: #16a34a;
   font-size: 11px;
   vertical-align: middle;
 }
 .spec-table td {
   background: #ffffff;
   color: #111827;
-  padding: 11px 10px;
+  padding: 10px 10px;
   border: 1px solid #cbd5e1;
-  line-height: 1.6;
+  line-height: 1.58;
   font-weight: 600;
 }
 
-/* 編集部おすすめピンク枠（大きめ文字） */
+/* 編集部おすすめ枠 */
 .editor-box {
   position: relative;
   border: 2.5px solid #f4b4c0;
   border-radius: 10px;
   padding: 22px 14px 16px;
-  margin: 28px 0 22px;
+  margin: 26px 0 20px;
   background: #ffffff;
 }
 .editor-box::after {
@@ -409,57 +554,58 @@ body.lp-rank-b {
   background: #ffffff;
   padding: 0 8px;
   color: #e25f7a;
-  font-size: 18px;
+  font-size: 17.5px;
   font-weight: 900;
 }
 .editor-avatar {
   float: left;
-  width: 82px;
-  height: 82px;
+  width: 78px;
+  height: 78px;
   margin: 0 12px 6px 0;
   border-radius: 8px;
 }
 .editor-box p {
   margin: 0;
-  font-size: 16.5px;
-  line-height: 1.82;
+  font-size: 16px;
+  line-height: 1.78;
   color: #111827;
 }
 
-/* #2準拠 緑CTAボタン */
+/* 立体CTAボタン */
 .b-cta-wrap {
-  margin: 20px 0 24px;
+  margin: 18px 0 22px;
   text-align: center;
 }
 .b-urgent {
   color: #d91c1c;
-  font-size: 16px;
+  font-size: 14.2px;
   font-weight: 900;
-  margin: 0 0 10px;
-  line-height: 1.48;
+  margin: 0 0 9px;
+  line-height: 1.45;
 }
 .b-green-btn {
   display: block;
   width: 100%;
-  background: linear-gradient(180deg, #8ed100 0%, #69b200 55%, #559400 100%);
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
   color: #ffffff !important;
   text-decoration: none;
-  font-size: 21px;
+  font-size: 19.5px;
   font-weight: 900;
-  padding: 18px 14px;
+  line-height: 1.38;
+  padding: 17px 12px;
   border-radius: 10px;
-  box-shadow: 0 4px 0 #3f6e00, 0 6px 14px rgba(85, 148, 0, 0.25);
+  box-shadow: 0 4px 0 #14532d, 0 6px 14px rgba(21, 128, 61, 0.25);
 }
 .b-green-btn:active {
   transform: translateY(2px);
 }
 
-/* 口コミ吹き出し（大きめ文字） */
+/* 口コミ吹き出し */
 .rev-heading {
-  font-size: 17.5px;
+  font-size: 17px;
   font-weight: 900;
   color: #111827;
-  margin: 22px 0 16px;
+  margin: 20px 0 14px;
   padding-bottom: 7px;
   border-bottom: 1.5px dotted #9ca3af;
   display: block;
@@ -477,24 +623,24 @@ body.lp-rank-b {
 .rev-item {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 .rev-user {
-  width: 68px;
+  width: 74px;
   flex-shrink: 0;
   text-align: center;
 }
 .rev-avatar {
-  width: 54px;
-  height: 54px;
-  margin: 0 auto 5px;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 4px;
   display: block;
 }
 .rev-name {
-  font-size: 13px;
+  font-size: 12px;
   color: #374151;
-  line-height: 1.3;
+  line-height: 1.35;
   font-weight: 800;
 }
 .rev-bubble {
@@ -502,10 +648,10 @@ body.lp-rank-b {
   position: relative;
   border: 1.5px solid #cbd5e1;
   border-radius: 10px;
-  padding: 14px 14px;
+  padding: 13px 13px;
   background: #ffffff;
-  font-size: 16px;
-  line-height: 1.75;
+  font-size: 15.5px;
+  line-height: 1.72;
   color: #111827;
 }
 .rev-bubble::before {
@@ -532,110 +678,167 @@ body.lp-rank-b {
 }
 .rev-note {
   text-align: right;
-  font-size: 13px;
+  font-size: 12.5px;
   color: #4b5563;
+  margin: 0 0 10px;
+}
+
+/* 新設①：30坪・40坪の塗料グレード別相場早見表 */
+.b-guide-card {
+  background: #ffffff;
+  border: 2px solid #93c5fd;
+  border-radius: 12px;
+  padding: 16px 12px;
+  margin: 26px 0;
+}
+.b-guide-title {
+  margin: 0 0 8px;
+  font-size: 18.5px;
+  font-weight: 900;
+  color: #1e3a8a;
+  line-height: 1.4;
+}
+.b-guide-lead {
   margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #334155;
+  font-weight: 600;
+}
+.paint-price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.paint-price-table th,
+.paint-price-table td {
+  border: 1px solid #cbd5e1;
+  padding: 9px 5px;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.38;
+}
+.paint-price-table thead th {
+  background: #1e3a8a;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 13px;
+}
+.paint-price-table tbody th {
+  background: #eff6ff;
+  color: #0f172a;
+  font-weight: 900;
+  text-align: left;
+  padding-left: 7px;
+}
+.paint-price-table tbody tr.is-popular td,
+.paint-price-table tbody tr.is-popular th {
+  background: #fffbeb;
+}
+.paint-badge {
+  display: inline-block;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 3px;
+}
+.b-guide-alert {
+  background: #fef2f2;
+  border-left: 4px solid #dc2626;
+  padding: 10px 11px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #7f1d1d;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* 新設②：自治体助成金を受け取るための着工前5条件チェックリスト */
+.b-checklist-card {
+  background: #f0fdf4;
+  border: 2px solid #22c55e;
+  border-radius: 12px;
+  padding: 16px 13px;
+  margin: 24px 0;
+}
+.b-checklist-title {
+  margin: 0 0 10px;
+  font-size: 18.5px;
+  font-weight: 900;
+  color: #14532d;
+  line-height: 1.4;
+}
+.b-checklist-ul {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.b-checklist-ul li {
+  background: #ffffff;
+  border: 1.5px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 10px 11px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #111827;
+  font-weight: 700;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.b-chk-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.b-checklist-note {
+  margin: 0;
+  font-size: 13px;
+  color: #166534;
+  line-height: 1.55;
+  font-weight: 700;
 }
 
 /* トラブル注意コラム枠 */
 .b-warn-heading {
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 900;
-  color: #2563a6;
-  border-top: 2px solid #2563a6;
-  border-bottom: 2px solid #2563a6;
+  color: #1e3a8a;
+  border-top: 2px solid #1e3a8a;
+  border-bottom: 2px solid #1e3a8a;
   padding: 9px 4px;
-  margin: 26px 0 16px;
+  margin: 26px 0 14px;
 }
 .b-warn-box {
   background: #fffdf0;
   border: 2px dashed #e5dec0;
-  padding: 20px 15px;
-  margin-bottom: 28px;
+  padding: 18px 14px;
+  margin-bottom: 26px;
 }
 .b-warn-box p {
-  margin: 0 0 14px;
-  font-size: 17px;
-  line-height: 1.82;
+  margin: 0 0 13px;
+  font-size: 16.5px;
+  line-height: 1.78;
   color: #111827;
 }
 .b-warn-box p:last-child {
   margin-bottom: 0;
-}
-
-/* 絞り込み検索ボックス */
-.b-search-heading {
-  border-left: 5px solid #4a7ebb;
-  background: #f3f4f6;
-  padding: 11px 12px;
-  font-size: 18px;
-  font-weight: 900;
-  color: #111827;
-  margin: 26px 0 14px;
-}
-.b-search-box {
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  padding: 14px;
-  border-radius: 4px;
-  margin-bottom: 24px;
-}
-.b-search-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.b-search-field {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  padding: 9px;
-}
-.b-search-field label {
-  display: block;
-  font-size: 14.5px;
-  font-weight: 800;
-  color: #1f2937;
-  text-align: center;
-  margin-bottom: 7px;
-}
-.b-search-field select {
-  width: 100%;
-  font-size: 15px;
-  padding: 7px 6px;
-  border: 1px solid #9ca3af;
-  border-radius: 4px;
-  background: #ffffff;
-}
-.b-search-radio {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  padding: 12px;
-  text-align: center;
-  font-size: 15px;
-  margin-bottom: 14px;
-}
-.b-search-radio strong {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 14.5px;
-}
-.b-search-radio label {
-  margin: 0 10px;
-  font-weight: 800;
-}
-.b-search-btn {
-  display: block;
-  width: 100%;
-  border: none;
-  cursor: pointer;
-  background: linear-gradient(180deg, #8ed100 0%, #559400 100%);
-  color: #ffffff;
-  font-size: 19px;
-  font-weight: 900;
-  padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 3px 0 #3f6e00;
 }
 
 /* 共通フッター */
@@ -651,7 +854,7 @@ body.lp-rank-b {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   margin-bottom: 10px;
 }
 .lp-footer-links a {

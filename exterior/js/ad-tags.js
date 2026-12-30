@@ -44,6 +44,13 @@
       updated = true;
     }
 
+    var clickIdKeys = ['fbclid', 'gclid', 'yclid', 'ldtag_cl'];
+    var hasIncomingClickId = clickIdKeys.some(function (k) { return !!search.get(k); });
+    if (hasIncomingClickId) {
+      clickIdKeys.forEach(function (k) { delete stored[k]; });
+      updated = true;
+    }
+
     TRACK_KEYS.forEach(function (key) {
       var val = search.get(key);
       if (val) {
@@ -72,17 +79,29 @@
     var variants = cfg.abVariants || {};
     var forced = (typeof window.__FORCED_VARIANT__ === 'string' ? window.__FORCED_VARIANT__ : '').toLowerCase().trim();
     if (forced && variants[forced]) return forced;
-    var params = saveTrackingParams();
-    var raw = (params.v || '').toLowerCase().trim();
-    return variants[raw] ? raw : '';
+    // URLに明示指定がない親ページ（/exterior/ 等）で過去セッションのvが残って誤表示しないようURLクエリのみ優先確認
+    var search = new URLSearchParams(window.location.search);
+    var qv = (search.get('v') || '').toLowerCase().trim();
+    if (qv && variants[qv]) return qv;
+    return '';
   }
 
   function resolveOffer(offerKey) {
     var cfg = window.LANE_B_CONFIG || {};
     var offers = cfg.offers || {};
     var pool = cfg.offerPool || {};
+    // 明示キー指定（exterior_direct / adhome 等）はそのまま対象オファーを解決
+    if (offerKey === 'exterior_direct') {
+      return pool.a8_nikka_reest || offers.exterior_direct || null;
+    }
+    if (offerKey === 'adhome') {
+      return pool.a8_ad_home || offers.solar_main || null;
+    }
+    if (offerKey === 'hikaku_only') {
+      return pool.a8_gaisou_hikaku || offers.exterior_main || null;
+    }
+
     var vKey = getActiveVariant();
-    // vKey有効時は exterior_sub→exterior_main / solar_battery_sub→solar_main へ統一しAB純度を100%維持
     var effectiveKey = offerKey;
     if (vKey) {
       if (offerKey === 'exterior_sub') effectiveKey = 'exterior_main';
@@ -98,7 +117,11 @@
         }
       }
     }
-    return offers[effectiveKey] || offers[offerKey] || null;
+    var base = offers[effectiveKey] || offers[offerKey] || null;
+    if (base && pool[base.id]) {
+      return Object.assign({}, base, pool[base.id]);
+    }
+    return base;
   }
 
   function buildTrackedUrl(baseUrl, clickIdParam, placement, offerId) {
@@ -106,7 +129,7 @@
     var vKey = getActiveVariant();
     try {
       var rawClickId = params.fbclid || params.gclid || params.yclid || params.ldtag_cl || params.session_uid;
-      var clickId = vKey ? ('v_' + vKey + '__' + rawClickId) : rawClickId;
+      var clickId = vKey ? ('v_' + vKey + '__' + (offerId ? offerId + '__' : '') + rawClickId) : ((offerId ? offerId + '__' : '') + rawClickId);
       // A8.netリンクはa8mat内の「+」をエンコードせず安全に末尾へパラメータ付与する
       if (baseUrl.indexOf('px.a8.net/') !== -1) {
         var extra = [];
@@ -204,7 +227,7 @@
             g._ltq.push(arguments);
           };
         var h = d.location.protocol === 'https:' ? 'https://d.line-scdn.net' : 'http://d.line-cdn.net';
-        var s = d.createElement('script');
+        var s = d.createElement(scriptTag());
         s.async = 1;
         s.src = o || h + '/n/line_tag/public/release/v1/lt.js';
         var t = d.getElementsByTagName('script')[0];
@@ -214,6 +237,8 @@
       window._lt('send', 'pv', [adTags.lineTagId]);
     }
   }
+
+  function scriptTag() { return 'script'; }
 
   function trackEvent(eventName, payload) {
     var cfg = window.LANE_B_CONFIG || {};
@@ -230,11 +255,9 @@
       payload || {}
     );
 
-    // ローカル検証・将来のCAPI送信キュー用
     window.__LANE_B_EVENTS = window.__LANE_B_EVENTS || [];
     window.__LANE_B_EVENTS.push(detail);
 
-    // PageViewはloadExternalTags内の公式初期化で1回だけ送信済みのため、外部媒体への二重送信を防止
     if (eventName !== 'PageView') {
       if (typeof window.fbq === 'function' && adTags.metaPixelId) {
         window.fbq('trackCustom', eventName, payload || {}, { eventID: eventId });
@@ -266,51 +289,45 @@
     return detail;
   }
 
-  function syncButtonCopy(el, offer, placement) {
-    if (!offer) return;
-    if (el.classList && el.classList.contains('sticky-btn')) {
-      if (offer.stickyText) el.textContent = offer.stickyText;
-      return;
-    }
-    var miniEl = el.querySelector && el.querySelector('.btn-cta-mini');
-    if (miniEl && offer.ctaMini && offer.ctaText) {
-      el.innerHTML = '<span class="btn-cta-mini">' + offer.ctaMini + '</span>' + offer.ctaText;
-    } else if (offer.ctaText && (placement === 'sim_result_exterior' || placement === 'sim_result_solar' || placement === 'after_cases_exterior' || placement === 'after_cases_solar' || placement === 'footer_exterior' || placement === 'footer_solar')) {
-      el.textContent = offer.ctaText;
-    }
+  function bindOfferTracking(el, getOfferFn, offerKeyFallback) {
+    if (el.getAttribute('data-bound-track')) return;
+    el.setAttribute('data-bound-track', '1');
+    el.addEventListener('click', function () {
+      var vKey = getActiveVariant();
+      var offer = typeof getOfferFn === 'function' ? getOfferFn() : null;
+      if (!offer) return;
+      var placement = el.getAttribute('data-placement') || 'inline';
+      trackEvent('AffiliateClick', {
+        abVariant: vKey || 'default',
+        offerKey: el.getAttribute('data-offer') || offerKeyFallback || offer.id,
+        offerId: offer.id,
+        category: offer.category,
+        placement: placement,
+        expectedPayoutYen: offer.expectedPayoutYen
+      });
+    });
   }
 
   function hydrateOfferLinks() {
-    var vKey = getActiveVariant();
     var nodes = document.querySelectorAll('[data-offer]');
 
     nodes.forEach(function (el) {
+      // 比較LPのスロット別リンク（data-slot-link="1..3"）は app-v7.js 側で実際のスロット案件と100%同期して計測バインドする
+      if (el.hasAttribute('data-slot-link')) return;
+
       var offerKey = el.getAttribute('data-offer');
       var placement = el.getAttribute('data-placement') || 'inline';
       var offer = resolveOffer(offerKey);
       if (!offer) return;
 
-      var trackedHref = buildTrackedUrl(offer.url, offer.clickIdParam, placement, offer.id);
+      var trackedHref = buildTrackedUrl(offer.url, offer.clickIdParam || 'sid', placement, offer.id);
       el.setAttribute('href', trackedHref);
       el.setAttribute('rel', 'noopener noreferrer sponsored');
-      // ?v=a〜g 指定時はURLだけでなくボタン文言・サービス名も飛び先案件へ完全同期
-      if (vKey && (offerKey === 'exterior_main' || offerKey === 'solar_main')) {
-        syncButtonCopy(el, offer, placement);
-      }
+      el.setAttribute('data-resolved-offer-id', offer.id);
 
-      if (!el.getAttribute('data-bound-track')) {
-        el.setAttribute('data-bound-track', '1');
-        el.addEventListener('click', function () {
-          trackEvent('AffiliateClick', {
-            abVariant: vKey || 'default',
-            offerKey: offerKey,
-            offerId: offer.id,
-            category: offer.category,
-            placement: placement,
-            expectedPayoutYen: offer.expectedPayoutYen
-          });
-        });
-      }
+      bindOfferTracking(el, function () {
+        return resolveOffer(el.getAttribute('data-offer'));
+      }, offerKey);
     });
   }
 
@@ -320,6 +337,7 @@
     resolveOffer: resolveOffer,
     buildTrackedUrl: buildTrackedUrl,
     trackEvent: trackEvent,
+    bindOfferTracking: bindOfferTracking,
     hydrateOfferLinks: hydrateOfferLinks
   };
 
