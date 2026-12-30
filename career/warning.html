@@ -8,9 +8,9 @@
   <meta name="description" content="夜勤明けのしつこい電話や離職率の高い地雷職場を避けるために。入職前に職場の内部情報を教えてくれる安心の厳選3社と、紹介業界の仕組みを解説します。">
   <link rel="canonical" href="https://nextchoice.jp/career/warning.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23118a80'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23ffffff'%3E☀%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/warning.css?v=20261230d">
-  <script src="config/affiliates.js?v=20261230d" defer></script>
-  <script src="js/ad-tags.js?v=20261230d" defer></script>
+  <link rel="stylesheet" href="css/warning.css?v=20261230e">
+  <script src="config/affiliates.js?v=20261230e" defer></script>
+  <script src="js/ad-tags.js?v=20261230e" defer></script>
 </head>
 <body id="top">
   <div class="page-wrap">
@@ -62,15 +62,15 @@
           <div class="comm-visual">
             <img src="images/rank-banner-nurse.jpg" alt="笑顔の看護師" width="800" height="600">
             <div class="comm-overlay">
-              <div class="comm-catch">地元の日勤・非公開枠と<br>リアルな評判がわかる</div>
-              <div class="comm-checks">
+              <div class="comm-catch" id="r1BannerCatch">地元の日勤・非公開枠と<br>リアルな評判がわかる</div>
+              <div class="comm-checks" id="r1BannerChecks">
                 <div class="comm-check">☑ エリア専任で職場の内部事情に精通</div>
                 <div class="comm-check">☑ 月給38万〜・日勤のみの非公開枠多数</div>
                 <div class="comm-check">☑ LINEで気軽に相談OK・利用完全無料</div>
               </div>
             </div>
           </div>
-          <div class="comm-bottom-bar">
+          <div class="comm-bottom-bar" id="r1BannerBar">
             <span class="comm-brand-cell" id="r1BannerName">ナース専科 転職</span>
             <span class="comm-cta-cell">無料で枠を見る ≫</span>
           </div>
@@ -94,18 +94,18 @@
         <div class="kuchikomi-row">
           <div class="k-person">
             <img src="images/line-friend.jpg" alt="Kさん" class="k-av" width="96" height="96">
-            <div class="k-career">6年目・Kさん</div>
+            <div class="k-career" id="r1RevWho">6年目・Kさん</div>
           </div>
           <div class="k-box">
-            <p class="k-head">電話がしつこくなく、職場の裏側まで本音で聞けた！</p>
-            夜勤明けに起こされるのが嫌で最初にLINE希望と伝えたら、ずっと丁寧に合わせてくれました。希望していた日勤クリニックの有給消化率や雰囲気まで事前に知れて安心でした。
+            <p class="k-head" id="r1RevHead">電話がしつこくなく、職場の裏側まで本音で聞けた！</p>
+            <span id="r1RevBody">夜勤明けに起こされるのが嫌で最初にLINE希望と伝えたら、ずっと丁寧に合わせてくれました。希望していた日勤クリニックの有給消化率や雰囲気まで事前に知れて安心でした。</span>
           </div>
         </div>
 
         <a href="https://tenshoku.nurse-senka.com/" data-aff-id="nursesenka" data-placement="rank1_main" class="text-cta-link" id="r1TextLink" target="_blank" rel="noopener noreferrer sponsored">⇒ ナース専科 転職（無料）で自宅エリアの非公開枠と内部情報を見る</a>
 
         <div class="em-cta-wrap">
-          <span class="em-micro">＼ 登録60秒・ハズレ職場を避けて日勤を探すなら ／</span>
+          <span class="em-micro" id="r1Micro">＼ 登録60秒・ハズレ職場を避けて日勤を探すなら ／</span>
           <a href="https://tenshoku.nurse-senka.com/" data-aff-id="nursesenka" data-placement="rank1_main" class="em-btn lime-btn" id="r1LimeBtn" target="_blank" rel="noopener noreferrer sponsored">ナース専科 転職の公式サイトへ ▶</a>
         </div>
       </section>
@@ -237,11 +237,36 @@
         if (pts && aff.warningPoints) {
           pts.innerHTML = aff.warningPoints.map(function (p) { return '<li>' + p + '</li>'; }).join('');
         }
-        if (tl) tl.textContent = '⇒ ' + aff.name + '（無料）で自宅エリアの非公開枠と内部情報を見る';
+        if (tl) tl.textContent = '⇒ ' + aff.name + '（無料）で' + (aff.isDispatchMode ? '高時給の日勤派遣枠を見る' : '自宅エリアの非公開枠と内部情報を見る');
         if (lb) lb.textContent = aff.name + 'の公式サイトへ ▶';
         if (n === 1) {
+          var bc = document.getElementById('r1BannerCatch');
+          var bch = document.getElementById('r1BannerChecks');
+          var desc = document.getElementById('r1Desc');
+          var rw = document.getElementById('r1RevWho');
+          var rh = document.getElementById('r1RevHead');
+          var rb = document.getElementById('r1RevBody');
+          var mc = document.getElementById('r1Micro');
+          var bar = document.getElementById('r1BannerBar');
           var bl = document.getElementById('bottomLimeBtn');
+          if (bc && aff.warningBannerCatch) bc.innerHTML = aff.warningBannerCatch;
+          if (bch && aff.warningBannerChecks) {
+            bch.innerHTML = aff.warningBannerChecks.map(function (c) { return '<div class="comm-check">' + c + '</div>'; }).join('');
+          }
+          if (desc && aff.warningDesc) desc.innerHTML = aff.warningDesc;
+          if (rw && aff.warningReviewWho) rw.textContent = aff.warningReviewWho;
+          if (rh && aff.warningReviewHead) rh.textContent = aff.warningReviewHead;
+          if (rb && aff.warningReviewBody) rb.textContent = aff.warningReviewBody;
+          if (mc && aff.warningMicro) mc.textContent = aff.warningMicro;
+          if (bar && aff.themeColor) bar.style.background = aff.themeColor;
           if (bl) bl.textContent = aff.name + 'の公式サイトへ ▶';
+          // 1位テーマカラーに合わせてヘッダー・主要アクセントを連動（デザイン差別化）
+          if (aff.themeColor && effId !== 'nursesenka') {
+            var hdr = document.querySelector('.fv-header');
+            var ftr = document.querySelector('.teal-footer');
+            if (hdr) hdr.style.background = 'linear-gradient(135deg, ' + aff.themeColor + ' 0%, ' + (aff.themeDark || aff.themeColor) + ' 100%)';
+            if (ftr) ftr.style.background = aff.themeDark || aff.themeColor;
+          }
         }
       };
       syncRank(1, 'nursesenka', 'rank1_main');

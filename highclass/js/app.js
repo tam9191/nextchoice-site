@@ -229,6 +229,33 @@
     if (bottomMicroEl && primaryOffer.ctaMicro) bottomMicroEl.textContent = primaryOffer.ctaMicro;
     if (stickyNameEl && primaryOffer.shortName) stickyNameEl.textContent = '非公開求人を無料確認｜' + primaryOffer.shortName;
 
+    // 案件カラーに合わせて窓口カード・チェックボックスのデザインを100%連動
+    var themeColor = primaryOffer.themeColor || '#0f766e';
+    var themeDark = primaryOffer.themeDark || '#0b4f4a';
+    var themeSoft = primaryOffer.themeSoft || '#e8f6f4';
+    var offerCardEl = document.getElementById('primaryOfferCard');
+    if (offerCardEl) offerCardEl.style.borderColor = themeColor;
+    if (badgeEl) badgeEl.style.background = 'linear-gradient(90deg, ' + themeColor + ' 0%, ' + themeDark + ' 100%)';
+    if (nameEl) nameEl.style.color = themeDark;
+    if (pillsEl) {
+      pillsEl.querySelectorAll('.pill').forEach(function (pl) {
+        pl.style.background = themeSoft;
+        pl.style.color = themeDark;
+        pl.style.borderColor = themeColor + '55';
+      });
+    }
+    var cbEl = document.getElementById('primaryCheckBox');
+    var cbHd = document.getElementById('checkBoxHeading');
+    if (cbEl) cbEl.style.borderColor = themeColor;
+    if (cbHd) {
+      cbHd.textContent = primaryOffer.shortName + 'が選ばれる理由';
+      cbHd.style.background = themeColor;
+    }
+    document.querySelectorAll('.hc-offer-btn').forEach(function (btn) {
+      btn.style.background = 'linear-gradient(180deg, ' + themeColor + ' 0%, ' + themeDark + ' 100%)';
+      btn.style.boxShadow = '0 5px 0 ' + themeDark;
+    });
+
     document.querySelectorAll('a[data-hc-offer]').forEach(function (a) {
       var slotOfferId = a.getAttribute('data-hc-offer');
       var placement = a.getAttribute('data-placement') || 'cta';

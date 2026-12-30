@@ -33,7 +33,27 @@
     document.querySelectorAll('a[data-placement="rank1_main"], a[data-placement="bottom_rank1"]').forEach(function (a) {
       var main = a.querySelector('.cta-solid-main');
       if (main) main.textContent = aff.ctaText + ' ▶';
+      if (aff.themeColor && affId !== 'nursesenka') {
+        a.style.background = 'linear-gradient(180deg, ' + (aff.ctaGradTop || aff.themeColor) + ' 0%, ' + aff.themeColor + ' 100%)';
+        a.style.boxShadow = '0 5px 0 ' + (aff.themeDark || aff.themeColor);
+      }
     });
+
+    // バリアントごとにデザインアクセント（ブランドバー・FVピル・数値帯）も案件カラーへ連動
+    if (aff.themeColor && affId !== 'nursesenka') {
+      var bbar = document.querySelector('.brand-bar');
+      if (bbar) bbar.style.borderBottomColor = aff.themeColor;
+      document.querySelectorAll('.fv-pill').forEach(function (el) {
+        el.style.borderColor = aff.themeColor;
+        el.style.color = aff.themeDark || aff.themeColor;
+        if (aff.themeSoft) el.style.background = aff.themeSoft;
+      });
+      var cMetrics = document.getElementById('clinicMetrics');
+      if (cMetrics) cMetrics.style.background = aff.themeColor;
+      document.querySelectorAll('.story-voice-card .sv-head').forEach(function (hd) {
+        hd.style.background = aff.themeColor;
+      });
+    }
 
     if (aff.isDispatchMode) {
       setText('line1b', '私、正社員やめて長期派遣にしたら委員会も残業もゼロで毎週土日休みだよ〜✨');
@@ -45,16 +65,41 @@
       );
       setText('clinicFoot', '週4〜5日・残業なし契約／委員会ゼロ／更新も自由');
 
-      var slot0 = document.querySelector('[data-job-slot="0"]');
-      if (slot0) {
-        var c0 = slot0.querySelector('.m-cat');
-        var pb = slot0.querySelector('.m-pay-big');
-        var ps = slot0.querySelector('.m-pay-sub');
-        var cd = slot0.querySelector('.m-cond');
-        if (c0) c0.textContent = '長期派遣・日勤クリニック';
-        if (pb) pb.textContent = '時給 2,200円〜';
-        if (ps) ps.textContent = '月収目安 35.2万円〜（週5日日勤）';
-        if (cd) cd.textContent = '残業なし契約／委員会ゼロ／更新自由';
+      var dispatchJobs = [
+        { cat: '長期派遣・日勤クリニック', pay: '時給 2,200円〜', sub: '月収目安 35.2万円〜（週5日日勤）', cond: '残業なし契約／委員会ゼロ／更新自由' },
+        { cat: '長期派遣・健診センター', pay: '時給 2,050円〜', sub: '月収目安 32.8万円〜（日祝休み）', cond: '8:30〜17:00定時／急変対応ほぼナシ' },
+        { cat: '応援ナース・高時給日勤', pay: '時給 2,350円〜', sub: '月収目安 37.6万円〜（期間限定OK）', cond: '住居相談可／人間関係のしがらみゼロ' }
+      ];
+      dispatchJobs.forEach(function (dj, idx) {
+        var slot = document.querySelector('[data-job-slot="' + idx + '"]');
+        if (!slot) return;
+        var c = slot.querySelector('.m-cat');
+        var pb = slot.querySelector('.m-pay-big');
+        var ps = slot.querySelector('.m-pay-sub');
+        var cd = slot.querySelector('.m-cond');
+        if (c) c.textContent = dj.cat;
+        if (pb) pb.textContent = dj.pay;
+        if (ps) ps.textContent = dj.sub;
+        if (cd) cd.textContent = dj.cond;
+      });
+
+      // 利用者の声2件も派遣実績へ矛盾なく同期
+      var voices = document.querySelectorAll('.story-voice-card');
+      if (voices[0]) {
+        var h0 = voices[0].querySelectorAll('.sv-head span');
+        if (h0[1]) h0[1].textContent = '日勤長期派遣へ切替';
+        var a0 = voices[0].querySelector('.sv-after');
+        if (a0) a0.textContent = '時給2,200円で定時退社！';
+        var t0 = voices[0].querySelector('.sv-text');
+        if (t0) t0.innerHTML = '正社員をやめるのは少し不安だったけど、<span class="hl-y t-red">時給2,200円の日勤長期派遣で手取りほぼ維持＋委員会ゼロ！</span>契約書で残業なしが決まっているので毎日定時で帰れて最高です。';
+      }
+      if (voices[1]) {
+        var h1 = voices[1].querySelectorAll('.sv-head span');
+        if (h1[1]) h1[1].textContent = '応援・派遣ナースへ';
+        var a1 = voices[1].querySelector('.sv-after');
+        if (a1) a1.textContent = '週4日勤務・残業ゼロ！';
+        var t1 = voices[1].querySelector('.sv-text');
+        if (t1) t1.innerHTML = '病棟の人間関係に疲れて長期派遣へ。<span class="hl-y t-red">合わなければ更新しない選択ができる</span>だけで心がすごく軽くなりました。自分のペースで働けて推し活も満喫してます！';
       }
     }
 

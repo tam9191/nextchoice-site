@@ -10,6 +10,15 @@
   var OFFER_COPY = {
     kufuIetate: {
       serviceName: 'くふうイエタテカウンター',
+      brandShort: 'くふうイエタテ',
+      brandChip: '家づくり相談',
+      accentColor: '#dc7331',
+      accentDark: '#a94f19',
+      partnerCountHtml: 'およそ<strong>330社以上※</strong>と提携',
+      areaHeading1: 'くふうイエタテ対応エリア（10府県・29店舗）',
+      areaHeading2: '上記10府県以外のエリア（全国無料間取り比較）',
+      reasonProof1: '✓ 提携330社以上・展示場に出ていない優良工務店も対象',
+      reasonProof3: '✓ 満足度94.5%・中立サポートで押し売りなし',
       micro: '＼ 完全無料・登録不要3ステップ ／',
       btn: '間取り・予算を無料相談',
       stickyArea: '愛知・静岡・岐阜・三重・大阪・群馬・栃木・埼玉・千葉・山梨対応',
@@ -20,8 +29,9 @@
         { crown: '提携住宅会社', num: '330', unit: '社+', sub: '大手〜地元工務店' }
       ],
       savingsTop: 'くふうイエタテカウンター実績',
-      savingsMain: '当初予算より平均<span>460万円</span>抑えた家づくり※',
-      savingsNote: '※2021年9月〜2023年8月実績。事前ヒアリング時の建物予算金額より建物本体価格が下回った方の平均差額。満足度は2022/8〜2023/9利用者アンケート、提携社数は2024年8月時点。',
+      savingsMain: '当初予算より平均<strong>460万円</strong>抑えた実績※1',
+      savingsNote: '※1「当初予算より平均460万円抑えた」実績は、くふうイエタテカウンター公式の2021年9月〜2023年8月実績（事前ヒアリング時の建物予算金額より建物本体価格が下回った方の平均差額）です。満足度94.5%は2022年8月〜2023年9月アンケート、提携330社以上は2024年8月時点の実績です。',
+      giftFootnote: '※Amazonギフト券5,000円分特典は、くふうイエタテカウンター公式ページ所定の適用条件（事前WEB予約・初回対面相談・アンケート回答等）を満たした方が対象です。詳細は遷移先公式ページにてご確認ください。',
       giftText: '🎁 事前WEB予約＆初回相談でAmazonギフト券5,000円分※',
       steps: [
         { num: 'STEP 1', title: 'お近くの店舗・相談方法を選ぶ', desc: 'ショッピングモール内など29店舗から通いやすい場所を選択。' },
@@ -32,6 +42,15 @@
     },
     townlifeHouse: {
       serviceName: 'タウンライフ家づくり',
+      brandShort: 'タウンライフ',
+      brandChip: '家づくり一括比較',
+      accentColor: '#1f8a5b',
+      accentDark: '#14623f',
+      partnerCountHtml: '全国<strong>1,100社以上※</strong>と提携',
+      areaHeading1: '主要エリアから選ぶ（全国47都道府県対応）',
+      areaHeading2: 'その他のエリア（全国47都道府県・自宅完結）',
+      reasonProof1: '✓ 全国1,100社以上・大手から地元優良工務店まで一括比較',
+      reasonProof3: '✓ シリーズ累計67万人利用・選んだ会社からだけプラン到着',
       micro: '＼タウンライフ家づくり｜スマホ3分で複数社一括比較／',
       btn: '無料で間取りプランをもらう',
       stickyArea: '全国47都道府県対応｜大手ハウスメーカー〜優良工務店1,100社以上',
@@ -42,8 +61,9 @@
         { crown: '提携住宅会社', num: '1,100', unit: '社+', sub: '全国エリア対応' }
       ],
       savingsTop: '複数社の間取り・資金計画を一括比較',
-      savingsMain: '同じ条件でも総額に<span>最大500万円</span>の差が出ることも',
-      savingsNote: '※金額差・プラン内容は希望条件や建築エリアにより異なります。',
+      savingsMain: '同じ条件でも総額に<strong>最大500万円</strong>の差が出ることも※1',
+      savingsNote: '※1 金額差・プラン内容・提携社数（1,100社以上・シリーズ累計67万人）は希望条件・建築エリアおよびタウンライフ家づくり公式公表値に基づく目安です。',
+      giftFootnote: '※「オリジナル間取り図・資金計画書・土地提案」の3点セットは無料で依頼できます。対応内容や提案社数は建築エリア・条件により異なります。',
       giftText: '🏠 自宅にいながら「オリジナル間取り図・資金計画書・土地提案」の3点セットが0円',
       steps: [
         { num: 'STEP 1', title: '希望の階数・間取り目安を選ぶ', desc: '平屋・2階建てや3LDK・4LDKなど、理想の暮らしをタップ。' },
@@ -54,6 +74,15 @@
     },
     lifullSumai: {
       serviceName: 'LIFULL HOME\'S 住まいの窓口',
+      brandShort: 'LIFULL HOME\'S',
+      brandChip: '住まいの窓口',
+      accentColor: '#e25822',
+      accentDark: '#a6380d',
+      partnerCountHtml: '<strong>全国の厳選住宅会社</strong>と提携',
+      areaHeading1: '主要エリアから選ぶ（全国オンライン・店舗対応）',
+      areaHeading2: 'その他のエリア（全国オンライン相談対応）',
+      reasonProof1: '✓ 大手〜地元優良工務店まで中立アドバイザーが厳選比較',
+      reasonProof3: '✓ 利用者満足度99.1%・お断り代行まで何度でも完全無料',
       micro: '＼LIFULL HOME\'S 住まいの窓口｜何度でも完全無料／',
       btn: '無料で住まい相談を予約',
       stickyArea: '全国オンライン・店舗対応｜中立アドバイザーが予算＆会社選びをサポート',
@@ -64,8 +93,9 @@
         { crown: '相談方法', num: '全国', unit: '対応', sub: '店舗・オンライン' }
       ],
       savingsTop: 'LIFULL HOME\'S 住まいの窓口',
-      savingsMain: '予算整理から<span>優良工務店・大手比較</span>まで0円',
-      savingsNote: '※営業は一切なし。条件に合う会社のみご紹介し、お断り代行も無料です。',
+      savingsMain: '予算整理から<strong>優良工務店・大手比較</strong>まで0円※1',
+      savingsNote: '※1 LIFULL HOME\'S 住まいの窓口の相談・紹介・お断り代行は完全無料です。満足度99.1%は公式利用者アンケート公表値です。',
+      giftFootnote: '※相談形式（オンライン・店舗）や紹介可能な住宅会社は建築エリア・条件により異なります。',
       giftText: '✨ 注文住宅・規格住宅・建売の違いから中立プロが無料で整理します',
       steps: [
         { num: 'STEP 1', title: 'オンラインまたは近くの店舗を選ぶ', desc: '自宅からビデオ通話でも、最寄り店舗でもお好きな方を選択。' },
@@ -76,6 +106,15 @@
     },
     home4uHouse: {
       serviceName: 'HOME4U 家づくりのとびら',
+      brandShort: 'HOME4U',
+      brandChip: '家づくりのとびら',
+      accentColor: '#1d4ed8',
+      accentDark: '#1e3a8a',
+      partnerCountHtml: '<strong>NTTデータ厳選の優良社</strong>と提携',
+      areaHeading1: '主要エリアから選ぶ（全国47都道府県オンライン対応）',
+      areaHeading2: 'その他のエリア（全国オンライン完結）',
+      reasonProof1: '✓ NTTデータグループ運営・最大5社の優良プランを一括比較',
+      reasonProof3: '✓ 専門アドバイザーの中立サポート＆お断り代行つき',
       micro: '＼NTTデータグループ運営｜オンライン無料相談＆プラン比較／',
       btn: '無料でプラン作成を依頼',
       stickyArea: '全国47都道府県対応｜NTTデータグループ運営で個人情報も安心',
@@ -86,8 +125,9 @@
         { crown: '同時比較', num: '最大5', unit: '社', sub: '厳選優良メーカー' }
       ],
       savingsTop: 'NTTデータグループ運営の安心比較',
-      savingsMain: '専門アドバイザー相談＋<span>複数社プラン比較</span>が0円',
-      savingsNote: '※ハウスメーカー出身の専門アドバイザーが中立目線でサポートします。',
+      savingsMain: '専門アドバイザー相談＋<strong>複数社プラン比較</strong>が0円※1',
+      savingsNote: '※1 HOME4U 家づくりのとびら（NTTデータ・ウィズ運営）は相談・プラン比較・お断り代行まですべて無料で利用できます。',
+      giftFootnote: '※オンライン完結で自宅から相談可能です。対応会社・プラン内容はエリアと希望条件により異なります。',
       giftText: '🎁 オンライン完結＆お断り代行つきで忙しい共働き世帯にも人気',
       steps: [
         { num: 'STEP 1', title: '希望の条件・予算をスマホ入力', desc: '約1〜3分で完了。土地探しからの相談もOK。' },
@@ -125,6 +165,48 @@
     document.querySelectorAll('[data-savings-main]').forEach(function (el) { el.innerHTML = data.savingsMain; });
     document.querySelectorAll('[data-savings-note]').forEach(function (el) { el.textContent = data.savingsNote; });
     document.querySelectorAll('[data-gift-text]').forEach(function (el) { el.textContent = data.giftText; });
+    document.querySelectorAll('[data-brand-name]').forEach(function (el) { el.textContent = data.brandShort || data.serviceName; });
+    document.querySelectorAll('[data-brand-chip]').forEach(function (el) {
+      el.textContent = data.brandChip || '家づくり比較';
+      if (data.accentColor) el.style.background = data.accentColor;
+    });
+    document.querySelectorAll('[data-partner-count]').forEach(function (el) {
+      if (data.partnerCountHtml) el.innerHTML = data.partnerCountHtml;
+    });
+    document.querySelectorAll('[data-area-heading-1]').forEach(function (el) {
+      if (data.areaHeading1) el.textContent = data.areaHeading1;
+    });
+    document.querySelectorAll('[data-area-heading-2]').forEach(function (el) {
+      if (data.areaHeading2) el.textContent = data.areaHeading2;
+    });
+    document.querySelectorAll('[data-reason-proof-1]').forEach(function (el) {
+      if (data.reasonProof1) el.textContent = data.reasonProof1;
+    });
+    document.querySelectorAll('[data-reason-proof-3]').forEach(function (el) {
+      if (data.reasonProof3) el.textContent = data.reasonProof3;
+    });
+    document.querySelectorAll('[data-offer-footnote]').forEach(function (el) {
+      if (data.savingsNote) el.textContent = data.savingsNote;
+    });
+    document.querySelectorAll('[data-gift-footnote]').forEach(function (el) {
+      if (data.giftFootnote) el.textContent = data.giftFootnote;
+    });
+    if (!data.isRegional10) {
+      document.querySelectorAll('.pref-btn-a small, .pref-btn-b small').forEach(function (sm) {
+        sm.textContent = '無料比較 ›';
+      });
+    }
+    // 案件ブランドカラーをアクセント要素へ自然反映（URLだけでなくデザインも案件に合わせる）
+    if (data.accentColor && key !== 'kufuIetate') {
+      document.documentElement.style.setProperty('--offer-accent', data.accentColor);
+      document.querySelectorAll('.cta-terra-btn, .b-cta-btn, .sticky-btn-a, .sticky-btn-b').forEach(function (btn) {
+        btn.style.background = 'linear-gradient(180deg, ' + data.accentColor + ' 0%, ' + (data.accentDark || data.accentColor) + ' 100%)';
+        btn.style.boxShadow = '0 5px 0 ' + (data.accentDark || data.accentColor);
+      });
+      document.querySelectorAll('.gift-ticket-tag, .sorega-pill').forEach(function (tag) {
+        tag.style.background = data.accentColor;
+      });
+    }
 
     var laurelRoot = document.querySelector('[data-laurel-row]');
     if (laurelRoot && data.laurels) {

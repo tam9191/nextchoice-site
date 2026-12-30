@@ -132,6 +132,151 @@
       rev1Text: '屋根塗装を検討中に電気代対策も気になり相談しました。3社の見積りで金額差がはっきり分かり、納得して選べました。',
       rev2User: 'ひろし (53歳)',
       rev2Text: '補助金の申請スケジュールまで丁寧に教えてもらえて安心でした。まずは相場を知るだけでも価値があります。'
+    },
+    a8_select_navi: {
+      name: '外壁塗装セレクトナビ',
+      tableName: 'セレクトナビ',
+      img: 'img/v7_b_svc_nikka.jpg',
+      alt: '外壁塗装セレクトナビ 最大5社一括見積もり画面イメージ',
+      tablePoint: '老舗サイト・最大5社一括比較',
+      score: '4.6/5',
+      stars: '★★★★★',
+      timeLabel: '約60秒',
+      satLabel: '4.6/5',
+      lead1: '外壁塗装セレクトナビは、運営実績の長い老舗の外壁・屋根塗装専門一括見積もりサービスです。',
+      lead2: '地域の優良塗装店から最大5社の見積りを並べて比較できるため、適正相場と工事内容の違いが明確になります。',
+      lead3: '相場確認だけの無料相談や自治体助成金に詳しい業者の紹介にも対応しています。',
+      specs: {
+        fee: '完全無料',
+        area: '全国対応',
+        checkOnly: 'OK（相場確認可）',
+        anon: '無料相談OK',
+        feature: '最大5社の優良塗装店を一括比較',
+        works: '外壁塗装・屋根塗装・防水・シーリング補修',
+        buildings: '一戸建て・アパート・マンション等'
+      },
+      editor: '運営実績が長く、最大5社までまとめて見積り比較できるのが強みです。まずは地元の相場幅をしっかり掴みたい方におすすめです。',
+      ctaText: '→ セレクトナビで無料比較',
+      rev1User: 'みき (45歳)',
+      rev1Text: '複数社の見積書を並べて比較でき、塗料のグレードと総額の納得感が全然違いました。',
+      rev2User: 'たかし (52歳)',
+      rev2Text: '地元の助成金に詳しい施工店を紹介してもらえて想定より安く収まりました。'
+    },
+    a8_gaiheki_partners: {
+      name: '外壁塗装パートナーズ',
+      tableName: '外壁塗装パートナーズ',
+      img: 'img/v7_b_svc_hikaku.jpg',
+      alt: '外壁塗装パートナーズ 自社施工店厳選一括比較画面イメージ',
+      tablePoint: '建築士運営・自社施工店のみ厳選',
+      score: '4.6/5',
+      stars: '★★★★★',
+      timeLabel: '約60秒',
+      satLabel: '4.6/5',
+      lead1: '外壁塗装パートナーズは、建築士が運営し自社施工店だけを厳選紹介する外壁塗装の専門比較サービスです。',
+      lead2: '下請け丸投げの中間マージンを省いた優良塗装店と直接比較できるため、高品質かつ適正価格で工事できます。',
+      lead3: 'お断り代行サービスもあるため、初めて外壁塗装を検討する方でも安心して相場確認できます。',
+      specs: {
+        fee: '完全無料',
+        area: '全国対応',
+        checkOnly: 'OK（相場確認可）',
+        anon: '無料相談OK',
+        feature: '自社施工店のみ厳選・お断り代行あり',
+        works: '外壁塗装・屋根塗装・カバー工法・雨漏り修繕',
+        buildings: '一戸建て・二世帯住宅・アパート等'
+      },
+      editor: '自社施工店に絞って比較できるため中間マージンを抑えやすく、品質と価格のバランスを重視する方に最適です。',
+      ctaText: '→ 優良施工店の相場を見る',
+      rev1User: 'なおみ (48歳)',
+      rev1Text: '自社施工の塗装店だけを比較できたので、同じ塗料でもハウスメーカーより大幅に安くなりました。',
+      rev2User: 'かずや (55歳)',
+      rev2Text: '専門スタッフに相談しながら選べたので、見積書の細かい項目まで納得できました。'
+    },
+    a8_gaiheki_ikkatsu_net: {
+      name: '外壁塗装一括net',
+      tableName: '外壁塗装一括net',
+      img: 'img/v7_b_svc_hikaku.jpg',
+      alt: '外壁塗装一括net 全国対応一括見積もり画面イメージ',
+      tablePoint: '全国対応・最短60秒で複数社比較',
+      score: '4.4/5',
+      stars: '★★★★☆',
+      timeLabel: '約60秒',
+      satLabel: '4.4/5',
+      lead1: '外壁塗装一括netは、全国エリアに対応した地元の優良外装会社からまとめて見積り比較できる無料サービスです。',
+      lead2: 'スマホから最短60秒で入力でき、複数社の価格と施工条件を並べてチェックできます。',
+      lead3: '外壁・屋根の塗り替え相場を知りたい段階での無料相談にも対応しています。',
+      specs: {
+        fee: '完全無料',
+        area: '全国対応',
+        checkOnly: 'OK（比較のみ可）',
+        anon: '無料相談OK',
+        feature: '全国エリアの優良施工店を簡単比較',
+        works: '外壁塗装・屋根塗装・防水工事',
+        buildings: '一戸建て・アパート等'
+      },
+      editor: 'シンプルな入力で複数社の見積りを素早く集められるため、まずは地元相場を把握したい方に便利です。',
+      ctaText: '→ 無料で適正価格を見る',
+      rev1User: 'えりこ (43歳)',
+      rev1Text: '入力がとても簡単で、地元の複数社からすぐ相場の目安が届いて比較しやすかったです。',
+      rev2User: 'まさる (50歳)',
+      rev2Text: '訪問営業の言い値で契約する前に相場を知れて本当に助かりました。'
+    },
+    a8_solar_partners: {
+      name: 'ソーラーパートナーズ',
+      tableName: 'ソーラーパートナーズ',
+      img: 'img/v7_b_svc_adhome.jpg',
+      alt: 'ソーラーパートナーズ 太陽光・蓄電池自社施工比較画面イメージ',
+      tablePoint: '自社施工店のみ厳選・太陽光比較',
+      score: '4.5/5',
+      stars: '★★★★★',
+      timeLabel: '約60秒',
+      satLabel: '4.5/5',
+      lead1: 'ソーラーパートナーズは、自社施工の優良太陽光・蓄電池会社だけを厳選紹介する専門比較サービスです。',
+      lead2: '屋根塗装と同時検討することで足場代を節約しながら、補助金と電気代削減効果をまとめて試算できます。',
+      lead3: 'アドバイザーによる中立サポートつきで、比較検討だけの無料相談も歓迎しています。',
+      specs: {
+        fee: '完全無料',
+        area: '全国対応',
+        checkOnly: 'OK（試算のみ可）',
+        anon: '無料相談OK',
+        feature: '自社施工店のみ厳選紹介',
+        works: '太陽光パネル・蓄電池・屋根リフォーム同時相談',
+        buildings: '一戸建て住宅（持ち家）'
+      },
+      editor: '自社施工店のみを厳選しているため、価格透明性が高く屋根工事とセットの蓄電池比較にも人気です。',
+      ctaText: '→ 太陽光・蓄電池を無料比較',
+      rev1User: 'ともこ (46歳)',
+      rev1Text: '屋根工事と同じタイミングで蓄電池も比較し、足場代と電気代の両方を節約できました。',
+      rev2User: 'だいすけ (51歳)',
+      rev2Text: '自治体の省エネ補助金まで丁寧に教えてもらえて納得して導入できました。'
+    },
+    a8_tokyo_gas_solar: {
+      name: '東京ガスの太陽光・蓄電池',
+      tableName: '東京ガス太陽光',
+      img: 'img/v7_b_svc_ecoene.jpg',
+      alt: '東京ガスの太陽光・蓄電池 無料見積もり相談画面イメージ',
+      tablePoint: '大手東京ガスグループの安心相談',
+      score: '4.4/5',
+      stars: '★★★★☆',
+      timeLabel: '約60秒',
+      satLabel: '4.4/5',
+      lead1: '東京ガスの太陽光・蓄電池相談は、大手エネルギーグループならではの安心体制で導入シミュレーションを受けられます。',
+      lead2: '屋根メンテナンスとあわせて光熱費削減・停電対策・補助金活用をプロに無料相談できます。',
+      lead3: '長期保証やアフターサポート重視のご家庭から高く支持されています。',
+      specs: {
+        fee: '完全無料',
+        area: '関東エリア中心',
+        checkOnly: 'OK（試算のみ可）',
+        anon: '無料相談OK',
+        feature: '大手東京ガスグループの安心サポート',
+        works: '太陽光発電・蓄電池・光熱費最適化相談',
+        buildings: '一戸建て住宅（持ち家）'
+      },
+      editor: '大手インフラグループの信頼感と長期アフターサポートを重視するご家庭に特におすすめです。',
+      ctaText: '→ 東京ガスへ無料相談する',
+      rev1User: 'あや (44歳)',
+      rev1Text: '大手の安心感があり、補助金の条件から収支シミュレーションまで分かりやすく説明してもらえました。',
+      rev2User: 'けんいち (54歳)',
+      rev2Text: '屋根の点検と合わせて蓄電池の比較ができ、停電対策としても安心できました。'
     }
   };
 
@@ -211,6 +356,23 @@
     document.querySelectorAll('[data-rank1-name]').forEach(function (el) {
       if (ext1 && ext1.shortName) el.textContent = ext1.shortName;
     });
+
+    // 案A：案件に応じてCTAボタン文言の社名感・アクセント色も自然に差別化
+    if (document.body.classList.contains('lp-manga-a') && ext1) {
+      var aTheme = {
+        a8_nikka_reest: { btnTop: '#24b457', btnBtm: '#15803d', shadow: '#0f5c2b' },
+        a8_gaisou_hikaku: { btnTop: '#ea7a1c', btnBtm: '#c25709', shadow: '#8c3d05' },
+        a8_select_navi: { btnTop: '#2563eb', btnBtm: '#1d4ed8', shadow: '#1e3a8a' },
+        a8_gaiheki_partners: { btnTop: '#0d9488', btnBtm: '#0f766e', shadow: '#115e59' },
+        a8_gaiheki_ikkatsu_net: { btnTop: '#16a34a', btnBtm: '#15803d', shadow: '#14532d' }
+      }[ext1.id];
+      if (aTheme && ext1.id !== 'a8_nikka_reest') {
+        document.querySelectorAll('.a-cta-btn').forEach(function (btn) {
+          btn.style.background = 'linear-gradient(180deg, ' + aTheme.btnTop + ' 0%, ' + aTheme.btnBtm + ' 100%)';
+          btn.style.boxShadow = '0 5px 0 ' + aTheme.shadow;
+        });
+      }
+    }
 
     // 案A：スマホ入力画面プレビューを、現在の飛び先案件（ニッカホーム Re:est / 外装工事ヒカーク）の実画面へ自動連動
     var phoneMap = {
