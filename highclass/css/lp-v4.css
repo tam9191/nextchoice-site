@@ -66,10 +66,10 @@ img {
   padding: 0;
 }
 .img-block.padded {
-  padding: 6px 10px;
+  padding: 4px 6px;
 }
 .img-block.case-gap {
-  padding: 3px 6px;
+  padding: 2px 4px;
 }
 .img-block img {
   width: 100% !important;
@@ -106,9 +106,9 @@ mark {
 
 /* リアル面談対話（31歳SE相談者 × 元ファーム出身アドバイザー） */
 .chat-sec {
-  padding: 16px 14px;
+  padding: 12px 12px;
   display: grid;
-  gap: 14px;
+  gap: 10px;
   background: #ffffff;
 }
 .chat-row {
@@ -153,10 +153,10 @@ mark {
   background: #f1f5f9;
   border: 1.5px solid #cbd5e1;
   border-radius: 15px;
-  padding: 13px 15px;
-  font-size: 17.5px;
+  padding: 11px 14px;
+  font-size: 18.5px;
   font-weight: 800;
-  line-height: 1.6;
+  line-height: 1.52;
   color: #0f172a;
   word-break: auto-phrase;
   overflow-wrap: anywhere;
@@ -168,7 +168,7 @@ mark {
 
 /* 3画面目 早期CTAボックス（ラフロジック事前紹介直結） */
 .early-cta-wrap {
-  padding: 10px 14px 16px;
+  padding: 6px 10px 10px;
   background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
 }
 .early-cta-box {
@@ -208,30 +208,30 @@ mark {
 
 .sec-banner-hd {
   text-align: center;
-  padding: 16px 14px 8px;
+  padding: 10px 12px 6px;
 }
 .sec-banner-hd h2 {
   margin: 0;
   font-size: 21px;
   font-weight: 900;
-  line-height: 1.35;
+  line-height: 1.32;
   color: #0f172a;
 }
 .sec-banner-hd p {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   font-size: 14.5px;
   font-weight: 800;
   color: #475569;
 }
 
 .swipe-wrap {
-  padding: 4px 10px 14px;
+  padding: 4px 8px 8px;
 }
 .swipe-top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   font-size: 14.5px;
   font-weight: 900;
   color: #0f172a;
@@ -277,7 +277,7 @@ mark {
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 8px;
 }
 .swipe-dot {
   width: 10px;
