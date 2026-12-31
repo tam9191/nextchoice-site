@@ -78,7 +78,7 @@ window.SITE_CONFIG = {
       metric1Val: "99.98%",
       metric2Label: "厳選エリア",
       metric2Val: "東京23区駅近",
-      featureLine: "WEB面談2万円・対面最大5万円相当の特典対象※",
+      featureLine: "WEB面談2万円・対面最大5万円相当の特典対象",
       rank: 1,
       badge: "超都心×駅近×専属コンサル",
       expectedPayoutYen: 37485, // 2026-12-29 A8即時承認（個別面談37,485円）

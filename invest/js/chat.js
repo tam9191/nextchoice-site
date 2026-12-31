@@ -1,8 +1,8 @@
 /**
- * 1画面完結30秒チャット診断ロジック
+ * 1画面完結30秒チャット診断ロジック（V8）
  * - 年収500万円以上の全対象セグメントでデフォルト相性1位をA8承認済「jpreturns」に固定（0円RENOSY誤送客を完全根絶）
  * - 未承認社（isPlaceholderUrl）は参考比較データのみ表示し、外部0円リンクを出さない
- * - 「漫画で詳しく見る」リンクをクリーンパス（/invest/chat/a/ 等）考慮で story.html へ正確に遷移
+ * - 本文・動的描画から米印を完全排除（注記はフッターへ集約）
  */
 (function () {
   const MODELS = {
@@ -64,12 +64,12 @@
     },
     {
       key: "goal",
-      prompt: "一番気になる目的を教えてください。",
+      prompt: "一番叶えたいことを教えてください。",
       singleCol: true,
       options: [
-        { val: "pension", label: "完済後の私的年金＋団信保障" },
-        { val: "tax", label: "低金利ローンと月次収支の試算" },
-        { val: "neutral", label: "まずはリスクと相場を中立に確認" }
+        { val: "pension", label: "ガチ放置で完済後月8〜9万円の家賃＋団信" },
+        { val: "tax", label: "保険見直しで今の手残り増＆低金利試算" },
+        { val: "neutral", label: "まずは自分の年収で持てる23区物件を確認" }
       ]
     }
   ];
@@ -173,7 +173,7 @@
           await appendBotWithTyping(QUESTIONS[stepIdx + 1].prompt, 1100);
           renderChoices(stepIdx + 1);
         } else {
-          await appendBotWithTyping("ありがとうございます！あなたの条件に合う診断結果が出ました。", 1100);
+          await appendBotWithTyping("ありがとうございます！あなたの条件で持てる東京23区オーナー診断が出ました。", 1100);
           renderResult();
         }
       });
@@ -206,7 +206,7 @@
         <span class="result-badge">対象基準のご案内</span>
         <h2 class="result-title">現在の条件は無料面談の審査基準に当てはまらない可能性があります</h2>
         <p class="result-subnote">
-          主要会社の提携ローンおよび無料面談は、原則「昨年度の個人年収500万円以上の会社員・公務員・医師・士業など」が対象となります。まずは仕組みとリスクを解説ストーリー漫画でご確認ください。
+          主要会社の提携ローンおよび無料面談は、原則「昨年度の個人年収500万円以上の会社員・公務員・医師・士業など」が対象となります。まずは仕組みと収支モデルを解説ストーリー漫画でご確認ください。
         </p>
         <a href="${storyUrl}" class="chat-cta is-navy" style="margin-top:12px;">漫画で詳しく見る</a>
         <button type="button" class="retry-btn" id="chat-retry">もう一度選び直す</button>
@@ -216,7 +216,6 @@
       let firstKey = model.primaryKey || "jpreturns";
       let secondKey = model.secondaryKey || "renosy";
 
-      // バリアント指定時でも未承認案件へ0円流出しないよう承認済案件を最優先解決
       if (window.AssetNaviTracking && typeof window.AssetNaviTracking.getVariantPrimaryKey === "function") {
         const vPrimary = window.AssetNaviTracking.getVariantPrimaryKey();
         if (vPrimary && affs[vPrimary]) {
@@ -249,13 +248,13 @@
         : `<div class="reco-block is-ref-only">
              <span class="reco-rank is-sub">参考比較データ</span>
              <div class="reco-name">${second.name}</div>
-             <p class="chat-ref-note">特徴：${second.featureLine || "AI選定×専用アプリ管理"}<br>※現在、当サイトからの優先ご案内・デジタルギフト最大5万円特典枠は相性1位「${first.shortName}」のみ受付中です。</p>
+             <p class="chat-ref-note">特徴：${second.featureLine || "AI選定×専用アプリ管理"}<br>現在、当サイトからの優先ご案内・デジタルギフト最大5万円特典枠は相性1位「${first.shortName}」のみ受付中です。</p>
            </div>`;
 
       wrap.className = "result-card";
       wrap.innerHTML = `
         <span class="result-badge">対象目安クリア｜優先ご案内枠</span>
-        <h2 class="result-title">${model.incomeLabel}の融資目安と相性No.1窓口</h2>
+        <h2 class="result-title">${model.incomeLabel}の借入目安＆東京23区オーナー相性No.1</h2>
         <div class="result-nums">
           <div class="rnum"><span>想定借入目安</span><strong>${model.loanRange}</strong></div>
           <div class="rnum"><span>初年度税軽減例</span><strong>約${model.taxSavingMan}万円</strong></div>
@@ -263,16 +262,13 @@
         <div class="reco-block is-top-pick">
           <span class="reco-rank">相性1位｜優先受付中</span>
           <div class="reco-name">${first.name}</div>
-          <p class="chat-top-points">東京23区・駅徒歩5分圏内中心（入居率99.98%※）／売主物件は仲介手数料0円／WEB面談2万円・対面最大5万円相当特典※</p>
+          <p class="chat-top-points">頭金10万円からガチ放置で東京23区オーナーへ！駅徒歩5分圏内中心（入居率99.98%）／売主物件は仲介手数料0円／初回面談で最大5万円ギフト対象</p>
           <a class="chat-cta" data-affiliate="${first.id}" data-placement="chat_result_top1" href="#">
             ${first.shortName}の無料面談を予約 ▶
           </a>
-          <p class="chat-call-mini">※申込後、日程確定のため担当窓口（03番号等）より本人確認のお電話が入りますので必ずご対応ください（対象：個人年収500万円以上・初回約60分面談完了等）。</p>
+          <p class="chat-call-mini">予約後、03番号等からの日程確認電話に出て予約完了となります</p>
         </div>
         ${secondBlockHtml}
-        <p class="result-subnote">
-          ※${model.taxDetail}のモデル試算（復興特別所得税省略）。実際の融資額・税額は条件により変動し、将来の収益や節税を保証するものではありません。
-        </p>
         <button type="button" class="retry-btn" id="chat-retry">条件を変えてやり直す</button>
       `;
     }
@@ -294,7 +290,7 @@
     state.goal = null;
     stream.innerHTML = "";
     updateProgress(0);
-    await appendBotWithTyping("はじめに、30秒の質問をさせてください。", 1100);
+    await appendBotWithTyping("はじめに30秒だけ教えてください！頭金10万円からガチ放置で持てる東京23区オーナーの借入目安を診断します。", 1100);
     await appendBotWithTyping(QUESTIONS[0].prompt, 650);
     renderChoices(0);
   }
