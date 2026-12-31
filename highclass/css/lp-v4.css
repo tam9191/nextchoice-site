@@ -77,6 +77,66 @@ img {
   display: block;
 }
 
+/* v11 目の休憩・人の安心感をもたらす純粋ドキュメンタリーフォトカード（画像上への文字焼き込みゼロ） */
+.photo-break-card {
+  margin: 0;
+  padding: 12px 14px 10px;
+  background: #f8fafc;
+}
+.photo-break-card img {
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  display: block;
+}
+.photo-break-card figcaption {
+  margin-top: 8px;
+  padding: 0 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #334155;
+  text-align: center;
+}
+
+/* v11 残り4事例の折りたたみ収納（流し読みの縦文字疲れを解消しつつ見たい人は全7事例閲覧可能） */
+.more-cases-toggle {
+  margin: 8px 10px 6px;
+}
+.more-cases-toggle > summary {
+  list-style: none;
+  cursor: pointer;
+  background: #f0fdfa;
+  border: 2px solid #0f766e;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #0b4f4a;
+  text-align: center;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.more-cases-toggle > summary::-webkit-details-marker {
+  display: none;
+}
+.more-cases-toggle > summary::after {
+  content: "▼";
+  font-size: 13px;
+  color: #0f766e;
+  flex-shrink: 0;
+}
+.more-cases-toggle[open] > summary::after {
+  content: "▲";
+}
+.more-cases-body {
+  margin-top: 6px;
+}
+
 .cta-img-link {
   display: block;
   width: 100%;
